@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Bulk Multi-Domain DMARC, SPF &amp; Deliverability Policy Grader — SitePulse Digital</title>
+  <meta name="description" content="Audit up to 25 domains at once via live Cloudflare DNS-over-HTTPS. Grade DMARC p=reject/quarantine/none enforcement, RFC 7208 SPF 10-lookup limits, MX mail hosts, CAA, and MTA-STS with instant CSV export." />
+  <link rel="canonical" href="https://sitepulsedigital.com/tools/dmarc-policy-grader.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .panel-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 8px;
+    }
+    .field-hint { font-size: 12px; font-weight: 500; color: var(--muted); }
+    textarea.mono-input {
+      width: 100%; padding: 13px 14px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: #fafafa; color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.55; resize: vertical;
+    }
+    textarea.mono-input:focus {
+      outline: none; background: #ffffff; border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.07);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; align-items: center; }
+    .chip-btn {
+      font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 18px;
+    }
+    .kpi-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card small {
+      display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px;
+    }
+    .kpi-card strong { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+
+    .controls-bar {
+      display: grid; grid-template-columns: auto 210px 1fr auto; gap: 12px; align-items: center;
+      margin-bottom: 14px;
+    }
+    .ctrl-select, .ctrl-input {
+      width: 100%; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: #ffffff; color: var(--ink); font-size: 13px; font-family: inherit;
+    }
+    .ctrl-select:focus, .ctrl-input:focus { outline: none; border-color: var(--ink); }
+
+    .table-wrap {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+      overflow-x: auto; box-shadow: var(--shadow-sm);
+    }
+    table.batch-table { width: 100%; border-collapse: collapse; min-width: 860px; text-align: left; }
+    .batch-table th {
+      padding: 13px 14px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .batch-table td {
+      padding: 13px 14px; font-size: 13px; border-bottom: 1px solid #f3f4f6;
+      vertical-align: top; color: var(--ink-secondary);
+    }
+    .batch-table tr:last-child td { border-bottom: none; }
+    .batch-table tr:hover td { background: #fafafa; }
+    .dom-main { font-weight: 700; color: var(--ink); font-family: ui-monospace, monospace; font-size: 13px; }
+    .fix-note { font-size: 12px; color: var(--muted); margin-top: 4px; max-width: 280px; }
+
+    .progress-wrap {
+      margin-top: 12px; background: #f3f4f6; height: 6px; border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--emerald); transition: width 0.2s ease;
+    }
+    .cta-strip {
+      margin-top: 26px; background: #fafafa; border: 1.5px solid var(--ink); border-radius: 14px;
+      padding: 22px 24px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .toast-ok { font-size: 12.5px; font-weight: 600; color: var(--emerald); min-height: 18px; margin-top: 6px; }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .controls-bar { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://sitepulsedigital.com/#free-tools" },
+          { "@type": "ListItem", "position": 3, "name": "Bulk Multi-Domain DMARC Policy Grader", "item": "https://sitepulsedigital.com/tools/dmarc-policy-grader.html" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "SitePulse Bulk Multi-Domain DMARC & Deliverability Policy Grader",
+        "url": "https://sitepulsedigital.com/tools/dmarc-policy-grader.html",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free browser-based batch DNS-over-HTTPS auditor checking up to 25 domains at once for MX mail hosts, SPF RFC 7208 lookup limits, DMARC enforcement, CAA, and MTA-STS with CSV export."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why audit multiple domains together for DMARC and SPF lookup limits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Agencies, outbound sales teams, and multi-brand groups often lose deliverability silently on secondary domains or client portfolios when DMARC remains at p=none or stacked SaaS tools exceed the RFC 7208 limit of 10 SPF DNS lookups."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this batch grader check live DNS records with zero backend servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your browser queries Cloudflare's public DNS-over-HTTPS endpoint (cloudflare-dns.com/dns-query) directly for MX, TXT (v=spf1), _dmarc TXT, CAA, and _mta-sts records in parallel with zero domain logging."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I audit 1,000+ Clay or Apollo prospect domains programmatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run SitePulse's Bulk Email Deliverability & DMARC Guard Actor on Apify Store ($0.004/domain, zero proxies) via REST API, n8n, Make, or MCP."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../index.html">
+          <span class="brand-svg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>SitePulse <span class="brand-sub">Digital</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="dmarc-checker.html">Single DMARC</a>
+          <a class="hide-sm" href="spf-dkim-builder.html">SPF Builder</a>
+          <a class="hide-sm active" href="dmarc-policy-grader.html">Batch DMARC Grader</a>
+          <a class="hide-sm" href="meta-og-ai-preview.html">Meta &amp; OG Preview</a>
+          <a class="hide-sm" href="../compare/dmarc-monitoring-tools.html">Compare Tools</a>
+          <a class="btn btn-primary btn-sm" href="https://apify.com/sitepulsedigital/bulk-email-deliverability-dmarc-guard" target="_blank" rel="noopener">Bulk API ($0.004)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero" style="padding:44px 0 38px;">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Home</a> <span>/</span> <a href="../index.html#free-tools">Free Tools</a> <span>/</span> <strong>Batch DMARC Policy Grader</strong></div>
+      <div class="kicker"><span class="kicker-dot"></span>Live Cloudflare DNS-over-HTTPS &bull; Up to 25 Domains Per Batch</div>
+      <h1 style="max-width:780px;">Multi-Domain Batch DMARC &amp; Deliverability Policy Grader</h1>
+      <p class="lead" style="max-width:700px;">
+        Audit client portfolios, outbound sending domains, or vendor lists in one pass. Inspect live <code>MX</code> hosts, RFC 7208 <code>SPF</code> 10-lookup limits, <code>_dmarc</code> enforcement, <code>CAA</code>, and <code>MTA-STS</code> — export clean CSV or Markdown instantly.
+      </p>
+    </div>
+  </header>
+
+  <main style="padding:36px 0 64px;">
+    <div class="wrap">
+      <section class="panel-box" aria-label="Batch Domain Input">
+        <div class="field-label">
+          <span>Enter Domains, URLs, or Email Addresses (1 per line or comma-separated, max 25)</span>
+          <span class="field-hint" id="batchCountHint">5 domains queued</span>
+        </div>
+        <textarea class="mono-input" id="batchDomainsInput" rows="5" placeholder="stripe.com&#10;linear.app&#10;shopify.com&#10;sitepulsedigital.com">stripe.com
+linear.app
+vercel.com
+shopify.com
+sitepulsedigital.com</textarea>
+
+        <div class="preset-row">
+          <button type="button" class="btn btn-primary" id="btnRunBatch">Audit Batch Now</button>
+          <button type="button" class="chip-btn" data-batch-preset="saas">Sample SaaS Cohort</button>
+          <button type="button" class="chip-btn" data-batch-preset="clear">Clear List</button>
+          <span style="font-size:12.5px;color:var(--muted);margin-left:auto;" id="batchProgressText">Ready &bull; 100% browser-side DoH</span>
+        </div>
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-fill" id="batchProgressBar"></div>
+        </div>
+      </section>
+
+      <div class="kpi-grid" aria-label="Batch Audit Summary">
+        <div class="kpi-card"><small>Domains Audited</small><strong id="kpiTotal">0</strong></div>
+        <div class="kpi-card"><small>DMARC Enforced</small><strong id="kpiEnforced" style="color:var(--emerald);">0</strong></div>
+        <div class="kpi-card"><small>At Risk / Unenforced</small><strong id="kpiAtRisk" style="color:var(--bad);">0</strong></div>
+        <div class="kpi-card"><small>Portfolio Mean Score</small><strong id="kpiAvgScore">&mdash;</strong></div>
+      </div>
+
+      <section aria-label="Batch Results Table">
+        <div class="controls-bar">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" role="group" aria-label="Filter batch rows">
+            <button type="button" class="chip-btn active" data-status-filter="all">All Rows</button>
+            <button type="button" class="chip-btn" data-status-filter="risk">At Risk Only</button>
+            <button type="button" class="chip-btn" data-status-filter="enforced">Enforced (Reject/Quarantine)</button>
+            <button type="button" class="chip-btn" data-status-filter="spf_risk">SPF &gt;10 Lookup Risk</button>
+          </div>
+          <select class="ctrl-select" id="sortBatchSelect" aria-label="Sort batch results">
+            <option value="score_asc">Sort: Riskiest First (Score Low &rarr; High)</option>
+            <option value="score_desc">Sort: Strongest First (Score High &rarr; Low)</option>
+            <option value="domain_asc">Sort: Domain A &rarr; Z</option>
+          </select>
+          <input class="ctrl-input" id="filterBatchSearch" type="search" placeholder="Filter domain or host..." aria-label="Filter results by domain or host" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnExportCsv">Export CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnCopyMd">Copy Markdown</button>
+          </div>
+        </div>
+        <div class="toast-ok" id="batchExportToast"></div>
+
+        <div class="table-wrap">
+          <table class="batch-table" id="batchResultsTable">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Grade / Score</th>
+                <th>Mail Host (MX)</th>
+                <th>SPF (RFC 7208)</th>
+                <th>DMARC Policy</th>
+                <th>CAA / MTA-STS</th>
+                <th>Recommended Fix</th>
+              </tr>
+            </thead>
+            <tbody id="batchTableBody">
+              <tr>
+                <td colspan="7" style="text-align:center;color:var(--muted);padding:32px;">Click <strong>Audit Batch Now</strong> to query live MX, SPF, DMARC, CAA &amp; MTA-STS records.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="cta-strip">
+        <div style="max-width:650px;">
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:4px;">Auditing 1,000+ Domains or Need Instant Remediation?</h3>
+          <p style="font-size:14px;color:var(--muted);">Automate bulk checks via our Pay-Per-Event Apify API (<code>$0.004/domain</code>), monitor drift weekly via <a href="monitoring-mrr-roi-estimator.html" style="color:var(--ink);text-decoration:underline;">Monitoring MRR</a>, or book a 24-hour fix.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://apify.com/sitepulsedigital/bulk-email-deliverability-dmarc-guard" target="_blank" rel="noopener">Run Bulk API ($0.004/domain)</a>
+          <a class="btn btn-secondary" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Agency Kit ($49)</a>
+          <a class="btn btn-secondary" href="mailto:vito@sitepulsedigital.com?subject=24-Hour%20Bulk%20DMARC%20%26%20Deliverability%20Fix">Book 24h Fix ($299)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="brand" style="font-size:13.5px;font-weight:500;color:var(--muted);">
+          <span class="brand-svg" style="width:22px;height:22px;border-radius:6px;">
+            <svg width="14" height="14" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>&copy; 2026 SitePulse Digital. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="dmarc-checker.html">Single DMARC Checker</a>
+          <a href="spf-dkim-builder.html">SPF Builder</a>
+          <a href="meta-og-ai-preview.html">Meta &amp; OG Previewer</a>
+          <a href="../compare/dmarc-monitoring-tools.html">Compare DMARC Tools</a>
+          <a href="../directory/index.html">2026 Benchmarks</a>
+          <a href="../privacy.html">Privacy</a>
+          <a href="mailto:vito@sitepulsedigital.com">vito@sitepulsedigital.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const MAX_BATCH = 25;
+      const CONCURRENCY = 5;
+      let batchRows = [];
+      let statusFilter = "all";
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function cleanDomain(raw) {
+        let s = (raw || "").trim().toLowerCase();
+        if (!s) return "";
+        if (s.includes("@") && !s.includes("://")) s = s.split("@")[1];
+        s = s.replace(/^https?:\/\//, "").split("/")[0].split(":")[0].replace(/^\.+|\.+$/g, "");
+        if (s.startsWith("www.")) s = s.slice(4);
+        if (!s || !s.includes(".") || /[^a-z0-9.\-]/.test(s)) return "";
+        return s;
+      }
+
+      function parseDomainList(rawText) {
+        const seen = new Set();
+        const out = [];
+        for (const chunk of (rawText || "").split(/[\r\n,;]+/)) {
+          const dom = cleanDomain(chunk);
+          if (dom && !seen.has(dom)) {
+            seen.add(dom);
+            out.push(dom);
+            if (out.length >= MAX_BATCH) break;
+          }
+        }
+        return out;
+      }
+
+      function detectProvider(mx) {
+        if (!mx.length) return "No MX";
+        if (mx.every((r) => r.trim() === "0 ." || r.trim() === ".")) return "Null MX";
+        const j = mx.join(" ").toLowerCase();
+        if (j.includes("google.com") || j.includes("googlemail.com")) return "Google Workspace";
+        if (j.includes("outlook.com")) return "Microsoft 365";
+        if (j.includes("zoho.")) return "Zoho Mail";
+        if (j.includes("proton")) return "Proton Mail";
+        if (j.includes("mimecast.")) return "Mimecast";
+        if (j.includes("pphosted.com")) return "Proofpoint";
+        if (j.includes("cloudflare.net")) return "Cloudflare Routing";
+        return "Custom MX";
+      }
+
+      async function doh(name, qtype) {
+        try {
+          const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${qtype}`, {
+            headers: { Accept: "application/dns-json" }
+          });
+          if (!r.ok) return [];
+          const j = await r.json();
+          return (j.Answer || []).map((a) => String(a.data || "").replace(/^"|"$/g, ""));
+        } catch {
+          return [];
+        }
+      }
+
+      async function auditOne(domain) {
+        const [mx, txt, dmarcAns, caaAns, mtaAns] = await Promise.all([
+          doh(domain, "MX"),
+          doh(domain, "TXT"),
+          doh(`_dmarc.${domain}`, "TXT"),
+          doh(domain, "CAA"),
+          doh(`_mta-sts.${domain}`, "TXT")
+        ]);
+
+        const provider = detectProvider(mx);
+        const hasRealMx = mx.length > 0 && provider !== "Null MX";
+        const spfRec = txt.find((r) => r.toLowerCase().startsWith("v=spf1")) || "";
+        const spfLookups = (spfRec.match(/\b(?:include:|a:|mx:|ptr:|exists:|redirect=)/gi) || []).length;
+        const spfRisk = Boolean(spfRec) && spfLookups > 10;
+
+        const dmarcRec = dmarcAns.find((r) => r.toLowerCase().startsWith("v=dmarc1")) || "";
+        const polMatch = dmarcRec.match(/\bp=([a-zA-Z]+)/i);
+        const dmarcPolicy = polMatch ? polMatch[1].toLowerCase() : "missing";
+        const hasRua = /\brua=mailto:/i.test(dmarcRec);
+        const hasCaa = caaAns.length > 0;
+        const hasMta = mtaAns.some((r) => r.toLowerCase().includes("v=stsv1"));
+
+        let score = 0;
+        if (hasRealMx) score += 20;
+        if (spfRec) score += spfRisk ? 10 : 25;
+        if (dmarcPolicy === "reject") score += 35;
+        else if (dmarcPolicy === "quarantine") score += 28;
+        else if (dmarcPolicy === "none") score += 14;
+        if (hasRua) score += 6;
+        if (hasCaa) score += 7;
+        if (hasMta) score += 7;
+        score = Math.min(100, score);
+
+        const grade = score >= 93 ? "A+" : score >= 85 ? "A" : score >= 70 ? "B" : score >= 55 ? "C" : score >= 35 ? "D" : "F";
+        const enforced = dmarcPolicy === "reject" || dmarcPolicy === "quarantine";
+
+        const fixes = [];
+        if (!spfRec) fixes.push("Publish v=spf1 TXT record");
+        else if (spfRisk) fixes.push(`Flatten SPF (${spfLookups}/10 lookups)`);
+        if (dmarcPolicy === "missing") fixes.push("Publish _dmarc p=quarantine/reject");
+        else if (dmarcPolicy === "none") fixes.push("Upgrade _dmarc p=none -> p=quarantine");
+        if (!hasCaa) fixes.push("Add DNS CAA record");
+        if (!fixes.length) fixes.push("Core email & DNS trust verified");
+
+        return {
+          domain,
+          score,
+          grade,
+          provider,
+          hasRealMx,
+          spfRec,
+          spfLookups,
+          spfRisk,
+          dmarcPolicy,
+          enforced,
+          hasRua,
+          hasCaa,
+          hasMta,
+          fixSummary: fixes.join(" · ")
+        };
+      }
+
+      function updateQueueCount() {
+        const list = parseDomainList(document.getElementById("batchDomainsInput").value);
+        document.getElementById("batchCountHint").textContent = `${list.length} / ${MAX_BATCH} unique domains queued`;
+      }
+
+      function updateKpis() {
+        const total = batchRows.length;
+        const enforced = batchRows.filter((r) => r.enforced).length;
+        const atRisk = total - enforced;
+        const avg = total ? Math.round(batchRows.reduce((acc, r) => acc + r.score, 0) / total) : null;
+
+        document.getElementById("kpiTotal").textContent = String(total);
+        document.getElementById("kpiEnforced").textContent = String(enforced);
+        document.getElementById("kpiAtRisk").textContent = String(atRisk);
+        document.getElementById("kpiAvgScore").textContent = avg !== null ? `${avg}/100` : "—";
+      }
+
+      function getVisibleRows() {
+        const sortBy = document.getElementById("sortBatchSelect").value;
+        const q = (document.getElementById("filterBatchSearch").value || "").trim().toLowerCase();
+        const rows = batchRows.filter((r) => {
+          if (statusFilter === "risk" && r.enforced && !r.spfRisk) return false;
+          if (statusFilter === "enforced" && !r.enforced) return false;
+          if (statusFilter === "spf_risk" && !r.spfRisk) return false;
+          if (q && !`${r.domain} ${r.provider} ${r.dmarcPolicy}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        rows.sort((a, b) => {
+          if (sortBy === "score_desc") return b.score - a.score;
+          if (sortBy === "domain_asc") return a.domain.localeCompare(b.domain);
+          return a.score - b.score;
+        });
+        return rows;
+      }
+
+      function renderTable() {
+        updateKpis();
+        const tbody = document.getElementById("batchTableBody");
+        const rows = getVisibleRows();
+        if (!batchRows.length) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:32px;">Click <strong>Audit Batch Now</strong> to query live MX, SPF, DMARC, CAA &amp; MTA-STS records.</td></tr>';
+          return;
+        }
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">No rows match the active filter.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map((r) => {
+          const gradeCls = r.score >= 85 ? "pill-ok" : r.score >= 55 ? "pill-warn" : "pill-bad";
+          const spfCls = !r.spfRec ? "pill-bad" : r.spfRisk ? "pill-warn" : "pill-ok";
+          const spfTxt = !r.spfRec ? "MISSING" : r.spfRisk ? `RISK (${r.spfLookups}/10)` : `PASS (${r.spfLookups}/10)`;
+          const dmarcCls = r.dmarcPolicy === "reject" || r.dmarcPolicy === "quarantine" ? "pill-ok" : r.dmarcPolicy === "none" ? "pill-warn" : "pill-bad";
+          return `
+            <tr>
+              <td><span class="dom-main">${esc(r.domain)}</span></td>
+              <td><span class="pill-status ${gradeCls}">${esc(r.grade)} &bull; ${r.score}/100</span></td>
+              <td>${esc(r.provider)}</td>
+              <td><span class="pill-status ${spfCls}">${esc(spfTxt)}</span></td>
+              <td><span class="pill-status ${dmarcCls}">p=${esc(r.dmarcPolicy.toUpperCase())}</span></td>
+              <td>
+                <span class="pill-status ${r.hasCaa ? "pill-ok" : "pill-neutral"}">${r.hasCaa ? "CAA" : "No CAA"}</span>
+                <span class="pill-status ${r.hasMta ? "pill-ok" : "pill-neutral"}">${r.hasMta ? "MTA-STS" : "No STS"}</span>
+              </td>
+              <td>
+                <div>${esc(r.fixSummary)}</div>
+                <div class="fix-note"><a href="spf-dkim-builder.html" style="color:var(--ink);text-decoration:underline;">Build Fix Record &rarr;</a></div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      async function runBatch() {
+        const domains = parseDomainList(document.getElementById("batchDomainsInput").value);
+        if (!domains.length) {
+          document.getElementById("batchProgressText").textContent = "Enter at least 1 valid domain (e.g. stripe.com).";
+          return;
+        }
+        const btn = document.getElementById("btnRunBatch");
+        btn.disabled = true;
+        btn.textContent = "Auditing...";
+        batchRows = [];
+        document.getElementById("batchProgressBar").style.width = "0%";
+        document.getElementById("batchProgressText").textContent = `Checking 0/${domains.length} domains via Cloudflare DoH...`;
+
+        let done = 0;
+        let idx = 0;
+
+        async function worker() {
+          while (idx < domains.length) {
+            const cur = domains[idx++];
+            const row = await auditOne(cur);
+            batchRows.push(row);
+            done += 1;
+            const pct = Math.round((done / domains.length) * 100);
+            document.getElementById("batchProgressBar").style.width = `${pct}%`;
+            document.getElementById("batchProgressText").textContent = `Audited ${done}/${domains.length} domains (${pct}%)`;
+            renderTable();
+          }
+        }
+
+        await Promise.all(Array.from({ length: Math.min(CONCURRENCY, domains.length) }, worker));
+        btn.disabled = false;
+        btn.textContent = "Audit Batch Now";
+        document.getElementById("batchProgressText").textContent = `Completed ${done}/${domains.length} live DoH audits.`;
+      }
+
+      document.getElementById("batchDomainsInput").addEventListener("input", updateQueueCount);
+      document.getElementById("btnRunBatch").addEventListener("click", runBatch);
+
+      document.querySelectorAll("[data-batch-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.batchPreset === "clear") {
+            document.getElementById("batchDomainsInput").value = "";
+            batchRows = [];
+            document.getElementById("batchProgressBar").style.width = "0%";
+            document.getElementById("batchProgressText").textContent = "Cleared list.";
+            updateQueueCount();
+            renderTable();
+          } else {
+            document.getElementById("batchDomainsInput").value = "stripe.com\nlinear.app\nvercel.com\nshopify.com\nsitepulsedigital.com";
+            updateQueueCount();
+            runBatch();
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-status-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-status-filter]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          statusFilter = btn.dataset.statusFilter;
+          renderTable();
+        });
+      });
+
+      document.getElementById("sortBatchSelect").addEventListener("change", renderTable);
+      document.getElementById("filterBatchSearch").addEventListener("input", renderTable);
+
+      document.getElementById("btnExportCsv").addEventListener("click", () => {
+        if (!batchRows.length) return;
+        const header = ["domain", "grade", "score", "mx_provider", "spf_lookups", "spf_risk", "dmarc_policy", "has_caa", "has_mta_sts", "recommended_fix"];
+        const lines = [header.join(",")].concat(
+          batchRows.map((r) => [
+            r.domain, r.grade, r.score, `"${r.provider}"`, r.spfLookups, r.spfRisk, r.dmarcPolicy, r.hasCaa, r.hasMta, `"${r.fixSummary.replace(/"/g, '""')}"`
+          ].join(","))
+        );
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "sitepulse-dmarc-batch-audit.csv";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        document.getElementById("batchExportToast").textContent = `Downloaded CSV for ${batchRows.length} domains.`;
+        setTimeout(() => { document.getElementById("batchExportToast").textContent = ""; }, 2400);
+      });
+
+      document.getElementById("btnCopyMd").addEventListener("click", async () => {
+        if (!batchRows.length) return;
+        const mdLines = [
+          "| Domain | Grade | Score | MX Host | SPF Lookups | DMARC | Fix Summary |",
+          "| :--- | :---: | :---: | :--- | :---: | :---: | :--- |"
+        ].concat(
+          getVisibleRows().map((r) => `| ${r.domain} | ${r.grade} | ${r.score}/100 | ${r.provider} | ${r.spfLookups}/10 | p=${r.dmarcPolicy} | ${r.fixSummary} |`)
+        );
+        await navigator.clipboard.writeText(mdLines.join("\n"));
+        document.getElementById("batchExportToast").textContent = "Copied Markdown audit table to clipboard.";
+        setTimeout(() => { document.getElementById("batchExportToast").textContent = ""; }, 2400);
+      });
+
+      updateQueueCount();
+    })();
+  </script>
+  <script src="../assets/conversion-lift.js" data-sp-context="digital-agencies" defer></script>
+</body>
+</html>

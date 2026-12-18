@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High-Commission B2B SaaS Stack &amp; Partner Programs Compared (2026) — SitePulse Digital</title>
+  <meta name="description" content="Compare 9 high-margin autonomous business stack &amp; recurring partner programs (SitePulse, Beehiiv 50%, n8n 30%, Apify 20%, Shopify 20%, Vultr $100 CPA, Zoho 15%, Cloudflare $0, Printify 5%) with an interactive budget &amp; commission calculator." />
+  <link rel="canonical" href="https://sitepulsedigital.com/compare/stack-partners.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .disclosure-box {
+      background: #fafafa; border: 1px solid var(--border); border-left: 3px solid var(--ink);
+      border-radius: 10px; padding: 14px 18px; font-size: 13px; color: var(--ink-secondary);
+      margin-top: 22px; line-height: 1.55;
+    }
+    .disclosure-box strong { color: var(--ink); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip-btn {
+      font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .cmp-wrap {
+      overflow-x: auto; background: #ffffff; border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow-sm);
+    }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.cmp th, table.cmp td {
+      padding: 15px 16px; border-bottom: 1px solid #f3f4f6; text-align: left; vertical-align: top;
+    }
+    table.cmp th {
+      background: #fafafa; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.cmp tr:last-child td { border-bottom: none; }
+    table.cmp tr.highlight-row { background: #fafafa; }
+    .vendor-name { font-weight: 800; color: var(--ink); font-size: 14.5px; display: block; margin-bottom: 2px; }
+    .vendor-sub { font-size: 12px; color: var(--muted); }
+    .price-cell { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; box-shadow: var(--shadow-md);
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; align-items: start;
+    }
+    .mod-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;
+    }
+    .toggle-row {
+      display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px;
+      background: #fafafa; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--ink);
+    }
+    .toggle-row input { width: 15px; height: 15px; margin-top: 2px; accent-color: #0a0a0a; cursor: pointer; }
+    .toggle-row small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .cost-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .cost-card.best { border: 1.5px solid var(--ink); background: #fafafa; }
+    .cost-card small { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .cost-card strong { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+    .cost-card span { display: block; font-size: 11.5px; color: var(--emerald); font-weight: 600; margin-top: 3px; }
+    .quick-card {
+      background: #ffffff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 22px; box-shadow: var(--shadow-lg);
+    }
+    .pill-stat {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 11px; border: 1px solid #f3f4f6; border-radius: 9px;
+      margin-bottom: 8px; background: #fafafa; font-size: 13px;
+    }
+    .pill-stat strong { color: var(--emerald); font-family: ui-monospace, monospace; font-size: 12.5px; }
+    .select-input {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink);
+      font-size: 13.5px; font-weight: 600; font-family: inherit; margin-bottom: 14px;
+    }
+    .toast-ok { font-size: 12.5px; font-weight: 600; color: var(--emerald); min-height: 18px; margin-top: 8px; }
+    @media (max-width: 960px) {
+      .calc-panel, .cost-grid, .mod-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Comparison Guides", "item": "https://sitepulsedigital.com/compare/dmarc-monitoring-tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "High-Commission B2B SaaS Stack & Partner Programs (2026)", "item": "https://sitepulsedigital.com/compare/stack-partners.html" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "High-Commission B2B SaaS Stack & Partner Programs (2026)",
+        "numberOfItems": 9,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital (Zero-Proxy PPE APIs & Kits)" },
+          { "@type": "ListItem", "position": 2, "name": "Beehiiv Partners (50% Recurring 12 Mos + Boosts)" },
+          { "@type": "ListItem", "position": 3, "name": "n8n Affiliates (30% Recurring 12 Mos)" },
+          { "@type": "ListItem", "position": 4, "name": "Apify Cloud & Store (20% Recurring Lifetime + 80% Actor PPE)" },
+          { "@type": "ListItem", "position": 5, "name": "Shopify Affiliates & App Store (20% Recurring / CPA + 0% <$1M)" },
+          { "@type": "ListItem", "position": 6, "name": "Vultr Cloud Affiliate ($35-$100 CPA)" },
+          { "@type": "ListItem", "position": 7, "name": "Zoho Mail & Workplace (15% Recurring Tier-1)" },
+          { "@type": "ListItem", "position": 8, "name": "Cloudflare Partners & Edge ($0 Workers Static + R2)" },
+          { "@type": "ListItem", "position": 9, "name": "Printify Partner Program (5% Recurring 12 Mos)" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "SitePulse Lean SaaS Stack & Recurring Commission ROI Calculator",
+        "url": "https://sitepulsedigital.com/compare/stack-partners.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which autonomous B2B SaaS partner programs pay 20% to 50% recurring commissions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Verified official programs include Beehiiv (50% recurring for 12 months plus SparkLoop Boosts), n8n (30% recurring for 12 months), Apify (20% recurring lifetime on platform spend plus 80% Pay-Per-Event royalties for custom Actors), and Shopify (20% recurring or referral bounties), complemented by Zoho (15%), Printify (5%), and Vultr ($35-$100 CPA)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can an agency cut monthly SaaS stack costs by 70%+ using lean infrastructure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Replacing per-seat enterprise dashboards ($150-$500/mo each) with Cloudflare Workers Static Assets ($0 static edge), self-hosted n8n on dedicated Linux compute ($12-$20/mo), Zoho Mail ($15/yr custom-domain DMARC email), and Pay-Per-Event Apify APIs ($0.004-$0.05/call) lowers fixed overhead dramatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does SitePulse Digital disclose affiliate and partner links transparently?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every comparison guide on SitePulse Digital features a prominent FTC-compliant Editorial and Affiliate Disclosure confirming that partner links never add extra cost to buyers and clearly distinguishing third-party SaaS platforms from SitePulse's own software kits, APIs, and sprints."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../index.html">
+          <span class="brand-svg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>SitePulse <span class="brand-sub">Digital</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="dmarc-monitoring-tools.html">DMARC Compare</a>
+          <a class="hide-sm" href="ai-geo-llms-tools.html">AI-GEO Compare</a>
+          <a class="hide-sm" href="wcag-accessibility-tools.html">WCAG Compare</a>
+          <a class="hide-sm active" href="stack-partners.html">Stack Partners</a>
+          <a class="hide-sm" href="real-world-finance-business-tools.html">Real-World Hub</a>
+          <a class="hide-sm" href="../directory/index.html">2026 Directory</a>
+          <a class="btn btn-primary btn-sm" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Agency Kit ($49)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Home</a> <span>/</span> <a href="dmarc-monitoring-tools.html">Compare</a> <span>/</span> <strong>SaaS Stack &amp; Partner Programs (2026)</strong></div>
+      <div class="kicker"><span class="kicker-dot"></span>2026 Lean Stack &amp; Partner Guide &bull; 20%–50% Recurring + $100 CPA</div>
+      <div class="hero-grid">
+        <div>
+          <h1>High-Commission B2B SaaS Stack &amp; Partner Programs Compared (2026)</h1>
+          <p class="lead">
+            The exact lean, zero-bloat cloud infrastructure behind autonomous solo studios &amp; technical agencies &mdash; comparing real pricing and published recurring partner terms across
+            <strong>SitePulse Digital, Beehiiv, n8n, Apify, Shopify, Vultr, Zoho, Cloudflare, and Printify</strong>.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#comparison-matrix">Jump to 9-Partner Matrix &darr;</a>
+            <a class="btn btn-secondary" href="#stack-calculator">Budget &amp; Commission Calculator</a>
+            <a class="btn btn-secondary" href="#scope-builder">Book Fix Sprint ($299+)</a>
+          </div>
+          <div class="disclosure-box" role="note" aria-label="Editorial and affiliate disclosure">
+            <strong>Editorial &amp; Affiliate Disclosure:</strong> This guide is independently maintained by SitePulse Digital. Outbound partner links to third-party platforms (such as Beehiiv, n8n, Apify, Shopify, Vultr, Zoho, Cloudflare, or Printify) may participate in official affiliate or referral programs at zero extra cost to you. Commission rates and starter pricing reflect published vendor terms; we explicitly distinguish SitePulse Digital's own Pay-Per-Event Apify APIs, self-hosted automation kits, and fixed-price remediation sprints.
+          </div>
+        </div>
+
+        <div class="quick-card" aria-label="2026 Verified Commission Benchmark Summary">
+          <div class="lw-head">
+            <div class="lw-brand">
+              <span class="brand-svg" style="width:24px;height:24px;border-radius:6px;">
+                <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                  <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Top Official Partner Yields (2026)</span>
+            </div>
+            <span class="badge ok">Verified Terms</span>
+          </div>
+          <div class="pill-stat"><span><strong>Beehiiv</strong> &middot; Newsletters &amp; Boosts</span><strong>50% / 12m</strong></div>
+          <div class="pill-stat"><span><strong>n8n</strong> &middot; Workflow Automation</span><strong>30% / 12m</strong></div>
+          <div class="pill-stat"><span><strong>Apify Store</strong> &middot; PPE Cloud APIs</span><strong>20% Life + 80%</strong></div>
+          <div class="pill-stat"><span><strong>Shopify</strong> &middot; Storefront + App Store</span><strong>20% + 0% &lt;$1M</strong></div>
+          <div class="pill-stat"><span><strong>Vultr</strong> &middot; 24/7 Cloud Compute</span><strong>$35–$100 CPA</strong></div>
+          <div class="pill-stat"><span><strong>Zoho / Printify</strong> &middot; Email &amp; POD</span><strong>15% / 5%</strong></div>
+          <a class="btn btn-primary" style="width:100%;margin-top:8px;" href="#stack-calculator">Model Stack Savings &amp; Commissions &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="comparison-matrix">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Side-by-Side Comparison</div>
+        <h2>9 Lean Infrastructure &amp; High-Margin Partner Platforms</h2>
+        <p class="sub">Filter by monetization rail (Recurring SaaS, Cloud Edge, Automation, Ecommerce/POD, or Email Auth) to design a zero-bloat stack.</p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter partner programs">
+        <button type="button" class="chip-btn active" data-partner-filter="all">All 9 Platforms</button>
+        <button type="button" class="chip-btn" data-partner-filter="recurring">20%–50% Recurring</button>
+        <button type="button" class="chip-btn" data-partner-filter="automation">AI &amp; Automation</button>
+        <button type="button" class="chip-btn" data-partner-filter="cloud">Edge &amp; Cloud Infra</button>
+        <button type="button" class="chip-btn" data-partner-filter="commerce">Commerce &amp; POD</button>
+        <button type="button" class="chip-btn" data-partner-filter="email">Email &amp; Newsletters</button>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp" id="partnerTable">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Published Buyer Cost</th>
+              <th>Partner Commission / Payout</th>
+              <th>Core Infrastructure Role</th>
+              <th>Official Program</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row" data-tags="recurring automation email">
+              <td><span class="vendor-name">SitePulse Digital</span><span class="vendor-sub">Flagship Zero-Proxy Stack</span></td>
+              <td class="price-cell">$0.004–$0.05/call · $49 Kit</td>
+              <td><strong>80%</strong> Apify Creator Royalties / Direct SaaS</td>
+              <td>23-in-1 DMARC, AI-GEO, WCAG, Pricing &amp; Trust Badge APIs + Self-Serve Kits.</td>
+              <td><a href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Get $49 Kit &rarr;</a></td>
+            </tr>
+            <tr data-tags="recurring email">
+              <td><span class="vendor-name">Beehiiv</span><span class="vendor-sub">Data Newsletters &amp; Ad Network</span></td>
+              <td class="price-cell">$0–$99/mo</td>
+              <td><strong>50%</strong> recurring (12 mos) + Boosts</td>
+              <td>Publish zero-PII benchmark &amp; pricing newsletters with Ad Network &amp; SparkLoop revenue.</td>
+              <td><a href="https://www.beehiiv.com/partners" target="_blank" rel="noopener">Partner Portal &rarr;</a></td>
+            </tr>
+            <tr data-tags="recurring automation">
+              <td><span class="vendor-name">n8n</span><span class="vendor-sub">Visual AI &amp; API Orchestration</span></td>
+              <td class="price-cell">$20/mo Cloud · $0 Self-Host</td>
+              <td><strong>30%</strong> recurring (12 mos)</td>
+              <td>Run multi-step Apify API lead enrichment, pricing alerts, and CRM automations.</td>
+              <td><a href="https://n8n.io/affiliates/" target="_blank" rel="noopener">Affiliate Program &rarr;</a></td>
+            </tr>
+            <tr data-tags="recurring automation cloud">
+              <td><span class="vendor-name">Apify Cloud &amp; Store</span><span class="vendor-sub">Serverless Scrapers &amp; MCP</span></td>
+              <td class="price-cell">$0.004–$0.05 PPE · $39+/mo</td>
+              <td><strong>20%</strong> lifetime + <strong>80%</strong> Actor payout</td>
+              <td>Pay-Per-Event B2B, SEO, Compliance &amp; Ecommerce data APIs with zero proxy bloat.</td>
+              <td><a href="https://apify.com/partners/affiliate" target="_blank" rel="noopener">20% Partner</a> &middot; <a href="https://apify.com/sitepulsedigital" target="_blank" rel="noopener">Store</a></td>
+            </tr>
+            <tr data-tags="recurring commerce">
+              <td><span class="vendor-name">Shopify</span><span class="vendor-sub">DTC Storefronts &amp; Apps</span></td>
+              <td class="price-cell">$29–$299/mo</td>
+              <td><strong>20%</strong> recurring / CPA + <strong>0%</strong> App fee &lt;$1M</td>
+              <td>Launch DTC brands &amp; zero-commission Shopify App Store micro-SaaS utilities.</td>
+              <td><a href="https://www.shopify.com/affiliates" target="_blank" rel="noopener">Shopify Affiliates &rarr;</a></td>
+            </tr>
+            <tr data-tags="cloud automation">
+              <td><span class="vendor-name">Vultr Cloud</span><span class="vendor-sub">Dedicated 24/7 Compute</span></td>
+              <td class="price-cell">$6–$24/mo</td>
+              <td><strong>$35–$100 CPA</strong> per active referral</td>
+              <td>Always-on Linux VMs running Docker, headless cron scouts, and n8n with zero laptop reliance.</td>
+              <td><a href="https://www.vultr.com/affiliate/" target="_blank" rel="noopener">Vultr Affiliate &rarr;</a></td>
+            </tr>
+            <tr data-tags="email">
+              <td><span class="vendor-name">Zoho Mail &amp; Workplace</span><span class="vendor-sub">Authenticated Business Email</span></td>
+              <td class="price-cell">$15/yr custom domain</td>
+              <td><strong>15%</strong> recurring Tier-1</td>
+              <td>Custom-domain SMTP/IMAP inboxes passing SPF, DKIM, and strict DMARC p=reject.</td>
+              <td><a href="https://www.zoho.com/affiliate.html" target="_blank" rel="noopener">Zoho Affiliate &rarr;</a></td>
+            </tr>
+            <tr data-tags="cloud email">
+              <td><span class="vendor-name">Cloudflare</span><span class="vendor-sub">Edge Workers &amp; DNS</span></td>
+              <td class="price-cell">$0 Static Assets &middot; R2 Free Tier</td>
+              <td>Partner Reseller / Zero Infra Cost</td>
+              <td>$0 global edge hosting for micro-tools, DMARC management, and Turnstile/WAF protection.</td>
+              <td><a href="https://www.cloudflare.com/partners/" target="_blank" rel="noopener">Cloudflare Partners &rarr;</a></td>
+            </tr>
+            <tr data-tags="commerce">
+              <td><span class="vendor-name">Printify</span><span class="vendor-sub">Zero-Inventory POD Merch</span></td>
+              <td class="price-cell">$0/mo Free &middot; $29 Premium</td>
+              <td><strong>5%</strong> recurring (12 mos)</td>
+              <td>Fulfill 300-DPI wall posters, apparel &amp; mugs worldwide without inventory risk.</td>
+              <td><a href="https://printify.com/affiliate-program/" target="_blank" rel="noopener">Printify Affiliate &rarr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack-calculator" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Interactive Dual Calculator</div>
+        <h2>Model Your Lean SaaS Savings vs. Recurring Partner Commissions</h2>
+        <p class="sub">Toggle between auditing your own lean infrastructure budget or projecting recurring affiliate payouts across referred client stacks.</p>
+      </div>
+
+      <div class="calc-panel">
+        <div>
+          <div class="filter-row" role="group" aria-label="Calculator mode">
+            <button type="button" class="chip-btn active" data-calc-mode="buyer">1. Lean Stack Budget Mode</button>
+            <button type="button" class="chip-btn" data-calc-mode="partner">2. Recurring Commission Mode</button>
+          </div>
+
+          <strong style="display:block;font-size:13px;margin-bottom:8px;">Select Stack Modules &amp; Partner Programs</strong>
+          <div class="mod-grid">
+            <label class="toggle-row"><input type="checkbox" class="stack-mod-chk" data-mod="apify" checked /><span>Apify Cloud + SitePulse<small>20% recurring · $19+ PPE</small></span></label>
+            <label class="toggle-row"><input type="checkbox" class="stack-mod-chk" data-mod="beehiiv" checked /><span>Beehiiv Newsletter<small>50% recurring · 12 mos</small></span></label>
+            <label class="toggle-row"><input type="checkbox" class="stack-mod-chk" data-mod="n8n" checked /><span>n8n Automation<small>30% recurring · $20/mo</small></span></label>
+            <label class="toggle-row"><input type="checkbox" class="stack-mod-chk" data-mod="shopify" /><span>Shopify Store &amp; Apps<small>20% recurring · 0% &lt;$1M</small></span></label>
+            <label class="toggle-row"><input type="checkbox" class="stack-mod-chk" data-mod="vultr" checked /><span>Vultr 24/7 Cloud<small>$100 CPA · $12/mo base</small></span></label>
+            <label class="toggle-row"><input type="checkbox" class="stack-mod-chk" data-mod="zoho" checked /><span>Zoho Mail Lite<small>15% recurring · $15/yr</small></span></label>
+            <label class="toggle-row"><input type="checkbox" class="stack-mod-chk" data-mod="cloudflare" checked /><span>Cloudflare Edge ($0)<small>Zero server &amp; DNS cost</small></span></label>
+            <label class="toggle-row"><input type="checkbox" class="stack-mod-chk" data-mod="printify" /><span>Printify POD ($0 Inv)<small>5% recurring fulfillment</small></span></label>
+          </div>
+
+          <div id="panelBuyerControls">
+            <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:6px;">
+              <label for="rngStackBrands">Brands / Client Domains Managed</label>
+              <span id="lblStackBrands">5 domains / brands</span>
+            </div>
+            <input id="rngStackBrands" type="range" min="1" max="50" value="5" style="width:100%;accent-color:#0a0a0a;margin-bottom:10px;" />
+          </div>
+
+          <div id="panelPartnerControls" style="display:none;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
+              <label for="rngRefPerMonth">New Referred Stacks / Month</label>
+              <span id="lblRefPerMonth">4 referrals / mo</span>
+            </div>
+            <input id="rngRefPerMonth" type="range" min="1" max="30" value="4" style="width:100%;accent-color:#0a0a0a;margin-bottom:12px;" />
+
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
+              <label for="rngAvgSpend">Avg Monthly Spend per Referral</label>
+              <span id="lblAvgSpend">$99/mo avg stack spend</span>
+            </div>
+            <input id="rngAvgSpend" type="range" min="29" max="299" step="10" value="99" style="width:100%;accent-color:#0a0a0a;margin-bottom:12px;" />
+
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
+              <label for="rngRetentionMo">Avg Customer Retention</label>
+              <span id="lblRetentionMo">12 months retention</span>
+            </div>
+            <input id="rngRetentionMo" type="range" min="3" max="24" value="12" style="width:100%;accent-color:#0a0a0a;margin-bottom:10px;" />
+          </div>
+        </div>
+
+        <div>
+          <div id="panelBuyerOutputs">
+            <div class="cost-grid">
+              <div class="cost-card best">
+                <small>Lean Autonomous Monthly Cost</small>
+                <strong id="outLeanMonthly">$121/mo</strong>
+                <span>Cloudflare + Vultr + Pay-Per-Event APIs</span>
+              </div>
+              <div class="cost-card">
+                <small>Bloated Legacy SaaS Equivalent</small>
+                <strong id="outLegacyMonthly">$1,670/mo</strong>
+                <span>Per-seat SaaS &amp; enterprise tiers</span>
+              </div>
+              <div class="cost-card best">
+                <small>Estimated Annual Savings</small>
+                <strong id="outAnnualSavings">$18,588/yr</strong>
+                <span id="outSavingsPct">93% lean cost reduction</span>
+              </div>
+              <div class="cost-card">
+                <small>Instant Starter Stack Kit</small>
+                <strong>$49</strong>
+                <span>One-time unlimited client rights</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="panelPartnerOutputs" style="display:none;">
+            <div class="cost-grid">
+              <div class="cost-card best">
+                <small>Year-1 Cumulative Commissions</small>
+                <strong id="outYear1Comm">$13,200</strong>
+                <span id="outBlendedRate">29% recurring + $100 CPA</span>
+              </div>
+              <div class="cost-card best">
+                <small>Month-12 Recurring Payout</small>
+                <strong id="outM12Mrr">$1,378/mo</strong>
+                <span>Compounding across active cohorts</span>
+              </div>
+              <div class="cost-card">
+                <small>Effective LTV / Referred Client</small>
+                <strong id="outLtvPayout">$445</strong>
+                <span>Recurring + upfront CPA blended</span>
+              </div>
+              <div class="cost-card">
+                <small>Extra Funnel Asset</small>
+                <strong>$79 / $49</strong>
+                <span>Resell or bundle n8n Agency OS</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-primary" id="stackCalcCta" style="flex:1;justify-content:center;" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Deploy $49 Agency Automation Kit &rarr;</a>
+            <button type="button" class="btn btn-secondary" id="btnCopyStackSummary">Copy Stack Summary</button>
+          </div>
+          <div class="toast-ok" id="stackCopyToast"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scope-builder">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Fixed-Price Implementation &amp; Monitoring</div>
+        <h2>Need SitePulse to Deploy Your Audit, Schema &amp; Monitoring Stack?</h2>
+        <p class="sub">Pick your exact scope below to generate an instant fixed-price brief without scheduling calls or multi-week discovery retainers.</p>
+      </div>
+      <div id="scopeEstimator"></div>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid var(--border);padding:26px 0;font-size:13px;color:var(--muted);">
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>&copy; 2026 SitePulse Digital. Independently verified pricing &amp; partner disclosures.</span>
+      <div class="footer-links" style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="../index.html">Home</a>
+        <a href="dmarc-monitoring-tools.html">DMARC Compare</a>
+        <a href="ai-geo-llms-tools.html">AI-GEO Compare</a>
+        <a href="wcag-accessibility-tools.html">WCAG Compare</a>
+        <a href="stack-partners.html">Stack Partners</a>
+        <a href="real-world-finance-business-tools.html">Real-World Hub</a>
+        <a href="../tools/monitoring-mrr-roi-estimator.html">Monitoring MRR</a>
+        <a href="../tools/verified-trust-badge-generator.html">Trust Badge</a>
+        <a href="../directory/index.html">2026 Directory</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/scope-estimator.js"></script>
+  <script src="../assets/stack-partners-calc.js"></script>
+  <script src="../assets/conversion-lift.js" data-sp-context="digital-agencies" defer></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.0",
+  "publisher": "SitePulse Digital",
+  "publisher_contact": "vito@sitepulsedigital.com",
+  "canonical_url": "https://sitepulsedigital.com/directory/index.html",
+  "data_mode": "verified_baseline",
+  "zero_pii_verified": true,
+  "methodology": "Strictly anonymized DNS-over-HTTPS (MX, SPF RFC 7208 10-lookup, DMARC p=quarantine/reject, CAA) and HTTP (/llms.txt, RFC 9309 robots.txt, JSON-LD @graph, WCAG 2.2 AA HTML checks) aggregates. Zero individual prospect domains or emails are ever published.",
+  "summary": {
+    "total_domains_analyzed": 1134,
+    "verticals_tracked": 8,
+    "avg_composite_score": 54.5,
+    "avg_dmarc_enforced_pct": 41.2,
+    "avg_ai_geo_ready_pct": 11.3,
+    "avg_wcag_low_risk_pct": 39.5,
+    "open_founding_partner_slots": 6
+  },
+  "verticals": [
+    {
+      "id": "saas-b2b",
+      "name": "B2B SaaS & AI Platforms",
+      "category": "b2b_saas",
+      "category_label": "B2B & SaaS",
+      "sample_size": 146,
+      "composite_score": 68,
+      "dmarc_enforced_pct": 54.1,
+      "ai_geo_ready_pct": 21.9,
+      "wcag_low_risk_pct": 52.7,
+      "top_leak": "Missing /llms.txt & incomplete Organization/SoftwareApplication JSON-LD",
+      "playbook_href": "../compare/ai-geo-llms-tools.html",
+      "playbook_label": "AI-GEO Guide",
+      "est_monthly_leak_usd": 4200,
+      "rank": 1
+    },
+    {
+      "id": "fintech-advisory",
+      "name": "Wealth Advisory & FinTech",
+      "category": "b2b_saas",
+      "category_label": "B2B & SaaS",
+      "sample_size": 94,
+      "composite_score": 63,
+      "dmarc_enforced_pct": 61.7,
+      "ai_geo_ready_pct": 12.8,
+      "wcag_low_risk_pct": 46.8,
+      "top_leak": "Strict SPF 10-lookup overflow & missing AI-bot citation structure",
+      "playbook_href": "../compare/dmarc-monitoring-tools.html",
+      "playbook_label": "DMARC Guide",
+      "est_monthly_leak_usd": 5800,
+      "rank": 2
+    },
+    {
+      "id": "digital-agencies",
+      "name": "Digital & RevOps Agencies",
+      "category": "ecom_agency",
+      "category_label": "Ecommerce & Agencies",
+      "sample_size": 112,
+      "composite_score": 61,
+      "dmarc_enforced_pct": 47.3,
+      "ai_geo_ready_pct": 18.8,
+      "wcag_low_risk_pct": 49.1,
+      "top_leak": "DMARC stuck at p=none across client outbound & agency domains",
+      "playbook_href": "../tools/agency-roi-calculator.html",
+      "playbook_label": "Agency ROI Tool",
+      "est_monthly_leak_usd": 3600,
+      "rank": 3
+    },
+    {
+      "id": "ecommerce-brands",
+      "name": "DTC Ecommerce & Shopify",
+      "category": "ecom_agency",
+      "category_label": "Ecommerce & Agencies",
+      "sample_size": 178,
+      "composite_score": 57,
+      "dmarc_enforced_pct": 43.8,
+      "ai_geo_ready_pct": 14.6,
+      "wcag_low_risk_pct": 39.3,
+      "top_leak": "Klaviyo/Shopify DMARC misalignment, missing Product Offer JSON-LD & alt gaps",
+      "playbook_href": "../industries/ecommerce-brands.html",
+      "playbook_label": "Ecommerce Playbook",
+      "est_monthly_leak_usd": 4900,
+      "rank": 4
+    },
+    {
+      "id": "law-firms",
+      "name": "Law Firms & Legal Practices",
+      "category": "healthcare_legal",
+      "category_label": "Healthcare & Legal",
+      "sample_size": 168,
+      "composite_score": 52,
+      "dmarc_enforced_pct": 38.7,
+      "ai_geo_ready_pct": 7.7,
+      "wcag_low_risk_pct": 35.1,
+      "top_leak": "Unenforced DMARC exposing partner BEC spoofing & missing LegalService schema",
+      "playbook_href": "../industries/law-firms.html",
+      "playbook_label": "Law Firm Playbook",
+      "est_monthly_leak_usd": 6400,
+      "rank": 5
+    },
+    {
+      "id": "cpa-firms",
+      "name": "CPA, Tax & Accounting Firms",
+      "category": "b2b_saas",
+      "category_label": "B2B & SaaS",
+      "sample_size": 134,
+      "composite_score": 49,
+      "dmarc_enforced_pct": 35.8,
+      "ai_geo_ready_pct": 6.7,
+      "wcag_low_risk_pct": 38.1,
+      "top_leak": "RFC 7208 SPF >10 lookups across tax portals & missing DMARC reject policy",
+      "playbook_href": "../industries/cpa-firms.html",
+      "playbook_label": "CPA Playbook",
+      "est_monthly_leak_usd": 3900,
+      "rank": 6
+    },
+    {
+      "id": "dental-clinics",
+      "name": "Dental & Private Clinics",
+      "category": "healthcare_legal",
+      "category_label": "Healthcare & Legal",
+      "sample_size": 194,
+      "composite_score": 46,
+      "dmarc_enforced_pct": 29.4,
+      "ai_geo_ready_pct": 5.2,
+      "wcag_low_risk_pct": 31.4,
+      "top_leak": "Treatment-plan quotes routing to spam, no Dentist schema & unlabeled booking forms",
+      "playbook_href": "../industries/dental-clinics.html",
+      "playbook_label": "Dental Playbook",
+      "est_monthly_leak_usd": 4500,
+      "rank": 7
+    },
+    {
+      "id": "healthcare-medspa",
+      "name": "Medical Spas & Specialty Clinics",
+      "category": "healthcare_legal",
+      "category_label": "Healthcare & Legal",
+      "sample_size": 108,
+      "composite_score": 44,
+      "dmarc_enforced_pct": 26.9,
+      "ai_geo_ready_pct": 4.6,
+      "wcag_low_risk_pct": 28.7,
+      "top_leak": "High ADA Title III contrast/form exposure & zero /llms.txt AI-search visibility",
+      "playbook_href": "../industries/medspas-aesthetics.html",
+      "playbook_label": "MedSpa Playbook",
+      "est_monthly_leak_usd": 4100,
+      "rank": 8
+    }
+  ],
+  "directory_listings": [
+    {
+      "id": "sitepulse-digital",
+      "name": "SitePulse Digital",
+      "status": "VERIFIED_FOUNDING_PROVIDER",
+      "badge_label": "Verified Founding Provider",
+      "specialty": "all",
+      "specialty_label": "DMARC · AI-GEO · WCAG 2.2 · DTC CRO",
+      "regions": "Global (APAC · North America · ANZ)",
+      "pricing_summary": "$299 Express · $499 WCAG/CRO · $1,500 Sprint · $99–$500/mo MRR",
+      "verified_score": 96,
+      "turnaround": "24–48h zero-call delivery",
+      "highlights": [
+        "DMARC p=reject & RFC 7208 <=10-lookup SPF hardening",
+        "/llms.txt + RFC 9309 AI crawler policy + JSON-LD @graph",
+        "True HTML/ARIA WCAG 2.2 AA source-code PRs (zero JS overlays)"
+      ],
+      "cta_label": "Book Fixed-Price Fix",
+      "cta_href": "mailto:vito@sitepulsedigital.com?subject=SitePulse%20Directory%20Fixed-Price%20Sprint%20Request"
+    },
+    {
+      "id": "slot-dmarc",
+      "name": "Founding Partner Slot — Email Deliverability & DMARC",
+      "status": "OPEN_FOUNDING_SLOT",
+      "badge_label": "Open Founding Slot · $49–$299",
+      "specialty": "dmarc",
+      "specialty_label": "Email Deliverability & DMARC",
+      "regions": "US · CA · AU · SG · HK · Global",
+      "pricing_summary": "$49/mo Listed · $149/qtr Featured · $299 Verified Audit Badge + Top Slot",
+      "verified_score": null,
+      "turnaround": "Verified within 24h via automated DNS + HTTP check",
+      "highlights": [
+        "Qualification: Agency domain must pass DMARC p=quarantine/reject",
+        "Includes embeddable SitePulse Verified 2026 SVG Trust Badge",
+        "Direct do-follow profile & zero-commission buyer enquiries"
+      ],
+      "cta_label": "Claim DMARC Slot",
+      "cta_href": "#badgeBuilder"
+    },
+    {
+      "id": "slot-ai-geo",
+      "name": "Founding Partner Slot — AI-Search (GEO) & /llms.txt",
+      "status": "OPEN_FOUNDING_SLOT",
+      "badge_label": "Open Founding Slot · $49–$299",
+      "specialty": "ai_geo",
+      "specialty_label": "AI-Search (GEO) & /llms.txt",
+      "regions": "Global",
+      "pricing_summary": "$49/mo Listed · $149/qtr Featured · $299 Verified Audit Badge + Top Slot",
+      "verified_score": null,
+      "turnaround": "Verified within 24h via AI Crawler & Schema check",
+      "highlights": [
+        "Qualification: Agency site publishes valid /llms.txt & JSON-LD @graph",
+        "Featured beside our AI-GEO comparison & RFC 9309 tools",
+        "Includes embeddable SitePulse Verified 2026 SVG Trust Badge"
+      ],
+      "cta_label": "Claim AI-GEO Slot",
+      "cta_href": "#badgeBuilder"
+    },
+    {
+      "id": "slot-wcag",
+      "name": "Founding Partner Slot — WCAG 2.2 AA & ADA Remediation",
+      "status": "OPEN_FOUNDING_SLOT",
+      "badge_label": "Open Founding Slot · $49–$299",
+      "specialty": "wcag",
+      "specialty_label": "WCAG 2.2 AA & ADA Remediation",
+      "regions": "US · CA · EU · Global",
+      "pricing_summary": "$49/mo Listed · $149/qtr Featured · $299 Verified Audit Badge + Top Slot",
+      "verified_score": null,
+      "turnaround": "Verified within 24h via WCAG 2.2 HTML audit",
+      "highlights": [
+        "Qualification: True HTML/ARIA remediation only (no JS overlay widgets)",
+        "Featured beside our WCAG vs Overlay comparison & risk checker",
+        "Direct inbound buyer routing with zero per-lead commission"
+      ],
+      "cta_label": "Claim WCAG Slot",
+      "cta_href": "#badgeBuilder"
+    },
+    {
+      "id": "slot-dtc-cro",
+      "name": "Founding Partner Slot — Shopify & DTC CRO / Klaviyo",
+      "status": "OPEN_FOUNDING_SLOT",
+      "badge_label": "Open Founding Slot · $49–$299",
+      "specialty": "dtc_cro",
+      "specialty_label": "Shopify & DTC CRO",
+      "regions": "US · AU · UK · Global",
+      "pricing_summary": "$49/mo Listed · $149/qtr Featured · $299 Verified Audit Badge + Top Slot",
+      "verified_score": null,
+      "turnaround": "Verified within 24h via store CRO & deliverability audit",
+      "highlights": [
+        "Qualification: Verified Shopify/Klaviyo technical delivery portfolio",
+        "Featured alongside our Shopify ROAS calculator & Ecommerce Playbook",
+        "Includes embeddable SitePulse Verified 2026 SVG Trust Badge"
+      ],
+      "cta_label": "Claim DTC CRO Slot",
+      "cta_href": "#badgeBuilder"
+    },
+    {
+      "id": "slot-saas-sec",
+      "name": "Founding Partner Slot — B2B SaaS Security & SOC 2",
+      "status": "OPEN_FOUNDING_SLOT",
+      "badge_label": "Open Founding Slot · $49–$299",
+      "specialty": "saas_security",
+      "specialty_label": "B2B SaaS Security & SOC 2",
+      "regions": "US · APAC · Global",
+      "pricing_summary": "$49/mo Listed · $149/qtr Featured · $299 Verified Audit Badge + Top Slot",
+      "verified_score": null,
+      "turnaround": "Verified within 24h via OWASP headers & Trust Center audit",
+      "highlights": [
+        "Qualification: Agency site scores >=85/100 on OWASP headers & TLS",
+        "Featured beside our SSL/SOC2 Header Grader & Domain Guard CI Action",
+        "Direct B2B SaaS security readiness leads with zero referral split"
+      ],
+      "cta_label": "Claim Security Slot",
+      "cta_href": "#badgeBuilder"
+    },
+    {
+      "id": "slot-local-seo",
+      "name": "Founding Partner Slot — Clinic, Legal & CPA Technical SEO",
+      "status": "OPEN_FOUNDING_SLOT",
+      "badge_label": "Open Founding Slot · $49–$299",
+      "specialty": "local_seo",
+      "specialty_label": "Local Clinic & Legal SEO",
+      "regions": "US · CA · AU · SG · HK",
+      "pricing_summary": "$49/mo Listed · $149/qtr Featured · $299 Verified Audit Badge + Top Slot",
+      "verified_score": null,
+      "turnaround": "Verified within 24h via LocalBusiness JSON-LD audit",
+      "highlights": [
+        "Qualification: Verified LocalBusiness/Dentist/LegalService JSON-LD mastery",
+        "Featured across Dental, Law Firm, and CPA vertical playbooks",
+        "Includes embeddable SitePulse Verified 2026 SVG Trust Badge"
+      ],
+      "cta_label": "Claim Local SEO Slot",
+      "cta_href": "#badgeBuilder"
+    }
+  ],
+  "slot_pricing_tiers": [
+    {
+      "id": "listed_49",
+      "label": "Verified Directory Listing ($49/mo)",
+      "price_usd": 49,
+      "billing": "monthly",
+      "summary": "Verified profile card in 1 specialty category, live score badge & direct do-follow link"
+    },
+    {
+      "id": "featured_149",
+      "label": "Featured Category Partner ($149/quarter)",
+      "price_usd": 149,
+      "billing": "quarterly",
+      "summary": "Pinned top-of-category slot, cross-linked from matching comparison & industry playbooks + SVG badge"
+    },
+    {
+      "id": "badge_299",
+      "label": "Verified Audit Badge + Priority Vertical Slot ($299)",
+      "price_usd": 299,
+      "billing": "one_time_annual_cert",
+      "summary": "Full 5-pillar technical audit of your agency domain, 12-month Verified Badge certification & priority directory placement"
+    }
+  ],
+  "dataset_sha256": "08e13d6f771d6929a73b0a407d619bd9803a50f52928df21bee165e9d4d0145b",
+  "generated_at_utc": "2026-12-15T21:27:02Z"
+}

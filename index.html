@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SitePulse Digital — Website Deliverability, AI-Search (GEO) &amp; Revenue Automation</title>
+  <meta name="description" content="Live technical proof first. Fixed-price 24-hour email deliverability (DMARC/SPF/DKIM), AI-search readiness (/llms.txt &amp; JSON-LD), free diagnostic tools, and Apify Cloud APIs." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #fafafa;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --ink: #0a0a0a;
+      --ink-secondary: #374151;
+      --muted: #6b7280;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --bad-border: #fecaca;
+      --shadow-sm: 0 1px 2px rgba(10, 10, 10, 0.04);
+      --shadow-md: 0 6px 20px rgba(10, 10, 10, 0.06), 0 1px 2px rgba(10, 10, 10, 0.04);
+      --shadow-lg: 0 24px 60px rgba(10, 10, 10, 0.09), 0 2px 6px rgba(10, 10, 10, 0.04);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--ink);
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navigation */
+    .nav-bar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 68px; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 16px; letter-spacing: -0.02em; color: var(--ink);
+    }
+    .brand-svg {
+      width: 30px; height: 30px; border-radius: 8px;
+      border: 1px solid var(--border); background: #ffffff;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-sub {
+      font-weight: 500; font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); margin-left: 2px;
+    }
+    .nav-links { display: flex; gap: 24px; align-items: center; font-size: 14px; font-weight: 500; color: var(--ink-secondary); }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 9px; font-weight: 600; font-size: 14px;
+      letter-spacing: -0.01em; transition: all 0.15s ease; cursor: pointer;
+      border: 1px solid transparent; font-family: inherit;
+    }
+    .btn-primary { background: var(--ink); color: #ffffff; }
+    .btn-primary:hover { background: #1f2937; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-secondary { background: #ffffff; color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: var(--ink); transform: translateY(-1px); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 64px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 48px; align-items: center;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+      color: var(--emerald); background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .kicker-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    h1 {
+      font-size: clamp(34px, 4.3vw, 50px);
+      line-height: 1.08; font-weight: 800; letter-spacing: -0.035em;
+      color: var(--ink); margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 16.5px; line-height: 1.65; color: var(--muted);
+      max-width: 530px; margin-bottom: 24px;
+    }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .trust-strip {
+      display: flex; gap: 18px; flex-wrap: wrap;
+      font-size: 13px; color: var(--muted); font-weight: 500;
+    }
+    .trust-strip span { display: inline-flex; align-items: center; gap: 6px; }
+    .trust-check { color: var(--emerald); font-weight: 700; }
+
+    /* Interactive Native HTML Live Auditor Card (Zero Blur — Infinite Resolution!) */
+    .live-widget {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+    .lw-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; border-bottom: 1px solid #f3f4f6; margin-bottom: 16px;
+    }
+    .lw-brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+    .lw-live {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      color: var(--emerald); background: var(--emerald-bg); border: 1px solid var(--emerald-border);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .lw-form { display: flex; gap: 8px; margin-bottom: 16px; }
+    .lw-input {
+      flex: 1; min-width: 0; padding: 10px 13px; border-radius: 9px;
+      border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink);
+      font-size: 13.5px; font-family: inherit;
+    }
+    .lw-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.07); }
+    .lw-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .lw-score-card {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; display: flex; align-items: center; gap: 14px;
+    }
+    .lw-ring { width: 56px; height: 56px; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; }
+    .lw-ring svg { width: 56px; height: 56px; transform: rotate(-90deg); }
+    .lw-ring-val { position: absolute; font-size: 15px; font-weight: 800; letter-spacing: -0.03em; }
+    .lw-slabel { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .lw-ssub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .lw-rows { border-top: 1px solid #f3f4f6; }
+    .lw-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 2px; border-bottom: 1px solid #f3f4f6; font-size: 13.5px; font-weight: 500;
+    }
+    .lw-row:last-child { border-bottom: none; }
+    .pill-status {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .pill-ok { color: #047857; background: var(--emerald-bg); border: 1px solid var(--emerald-border); }
+    .pill-warn { color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn-border); }
+    .pill-bad { color: var(--bad); background: var(--bad-bg); border: 1px solid var(--bad-border); }
+    .pill-neutral { color: var(--ink-secondary); background: #f3f4f6; border: 1px solid var(--border); }
+    .lw-cta {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid #f3f4f6;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .lw-note { font-size: 12px; color: var(--muted); }
+
+    /* Metrics Band */
+    .metrics-band {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .metric { padding-left: 16px; border-left: 2px solid var(--border); }
+    .metric strong { display: block; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .metric span { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 78px 0; }
+    section.alt { background: var(--bg-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { max-width: 650px; margin-bottom: 42px; }
+    .section-head.center { margin: 0 auto 46px; text-align: center; }
+    .eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.2vw, 36px); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); margin-bottom: 12px;
+    }
+    .sub { font-size: 15.5px; color: var(--muted); line-height: 1.65; }
+
+    /* Cards & Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex; flex-direction: column;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .card.featured { border: 1.5px solid var(--ink); box-shadow: var(--shadow-md); }
+    .badge {
+      display: inline-block; align-self: flex-start;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 14px;
+      background: #f3f4f6; color: var(--ink-secondary); border: 1px solid var(--border);
+    }
+    .badge.dark { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .badge.green { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-border); }
+
+    .card h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--ink); }
+    .card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .card-foot { margin-top: auto; padding-top: 20px; }
+
+    /* Pricing */
+    .price-row { display: flex; align-items: baseline; gap: 6px; margin: 12px 0 8px; }
+    .price { font-size: 34px; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); }
+    .price-note { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .checklist { list-style: none; margin: 16px 0 22px; border-top: 1px solid var(--border); padding-top: 16px; }
+    .checklist li { font-size: 14px; color: var(--ink-secondary); padding: 6px 0; display: flex; gap: 9px; align-items: flex-start; }
+    .checklist li::before { content: "✓"; color: var(--emerald); font-weight: 800; flex-shrink: 0; }
+
+    /* Native HTML Kit Showcase (Zero Blurry Bitmap!) */
+    .kit-banner {
+      display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 36px; align-items: center;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 18px;
+      padding: 34px; box-shadow: var(--shadow-md); margin-bottom: 32px;
+    }
+    .pipeline-box {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .pipe-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 14px;
+    }
+    .pipe-step {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 14px; font-size: 13.5px; font-weight: 600; color: var(--ink);
+    }
+    .pipe-arrow { text-align: center; color: #9ca3af; font-size: 13px; font-weight: 700; padding: 4px 0; }
+
+    /* Apify Table */
+    .api-list {
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .api-row {
+      display: grid; grid-template-columns: 2.1fr 2.4fr 1fr auto; gap: 18px; align-items: center;
+      padding: 18px 24px; border-bottom: 1px solid var(--border);
+    }
+    .api-row:last-child { border-bottom: none; }
+    .api-row:hover { background: var(--bg-subtle); }
+    .api-name { font-weight: 700; font-size: 15px; color: var(--ink); }
+    .api-slug { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+    .api-desc { font-size: 13.5px; color: var(--ink-secondary); }
+    .api-price { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+    /* M67 Self-Serve Checkout Switcher (Pure-White Concept B) */
+    .cs-shell {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 28px;
+    }
+    .cs-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      margin-bottom: 20px;
+    }
+    .cs-tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .cs-tab:hover { color: var(--ink); background: #ffffff; }
+    .cs-tab.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .cs-controls {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1.35fr;
+      gap: 14px;
+      align-items: end;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cs-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .cs-select, .cs-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .cs-payback-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .cs-payback-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .cs-kpi small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .cs-kpi strong { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .cs-kpi strong.emerald { color: var(--emerald); }
+    .cs-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .cs-panel[hidden] { display: none; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 38px 0;
+      background: #ffffff; font-size: 13.5px; color: var(--muted);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .kit-banner { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .api-row { grid-template-columns: 1fr; gap: 8px; }
+      .cs-tabs { grid-template-columns: repeat(2, 1fr); }
+      .cs-controls { grid-template-columns: 1fr; }
+      .nav-links .hide-sm { display: none; }
+    }
+    @media (max-width: 560px) {
+      .grid-4, .metrics-grid, .lw-scores { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#">
+          <span class="brand-svg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>SitePulse <span class="brand-sub">Digital</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="#free-tools">Free Tools</a>
+          <a class="hide-sm" href="#industries">Industries</a>
+          <a class="hide-sm" href="directory/index.html">2026 Directory</a>
+          <a class="hide-sm" href="mods/index.html">Game Mods</a>
+          <a class="hide-sm" href="games/index.html">Arcade</a>
+          <a class="hide-sm" href="demo-report.html">Sample Report</a>
+          <a class="hide-sm" href="#software">Software &amp; APIs</a>
+          <a class="hide-sm" href="#services">Services</a>
+          <a class="hide-sm" href="privacy.html">Privacy</a>
+          <a class="btn btn-primary btn-sm" href="mailto:vito@sitepulsedigital.com?subject=Book%2024-Hour%20Express%20Fix%20(%24299)">Book 24h Fix ($299)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker"><span class="kicker-dot"></span>Live Proof First &bull; Zero Sales Calls</div>
+          <h1>Fix the hidden technical leaks costing you inbound clients.</h1>
+          <p class="lead">
+            Most clinics, studios, and B2B firms lose high-intent revenue every week to missing DMARC email authentication,
+            blocked AI search crawlers (<code>GPTBot</code> / <code>PerplexityBot</code>), and missing instant booking capture.
+            Test your own domain live right now — and get fixed in 24 hours.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#services">Fix My Site in 24h ($299)</a>
+            <a class="btn btn-secondary" href="demo-report.html">View Sample Report</a>
+            <a class="btn btn-secondary" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Agency Kit ($49)</a>
+          </div>
+          <div class="trust-strip">
+            <span><span class="trust-check">✓</span> Live DNS &amp; AI-Search Proof</span>
+            <span><span class="trust-check">✓</span> Fixed-Price 24–48h Delivery</span>
+            <span><span class="trust-check">✓</span> Zero Monthly Retainers</span>
+          </div>
+        </div>
+
+        <!-- 100% Native HTML/SVG Interactive Live Domain Auditor (Zero Bitmap Blur!) -->
+        <div class="live-widget" aria-label="Interactive live domain audit widget">
+          <div class="lw-head">
+            <div class="lw-brand">
+              <span class="brand-svg" style="width:24px;height:24px;border-radius:6px;">
+                <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                  <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span id="lwDomainTitle">sitepulsedigital.com</span>
+            </div>
+            <span class="lw-live" id="lwStatusPill">&#9679; LIVE DEMO</span>
+          </div>
+
+          <form class="lw-form" id="heroAuditForm">
+            <input class="lw-input" id="heroDomainInput" type="text" placeholder="Enter your domain (e.g. stripe.com)..." aria-label="Domain to audit" />
+            <button class="btn btn-primary btn-sm" type="submit" id="heroScanBtn">Audit Live</button>
+          </form>
+
+          <div class="lw-scores">
+            <div class="lw-score-card">
+              <div class="lw-ring">
+                <svg viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#e5e7eb" stroke-width="6"/>
+                  <circle id="lwHealthArc" cx="32" cy="32" r="26" fill="none" stroke="#059669" stroke-width="6" stroke-dasharray="163.36" stroke-dashoffset="10" stroke-linecap="round"/>
+                </svg>
+                <span class="lw-ring-val" id="lwHealthNum">94</span>
+              </div>
+              <div>
+                <div class="lw-slabel">Deliverability</div>
+                <div class="lw-ssub" id="lwHealthSub">Inbox Protected</div>
+              </div>
+            </div>
+            <div class="lw-score-card">
+              <div class="lw-ring">
+                <svg viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#e5e7eb" stroke-width="6"/>
+                  <circle id="lwGeoArc" cx="32" cy="32" r="26" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-dasharray="163.36" stroke-dashoffset="16" stroke-linecap="round"/>
+                </svg>
+                <span class="lw-ring-val" id="lwGeoNum">A+</span>
+              </div>
+              <div>
+                <div class="lw-slabel">Trust Grade</div>
+                <div class="lw-ssub" id="lwGeoSub">DNS + Auth Verified</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lw-rows">
+            <div class="lw-row"><span>DMARC Policy</span><span class="pill-status pill-ok" id="lwDmarc">QUARANTINE &bull; PASS</span></div>
+            <div class="lw-row"><span>SPF Authentication</span><span class="pill-status pill-ok" id="lwSpf">VALID &bull; PASS</span></div>
+            <div class="lw-row"><span>Mail Host (MX)</span><span class="pill-status pill-neutral" id="lwMx">Zoho Mail Pro</span></div>
+            <div class="lw-row"><span>AI-Search &amp; GEO Readiness</span><span class="pill-status pill-ok" id="lwAi">Full Report Ready</span></div>
+          </div>
+
+          <div class="lw-cta">
+            <span class="lw-note" id="lwActionNote">100% client-side Cloudflare DoH check.</span>
+            <a class="btn btn-secondary btn-sm" id="lwDeepLink" href="tools/dmarc-checker.html">Full Deep Audit &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="metrics-band">
+    <div class="wrap">
+      <div class="metrics-grid">
+        <div class="metric"><strong>24–48h</strong><span>Turnaround on core deliverability &amp; GEO fixes</span></div>
+        <div class="metric"><strong>18 Free Tools</strong><span>Instant browser DNS, AI-search, SSL, Tariff &amp; RevOps diagnostics</span></div>
+        <div class="metric"><strong>26 Cloud APIs</strong><span>9 public live on Apify Store + RapidAPI &amp; HTTP 402 x402</span></div>
+        <div class="metric"><strong>Zero Calls</strong><span>Async proof, fixed price &amp; instant delivery</span></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Free Micro-Tools -->
+    <section id="free-tools">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Free Browser Utilities</div>
+          <h2>Instant Technical &amp; AI-Search Diagnostics</h2>
+          <p class="sub">Zero login, 100% client-side tools engineered to verify your live DNS records, AI crawler access, and structured data in seconds.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge green">Live DoH</span>
+            <h3>DMARC, SPF &amp; DKIM Checker</h3>
+            <p>Audit MX hosts, SPF 10-lookup risk, DMARC enforcement, 8 DKIM selectors, BIMI, and MTA-STS with copy-paste DNS fixes.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/dmarc-checker.html">Open Checker &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge green">DNS Builder</span>
+            <h3>SPF, DKIM &amp; DMARC Builder</h3>
+            <p>Select Google Workspace, M365, Zoho, Klaviyo, or HubSpot to generate validated copy-paste TXT records under the 10-lookup limit.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/spf-dkim-builder.html">Build DNS Records &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">RFC 9309</span>
+            <h3>AI-Bot <code>robots.txt</code> Checker</h3>
+            <p>Verify whether your domain accidentally blocks <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, or <code>PerplexityBot</code>.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/ai-robots-checker.html">Check AI Bots &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">Structured Data</span>
+            <h3>JSON-LD Schema Generator</h3>
+            <p>Generate clean, spec-valid <code>Organization</code>, <code>LocalBusiness</code>, <code>WebSite</code>, and <code>FAQPage</code> markup with instant validation.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/schema-generator.html">Build Schema &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">AI / GEO</span>
+            <h3><code>/llms.txt</code> Generator</h3>
+            <p>Create a structured <code>/llms.txt</code> directory and AI-search snippet so ChatGPT and Perplexity accurately cite your services.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/llms-txt-generator.html">Generate File &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge dark">Business Case</span>
+            <h3>Revenue-Leak ROI Calculator</h3>
+            <p>Estimate monthly inbound revenue lost to spam-folder quotes &amp; missed after-hours enquiries, plus exact fix payback days.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/agency-roi-calculator.html">Calculate ROI &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge green">Compliance</span>
+            <h3>WCAG 2.2 &amp; ADA Risk Checker</h3>
+            <p>Audit missing image alt text, unlabeled form fields, pinch-zoom locks, and EU AI Act Art. 50 disclosures instantly.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/wcag-ada-risk-checker.html">Audit Accessibility &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">Ecommerce CRO</span>
+            <h3>Shopify ROAS &amp; Profit Calculator</h3>
+            <p>Compute break-even ROAS, maximum profitable CPA, and monthly recovered checkout revenue from Klaviyo &amp; CRO fixes.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/shopify-roas-profit-calculator.html">Calculate ROAS &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge green">RFC 9309 Matrix</span>
+            <h3>AI Crawler Path &amp; Policy Tester</h3>
+            <p>Simulate exact wildcard &amp; path precedence across 15 AI Search and AI Training bots and generate a hardened <code>robots.txt</code>.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/ai-crawler-robots-tester.html">Test Crawler Paths &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge dark">OWASP &amp; SOC2</span>
+            <h3>SSL &amp; Security Header Grader</h3>
+            <p>Grade HSTS, CSP, cookies &amp; server hygiene, run live Cloudflare DoH checks for CAA/DMARC/MTA-STS, and copy hardened configs.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/ssl-security-header-grader.html">Grade Headers &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge green">2026 Buyer's Guide</span>
+            <h3>DMARC Monitoring Tools Compared</h3>
+            <p>Side-by-side comparison of 7 DMARC platforms (SitePulse, Cloudflare, Postmark, PowerDMARC, dmarcian, EasyDMARC, Valimail) + cost calculator.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="compare/dmarc-monitoring-tools.html">Compare 7 Tools &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge green">2026 Buyer's Guide</span>
+            <h3>AI-Search (GEO) &amp; <code>/llms.txt</code> Tools Compared</h3>
+            <p>Compare SitePulse, Profound, Peec AI, Otterly.AI, Writesonic GEO, Semrush &amp; Ahrefs Brand Radar + Scope &amp; ROI Estimator.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="compare/ai-geo-llms-tools.html">Compare AI-GEO Tools &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge dark">2026 Buyer's Guide</span>
+            <h3>WCAG 2.2 AA Tools vs Overlays Compared</h3>
+            <p>Compare true HTML/ARIA code fixes vs JS overlays (SitePulse, axe DevTools, WAVE, Siteimprove, Silktide, EqualWeb) + 3-year cost calculator.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="compare/wcag-accessibility-tools.html">Compare WCAG Tools &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge green">20%–50% Partner Stack Guide</span>
+            <h3>B2B SaaS Stack &amp; Partner Programs Compared</h3>
+            <p>Compare Apify (20%), Beehiiv (50%), n8n (30%), Shopify (20%), Vultr ($100 CPA), Zoho, Cloudflare &amp; Printify + dual budget/commission calculator.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="compare/stack-partners.html">Compare Partner Stack &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge green">12 Verified Real-World Programs</span>
+            <h3>Finance, Health, Travel &amp; Business Hub</h3>
+            <p>Compare Wise, Airwallex, IBKR, Garmin, Thorne, Cronometer, SafetyWing, Airalo, NordVPN, Notion (<code>50%</code>), HubSpot (<code>30%</code>) &amp; FreshBooks + ROI calculators.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="compare/real-world-finance-business-tools.html">Compare Real-World Stack &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge green">Live 2026 Dataset &bull; 1,134 Sites</span>
+            <h3>Industry Benchmark &amp; Verified Directory</h3>
+            <p>Compare 8 industries on DMARC, <code>/llms.txt</code> AI-GEO &amp; WCAG 2.2 readiness, test your domain vs median live, or claim a <code>$49–$299</code> Partner Slot.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="directory/index.html">Open 2026 Leaderboard &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge green">Weekly Zero-PII Briefing &bull; RSS</span>
+            <h3>The SitePulse Data Briefing &amp; Sponsor Hub</h3>
+            <p>Weekly DMARC, OWASP, AI-Search movers &amp; SaaS pricing diffs backed by 1,134+ domains — plus interactive <code>$199–$1,499</code> B2B sponsor ROI calculator.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="newsletter/index.html">Read Briefing &amp; Media Kit &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge green">Parquet + CSV + SQLite &bull; Zero PII</span>
+            <h3>Quarterly Research Datasets (Q4 2026)</h3>
+            <p>License <code>1,724</code> anonymized domain audits across 10 verticals (DMARC, AI-GEO, WCAG 2.2, Ecommerce CRO &amp; 4Q trends) in Apache Parquet, CSV &amp; SQLite (<code>$29–$199</code>).</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="datasets/index.html">Explore Research Datasets &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge green">繁體中文 + EN &bull; HK / SG / TW</span>
+            <h3>APAC 雙語財富與企業合規套件</h3>
+            <p>Localized HKD/SGD/TWD wealth compounding (<code>MPF/CPF/0050</code>), <code>+200bps</code> property yield stress-tester &amp; SMB audit kits (<code>$19–$59</code>).</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="apac/index.html">前往 APAC 雙語專區 &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge green">300 DPI RGBA &bull; 5 COLLECTIONS</span>
+            <h3>POD Seasonal &amp; Evergreen Merch Catalogs</h3>
+            <p><code>15</code> commercial <code>300 DPI</code> transparent RGBA + SVG print packs (Pets, Travel, Home-Gym, Stoic, Caf&eacute;), <code>13</code> Etsy tags/pack &amp; live Margin Calculator (<code>$14–$39</code>).</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="merch/index.html">Explore POD Packs &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge green">MIT License &bull; Shadow DOM &bull; 0 Cookies</span>
+            <h3>Embeddable SEO &amp; Pulse Apps Micro-Widgets</h3>
+            <p>Drop zero-dependency Concept B web components (Live DMARC Grade Badge, Browser AI-GEO <code>/llms.txt</code> Checker, and 13-App Pulse Showcase) onto any site or README.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="widgets/index.html">Open Widget Configurator &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge dark">Recurring MRR &bull; 8 Monitors</span>
+            <h3>Monitoring MRR &amp; Agency ROI Estimator</h3>
+            <p>Model exact engineering savings or white-label MSP resale margin across Starter (<code>$99/mo</code>), Growth (<code>$299/mo</code>) &amp; Agency (<code>$500/mo</code>) plans.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="tools/monitoring-mrr-roi-estimator.html">Estimate Monitoring ROI &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge ok">Live DoH &bull; Batch 25 Domains</span>
+            <h3>Bulk Multi-Domain DMARC, SPF &amp; MTA-STS Grader</h3>
+            <p>Audit up to 25 client or portfolio domains at once via live Cloudflare DoH for DMARC enforcement, SPF 10-lookup limits, CAA &amp; MTA-STS with CSV export.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/dmarc-policy-grader.html">Run Batch DMARC Audit &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge ok">Live DOM &bull; Google, AI &amp; OG</span>
+            <h3>Google SERP, AI Answer &amp; Open Graph Card Previewer</h3>
+            <p>Paste any live <code>&lt;head&gt;</code> snippet to score pixel width, AI citation readiness, LinkedIn &amp; X social cards, and export clean HTML + <code>WebPage</code> JSON-LD.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="tools/meta-og-ai-preview.html">Preview Meta &amp; OG Cards &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge dark">Live DoH &bull; $29/$149/mo Seal</span>
+            <h3>AI-Agent &amp; Email Trust Verified Badge Generator</h3>
+            <p>Verify DMARC &amp; SPF via Cloudflare DoH, score 5 security &amp; AI pillars, and generate Concept <code>B</code> SHA-256 vector SVG seals in Card, Pill, or Seal styles.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="tools/verified-trust-badge-generator.html">Generate Trust Badge &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge ok">Client-Side &bull; CC1&ndash;CC9 + DoH</span>
+            <h3>SOC 2 Type I Readiness &amp; Trust Policy Generator</h3>
+            <p>Score 10 SOC 2 controls, verify live DMARC/CAA hygiene via Cloudflare DoH, and export InfoSec Policy Markdown, Trust Center HTML &amp; RFC 9116 <code>security.txt</code>.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="tools/soc2-readiness-policy-generator.html">Build SOC 2 Policy &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge ok">GDPR &bull; Consent v2 &bull; EU AI Act</span>
+            <h3>GDPR &amp; EU AI Act Art. 50 Policy Generator</h3>
+            <p>Classify AI transparency triggers and export EU AI Act Art. 50 disclosures, GDPR privacy notices, <code>ai-disclosure.json</code> &amp; strict prior-consent Mode v2 JSON.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="tools/gdpr-eu-ai-act-generator.html">Generate GDPR &amp; AI Policies &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge dark">Tariffs &bull; 6 Channels &bull; Apify #24</span>
+            <h3>Cross-Border Landed Cost &amp; Tariff Margin Calculator</h3>
+            <p>Model FOB COGS, HS-chapter duties, Section 301 tariffs, import VAT/GST, +10% shock &amp; 6-marketplace net margins (Shopify, Amazon FBA, TikTok, Etsy, Walmart, eBay).</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="tools/landed-cost-tariff-margin-calculator.html">Calculate Landed Margins &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge green">Sheets + Notion &bull; Agency, SaaS &amp; Ecom</span>
+            <h3>Multi-Vertical RevOps &amp; Unit Economics Calculator</h3>
+            <p>Model Agency utilization &amp; scope-creep bleed, B2B SaaS MRR/NRR &amp; Quick Ratio, and Ecommerce SKU contribution margin &amp; MER with UTF-8 CSV &amp; Sheets formula exports.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="tools/revops-unit-economics-calculator.html">Model RevOps Margins &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Self-Serve Software & Cloud APIs -->
+    <section id="software" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Self-Serve Software &amp; Cloud APIs</div>
+          <h2>Built for Agencies, RevOps Teams &amp; AI Agents</h2>
+          <p class="sub">Close just one $1,500 client and your $49 toolkit pays for itself 30&times; over — zero monthly server fees, zero proxy bills, unlimited commercial rights.</p>
+        </div>
+
+        <div class="kit-banner">
+          <div>
+            <span class="badge dark">Instant .ZIP &bull; Commercial License</span>
+            <h3 style="font-size:28px;font-weight:800;letter-spacing:-0.03em;margin-bottom:10px;">Agency Lead-Audit &amp; Automation Kit</h3>
+            <p style="font-size:15px;color:var(--muted);margin-bottom:16px;">
+              Stop sending generic cold emails that get ignored. Attach verified live DMARC &amp; AI-Search diagnostics in seconds, then generate all 6 client fix deliverables in 60 seconds.
+            </p>
+            <div class="price-row" style="margin:0 0 20px;">
+              <span class="price">$49</span>
+              <span class="price-note">USD one-time &bull; unlimited client audits</span>
+            </div>
+            <div class="cta-row" style="margin-bottom:0;">
+              <a class="btn btn-primary" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Buy Agency Kit ($49) &rarr;</a>
+              <a class="btn btn-secondary" href="demo-report.html">View Live Sample Report</a>
+              <a class="btn btn-secondary" href="https://apify.com/sitepulsedigital" target="_blank" rel="noopener">All 9 Live Apify APIs</a>
+            </div>
+          </div>
+
+          <div class="pipeline-box">
+            <div class="pipe-head"><span>Included Inside The .ZIP</span><span class="pill-status pill-ok">COMMERCIAL RIGHTS</span></div>
+            <div class="pipe-step"><span>1. Importable n8n Workflow JSON</span><span class="pill-status pill-ok">1-Click</span></div>
+            <div class="pipe-arrow">&darr;</div>
+            <div class="pipe-step"><span>2. 7-in-1 Async Python HTTP + DoH Auditor</span><span class="pill-status pill-ok">$0 Proxy</span></div>
+            <div class="pipe-arrow">&darr;</div>
+            <div class="pipe-step"><span>3. Branded Executive HTML Report Renderer</span><span class="pill-status pill-neutral">White-Label</span></div>
+            <div class="pipe-arrow">&darr;</div>
+            <div class="pipe-step"><span>4. 60-Second 6-File Client Fix-Pack Generator</span><span class="pill-status pill-ok">Ready to Sell</span></div>
+          </div>
+        </div>
+
+        <div class="api-list">
+          <div class="api-row">
+            <div>
+              <div class="api-name">Revenue-Leak, Tech Stack &amp; AI-Search Auditor</div>
+              <div class="api-slug">sitepulsedigital/sitepulse-revenue-ai-auditor</div>
+            </div>
+            <div class="api-desc">7-in-1 B2B domain scoring, DMARC/SPF, 40+ tech &amp; ad pixels, <code>/llms.txt</code>, contacts &amp; pitch hooks.</div>
+            <div class="api-price">$0.01 / domain</div>
+            <a class="btn btn-secondary btn-sm" href="https://apify.com/sitepulsedigital/sitepulse-revenue-ai-auditor" target="_blank" rel="noopener">Run API &rarr;</a>
+          </div>
+          <div class="api-row">
+            <div>
+              <div class="api-name">Bulk Email Deliverability &amp; DMARC Guard</div>
+              <div class="api-slug">sitepulsedigital/bulk-email-deliverability-dmarc-guard</div>
+            </div>
+            <div class="api-desc">High-speed bulk MX, SPF lookup limit, DMARC, 10 DKIM selectors, BIMI, MTA-STS &amp; TLS expiry checker.</div>
+            <div class="api-price">$0.004 / domain</div>
+            <a class="btn btn-secondary btn-sm" href="https://apify.com/sitepulsedigital/bulk-email-deliverability-dmarc-guard" target="_blank" rel="noopener">Run API &rarr;</a>
+          </div>
+          <div class="api-row">
+            <div>
+              <div class="api-name">AI-Search /llms.txt &amp; JSON-LD Generator</div>
+              <div class="api-slug">sitepulsedigital/ai-agent-llms-txt-schema-generator</div>
+            </div>
+            <div class="api-desc">Auto-crawls business websites and builds production <code>/llms.txt</code>, <code>/llms-full.txt</code> &amp; Schema bundles.</div>
+            <div class="api-price">$0.05 / site</div>
+            <a class="btn btn-secondary btn-sm" href="https://apify.com/sitepulsedigital/ai-agent-llms-txt-schema-generator" target="_blank" rel="noopener">Run API &rarr;</a>
+          </div>
+          <div class="api-row">
+            <div>
+              <div class="api-name">SaaS Pricing Page &amp; Tier Change Monitor</div>
+              <div class="api-slug">sitepulsedigital/saas-pricing-tier-monitor</div>
+            </div>
+            <div class="api-desc">Extracts SaaS tiers, billing intervals, annual discounts, SSO/SOC2 gates &amp; SHA-256 change hashes.</div>
+            <div class="api-price">$0.015 / page</div>
+            <a class="btn btn-secondary btn-sm" href="https://apify.com/sitepulsedigital/saas-pricing-tier-monitor" target="_blank" rel="noopener">Run API &rarr;</a>
+          </div>
+          <div class="api-row">
+            <div>
+              <div class="api-name">SSL, OWASP Headers &amp; SOC2 Readiness Auditor</div>
+              <div class="api-slug">sitepulsedigital/ssl-security-headers-soc2-auditor</div>
+            </div>
+            <div class="api-desc">Vendor security audit for TLS 1.3, HSTS/CSP/cookies, CAA/DMARC, <code>security.txt</code> &amp; Trust Centers.</div>
+            <div class="api-price">$0.01 / domain</div>
+            <a class="btn btn-secondary btn-sm" href="https://apify.com/sitepulsedigital/ssl-security-headers-soc2-auditor" target="_blank" rel="noopener">Run API &rarr;</a>
+          </div>
+          <div class="api-row">
+            <div>
+              <div class="api-name">B2B Hiring, ATS &amp; Buying-Intent Trigger Monitor</div>
+              <div class="api-slug">sitepulsedigital/b2b-hiring-tech-trigger-monitor</div>
+            </div>
+            <div class="api-desc">Live Greenhouse/Lever/Ashby open role counts, hiring departments, MarTech/CRM stack &amp; intent scoring.</div>
+            <div class="api-price">$0.015 / company</div>
+            <a class="btn btn-secondary btn-sm" href="https://apify.com/sitepulsedigital/b2b-hiring-tech-trigger-monitor" target="_blank" rel="noopener">Run API &rarr;</a>
+          </div>
+          <div class="api-row">
+            <div>
+              <div class="api-name">Ecommerce Store Conversion (CRO) &amp; Pixel Auditor</div>
+              <div class="api-slug">sitepulsedigital/ecommerce-store-conversion-cro-auditor</div>
+            </div>
+            <div class="api-desc">Shopify/WooCommerce ad pixels, Klaviyo/SMS capture, reviews, BNPL, subscriptions &amp; catalog pricing.</div>
+            <div class="api-price">$0.015 / store</div>
+            <a class="btn btn-secondary btn-sm" href="https://apify.com/sitepulsedigital/ecommerce-store-conversion-cro-auditor" target="_blank" rel="noopener">Run API &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Done-For-You B2B Services & Interactive Self-Serve Checkout Switcher (M67) -->
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head center">
+          <div class="eyebrow">Transparent Pricing &amp; Self-Serve Checkout</div>
+          <h2>Fixed-Price Sprints, Instant Kits &amp; 24/7 Guardrails.</h2>
+          <p class="sub">Switch between done-for-you 24h fixes, instant self-serve kits, recurring monitoring, or pay-per-call APIs — zero sales calls and zero 404 checkout links.</p>
+        </div>
+
+        <div id="checkoutSwitcher" class="cs-shell" aria-label="Interactive self-serve checkout switcher">
+          <div class="cs-tabs" role="tablist" aria-label="Offer category">
+            <button type="button" class="cs-tab active" role="tab" aria-selected="true" data-cs-tab="sprints">24h–48h Fix Sprints ($299–$3.5k)</button>
+            <button type="button" class="cs-tab" role="tab" aria-selected="false" data-cs-tab="selfserve">Self-Serve Kits ($19–$199)</button>
+            <button type="button" class="cs-tab" role="tab" aria-selected="false" data-cs-tab="monitoring">Monitoring MRR ($99–$500/mo)</button>
+            <button type="button" class="cs-tab" role="tab" aria-selected="false" data-cs-tab="apis">Pay-Per-Call APIs ($0.004+)</button>
+          </div>
+
+          <div class="cs-controls">
+            <div class="cs-field">
+              <label for="csVerticalSelect">Business Vertical (1,134-Site Benchmark)</label>
+              <select id="csVerticalSelect" class="cs-select">
+                <option value="dental-clinics">Dental &amp; Private Clinics (Median 46/100)</option>
+                <option value="healthcare-medspa">Medical Spas &amp; Specialty Clinics (Median 44/100)</option>
+                <option value="law-firms">Law Firms &amp; Legal Practices (Median 52/100)</option>
+                <option value="cpa-firms">CPA, Tax &amp; Accounting Firms (Median 49/100)</option>
+                <option value="ecommerce-brands">DTC Ecommerce &amp; Shopify (Median 57/100)</option>
+                <option value="fintech-advisory">Wealth Advisory &amp; FinTech (Median 63/100)</option>
+                <option value="saas-b2b">B2B SaaS &amp; AI Platforms (Median 68/100)</option>
+                <option value="digital-agencies">Digital &amp; RevOps Agencies (Median 61/100)</option>
+              </select>
+            </div>
+            <div class="cs-field">
+              <label for="csDomainInput">Your Domain (Auto-Synced From Hero Scan)</label>
+              <input id="csDomainInput" class="cs-input" type="text" placeholder="e.g. harbourdental.hk" aria-label="Domain for checkout prefill" />
+            </div>
+            <div class="cs-payback-box">
+              <div class="cs-payback-grid">
+                <div class="cs-kpi"><small>Est. Leak at Risk</small><strong id="csLeakRange">$2,600–$4,900/mo</strong></div>
+                <div class="cs-kpi"><small>Est. Payback</small><strong id="csPaybackDays" class="emerald">~3 days</strong></div>
+                <div class="cs-kpi"><small>Peer Median</small><strong id="csPeerMedian">46/100</strong></div>
+              </div>
+              <svg width="100%" height="22" viewBox="0 0 300 22" role="img" aria-label="Estimated payback leverage bar">
+                <rect x="0" y="3" width="280" height="8" rx="4" fill="#e5e7eb" />
+                <rect id="csPaybackBarFill" x="0" y="3" width="248" height="8" rx="4" fill="#059669" />
+                <text id="csPaybackBarLabel" x="0" y="20" font-size="10" font-weight="600" fill="#52525b">$299 24h Express Fix • ~3d payback</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="cs-summary-row">
+            <span id="csSummaryNote">Dental &amp; Private Clinics — $299 24h Express Fix covers itself with 1-2 recovered treatment plans.</span>
+            <a id="csPlaybookLink" class="btn btn-secondary btn-sm" href="industries/dental-clinics.html">Open Vertical Playbook &rarr;</a>
+          </div>
+
+          <!-- Panel 1: Done-For-You 24h-48h Fix Sprints -->
+          <div class="cs-panel" data-cs-panel="sprints">
+            <div class="grid-3">
+              <div class="card">
+                <span class="badge green">24-Hour Express</span>
+                <h3>Express Deliverability &amp; AI Fix</h3>
+                <div class="price-row">
+                  <span class="price">$299</span>
+                  <span class="price-note">USD flat fee</span>
+                </div>
+                <p>Fastest way to keep quotes &amp; invoices out of spam and become visible to ChatGPT, Claude &amp; Perplexity.</p>
+                <ul class="checklist">
+                  <li>Verified SPF &amp; DMARC DNS record kit</li>
+                  <li>Custom <code>/llms.txt</code> &amp; AI <code>robots.txt</code></li>
+                  <li>Organization / LocalBusiness JSON-LD</li>
+                  <li>Delivered ready-to-deploy in 24 hours</li>
+                </ul>
+                <div class="card-foot">
+                  <a class="btn btn-primary" style="width:100%;" data-cs-subject="Book 24-Hour Express Fix ($299)" href="mailto:vito@sitepulsedigital.com?subject=Book%2024-Hour%20Express%20Fix%20(%24299)">Book 24h Fix ($299) &rarr;</a>
+                </div>
+              </div>
+
+              <div class="card featured">
+                <span class="badge dark">Most Popular</span>
+                <h3>48-Hour Full Fix Sprint</h3>
+                <div class="price-row">
+                  <span class="price">$1,500</span>
+                  <span class="price-note">USD fixed price</span>
+                </div>
+                <p>Complete hands-on deployment for clinics, CPAs, law firms &amp; studios with live verification.</p>
+                <ul class="checklist">
+                  <li>Hands-on SPF, DKIM &amp; DMARC deployment</li>
+                  <li>Full AI-Search (GEO) &amp; rich Schema setup</li>
+                  <li>GA4, conversion pixel &amp; speed audit</li>
+                  <li>1-click WhatsApp &amp; inquiry capture widget</li>
+                  <li>Before &amp; after verified live scorecard</li>
+                </ul>
+                <div class="card-foot">
+                  <a class="btn btn-primary" style="width:100%;" data-cs-subject="48-Hour Fix Sprint ($1,500)" href="mailto:vito@sitepulsedigital.com?subject=48-Hour%20Fix%20Sprint%20(%241%2C500)">Book 48-Hour Sprint</a>
+                </div>
+              </div>
+
+              <div class="card">
+                <span class="badge">Full Automation</span>
+                <h3>24/7 AI Booking &amp; Capture Build</h3>
+                <div class="price-row">
+                  <span class="price">$3,500</span>
+                  <span class="price-note">USD complete setup</span>
+                </div>
+                <p>End-to-end automated lead capture, 24/7 WhatsApp/Web booking concierge, and CRM alerts.</p>
+                <ul class="checklist">
+                  <li>Everything in 48-Hour Fix Sprint</li>
+                  <li>24/7 AI WhatsApp &amp; Web qualification flow</li>
+                  <li>Automated review &amp; missed-inquiry follow-up</li>
+                  <li>Direct CRM, Sheets &amp; Slack/Telegram sync</li>
+                  <li>30-day post-launch monitoring included</li>
+                </ul>
+                <div class="card-foot">
+                  <a class="btn btn-secondary" style="width:100%;" data-cs-subject="Full AI Booking & Capture Build ($3,500)" href="mailto:vito@sitepulsedigital.com?subject=Full%20AI%20Booking%20%26%20Capture%20Build%20(%243%2C500)">Start Full Build</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Self-Serve Kits & Software -->
+          <div class="cs-panel" data-cs-panel="selfserve" hidden>
+            <div class="grid-3">
+              <div class="card featured">
+                <span class="badge dark">Live Gumroad Checkout</span>
+                <h3>Agency Lead-Audit &amp; Automation Kit</h3>
+                <div class="price-row">
+                  <span class="price">$49</span>
+                  <span class="price-note">USD one-time .ZIP</span>
+                </div>
+                <p>n8n workflow JSON, 7-in-1 zero-proxy Python DoH auditor, white-label Concept B HTML report &amp; 6-file client fix generator.</p>
+                <ul class="checklist">
+                  <li>Unlimited commercial client audits</li>
+                  <li>Zero monthly server or proxy bills</li>
+                  <li>Instant PayPal / card download on Gumroad</li>
+                </ul>
+                <div class="card-foot">
+                  <a class="btn btn-primary" style="width:100%;" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Buy Instant Download ($49) &rarr;</a>
+                </div>
+              </div>
+
+              <div class="card">
+                <span class="badge green">Zero-PII Parquet + CSV + SQLite</span>
+                <h3>Quarterly Research Datasets (Q4 2026)</h3>
+                <div class="price-row">
+                  <span class="price">$29–$199</span>
+                  <span class="price-note">USD commercial license</span>
+                </div>
+                <p>1,724 anonymized domain audits across 10 verticals in Apache Parquet v1.0, CSV, JSONL &amp; indexed SQLite Lakehouse.</p>
+                <ul class="checklist">
+                  <li>DMARC, OWASP, AI-GEO &amp; WCAG 2.2 schemas</li>
+                  <li>Free Q4 sample CSV/JSON included</li>
+                  <li>Deterministic SHA-256 verification manifest</li>
+                </ul>
+                <div class="card-foot">
+                  <a class="btn btn-secondary" style="width:100%;" href="datasets/index.html">Explore Research Datasets &rarr;</a>
+                </div>
+              </div>
+
+              <div class="card">
+                <span class="badge green">繁體中文 + EN &bull; HK / SG / TW</span>
+                <h3>APAC Bilingual &amp; POD Creator Packs</h3>
+                <div class="price-row">
+                  <span class="price">$14–$59</span>
+                  <span class="price-note">USD commercial bundles</span>
+                </div>
+                <p>Localized HK/SG/TW wealth, +200bps mortgage &amp; SMB audit editions plus 300-DPI RGBA Print-on-Demand collections.</p>
+                <ul class="checklist">
+                  <li>Interactive HKD/SGD/TWD &amp; POD margin tools</li>
+                  <li>Print-ready A4 PDFs &amp; UTF-8 BOM CSVs</li>
+                  <li>Zero-CDN offline browser calculators</li>
+                </ul>
+                <div class="card-foot">
+                  <a class="btn btn-secondary" style="width:100%;" href="apac/index.html">Explore APAC &amp; Creator Packs &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Continuous Monitoring MRR (Parity-locked to ventures/monitoring_mrr/plans.py) -->
+          <div class="cs-panel" data-cs-panel="monitoring" hidden>
+            <div class="grid-3">
+              <div class="card">
+                <span class="badge green">Weekly &bull; 5 Targets</span>
+                <h3>SitePulse Monitor Starter</h3>
+                <div class="price-row">
+                  <span class="price">$99</span>
+                  <span class="price-note">USD / month</span>
+                </div>
+                <p>Automated DMARC, SSL/SOC2, WCAG, RDAP &amp; AI Crawler regression protection with instant CRITICAL alerts.</p>
+                <ul class="checklist">
+                  <li>5 zero-proxy compliance &amp; DNS monitors</li>
+                  <li>Weekly Concept B executive diff digest</li>
+                  <li>Cancel anytime — zero annual lock-in</li>
+                </ul>
+                <div class="card-foot">
+                  <a class="btn btn-primary" style="width:100%;" data-cs-subject="Start SitePulse Monitor Starter ($99/mo)" href="mailto:vito@sitepulsedigital.com?subject=Start%20SitePulse%20Monitor%20Starter%20(%2499%2Fmo)">Activate Starter ($99/mo) &rarr;</a>
+                </div>
+              </div>
+
+              <div class="card featured">
+                <span class="badge dark">Daily &bull; 25 Targets</span>
+                <h3>SitePulse Monitor Growth</h3>
+                <div class="price-row">
+                  <span class="price">$299</span>
+                  <span class="price-note">USD / month</span>
+                </div>
+                <p>All 8 zero-proxy monitors including Competitor Pricing, Product Changelog &amp; Vendor SLA with Slack/Webhook alerts.</p>
+                <ul class="checklist">
+                  <li>Up to 25 domains &amp; competitor URLs</li>
+                  <li>Signed HTTPS webhooks + HIGH/CRITICAL alerts</li>
+                  <li>Interactive ROI &amp; payback estimator included</li>
+                </ul>
+                <div class="card-foot">
+                  <a class="btn btn-primary" style="width:100%;" data-cs-subject="Start SitePulse Monitor Growth ($299/mo)" href="mailto:vito@sitepulsedigital.com?subject=Start%20SitePulse%20Monitor%20Growth%20(%24299%2Fmo)">Activate Growth ($299/mo) &rarr;</a>
+                </div>
+              </div>
+
+              <div class="card">
+                <span class="badge">Every 6h &bull; 100 Targets</span>
+                <h3>SitePulse Monitor Agency</h3>
+                <div class="price-row">
+                  <span class="price">$500</span>
+                  <span class="price-note">USD / month</span>
+                </div>
+                <p>White-label Concept B client digests, client portal &amp; 6-hour surveillance across 100 client or competitor targets.</p>
+                <ul class="checklist">
+                  <li>All 8 monitors + white-label MSP resale rights</li>
+                  <li>Resell at $199–$499/mo per client (>90% margin)</li>
+                  <li>Model exact resale profit before starting</li>
+                </ul>
+                <div class="card-foot">
+                  <a class="btn btn-secondary" style="width:100%;" href="tools/monitoring-mrr-roi-estimator.html">Model Agency MRR ROI &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Live Pay-Per-Call Cloud APIs -->
+          <div class="cs-panel" data-cs-panel="apis" hidden>
+            <div class="grid-3">
+              <div class="card">
+                <span class="badge green">Public PPE &bull; $0.004/domain</span>
+                <h3>Bulk Email Deliverability &amp; DMARC Guard</h3>
+                <p>High-speed MX, RFC 7208 SPF 10-lookup, DMARC, 10 DKIM selectors, BIMI, MTA-STS &amp; TLS expiry API.</p>
+                <div class="card-foot">
+                  <a class="btn btn-primary btn-sm" style="width:100%;" href="https://apify.com/sitepulsedigital/bulk-email-deliverability-dmarc-guard" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+                </div>
+              </div>
+              <div class="card featured">
+                <span class="badge dark">Public PPE &bull; $0.01/domain</span>
+                <h3>Revenue-Leak &amp; AI-Search Auditor API</h3>
+                <p>7-in-1 B2B domain scoring, DMARC/SPF, 40+ tech &amp; ad pixels, <code>/llms.txt</code>, contacts &amp; pitch hooks over REST &amp; MCP.</p>
+                <div class="card-foot">
+                  <a class="btn btn-primary btn-sm" style="width:100%;" href="https://apify.com/sitepulsedigital/sitepulse-revenue-ai-auditor" target="_blank" rel="noopener">Run on Apify Store &rarr;</a>
+                </div>
+              </div>
+              <div class="card">
+                <span class="badge green">9 Public Live &bull; MCP Ready</span>
+                <h3>Full SitePulse Apify Store Portfolio</h3>
+                <p>Run SEC EDGAR, RDAP/WHOIS, SaaS Pricing, SOC2 Security Headers, Hiring Triggers &amp; Ecommerce CRO with zero proxies.</p>
+                <div class="card-foot">
+                  <a class="btn btn-secondary btn-sm" style="width:100%;" href="https://apify.com/sitepulsedigital" target="_blank" rel="noopener">Browse All 9 Live APIs &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- High-Ticket Industry Solutions -->
+    <section id="industries" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Industry Solutions</div>
+          <h2>Tailored Deliverability, Schema &amp; AI-Search Playbooks</h2>
+          <p class="sub">Inspect industry-specific technical leaks, live Cloudflare DoH checks, and interactive payback calculators built for high-LTV businesses.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge green">Private Clinics</span>
+            <h3>Dental Clinics</h3>
+            <p>Stop treatment plans &amp; recalls from hitting spam, deploy <code>Dentist</code> JSON-LD, and capture after-hours bookings.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="industries/dental-clinics.html">Dental Playbook &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">Legal Practices</span>
+            <h3>Law Firms</h3>
+            <p>Block partner email spoofing with enforced DMARC, deploy <code>LegalService</code> Schema, and capture AI-search retainers.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="industries/law-firms.html">Law Firm Playbook &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">Tax &amp; Advisory</span>
+            <h3>CPA &amp; Tax Firms</h3>
+            <p>Fix RFC 7208 10-lookup SPF breaks across tax portals, stop filing-season phishing, and deploy <code>AccountingService</code> Schema.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="industries/cpa-firms.html">CPA Playbook &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge dark">Shopify &amp; DTC</span>
+            <h3>Ecommerce Brands</h3>
+            <p>Recover Klaviyo abandoned-cart inbox placement, audit ad pixels &amp; CRO levers, and index catalogs for AI shopping.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="industries/ecommerce-brands.html">Ecommerce Playbook &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge green">APAC &amp; Global</span>
+            <h3>FinTech &amp; Wealth</h3>
+            <p>Enforce DMARC <code>p=reject</code>, OWASP/SOC2 headers &amp; <code>FinancialService</code> Schema for HK, SG &amp; global wealth firms.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="industries/fintech-wealth.html">FinTech &amp; Wealth Playbook &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge dark">SaaS &amp; DevTools</span>
+            <h3>B2B SaaS</h3>
+            <p>Win ChatGPT/Perplexity buyer shortlists with <code>/llms.txt</code> &amp; <code>SoftwareApplication</code> Schema, plus daily rival pricing diffs.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="industries/saas-b2b.html">B2B SaaS Playbook &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge green">Aesthetics &amp; ADA</span>
+            <h3>MedSpas &amp; Aesthetics</h3>
+            <p>Stop consult confirmations from hitting spam, eliminate ADA Title III contrast risk, and deploy <code>MedicalBusiness</code> Schema.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="industries/medspas-aesthetics.html">MedSpa Playbook &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">Remodeling &amp; Trades</span>
+            <h3>Home Contractors</h3>
+            <p>Keep $10k+ ServiceTitan/Jobber estimates out of homeowner spam and deploy <code>HomeAndConstructionBusiness</code> Schema.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="industries/home-contractors.html">Contractor Playbook &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">Studios &amp; Memberships</span>
+            <h3>Gyms &amp; Fitness Studios</h3>
+            <p>Recover Mindbody/Mariana Tek trial passes &amp; failed-card renewals and rank locally with <code>ExerciseGym</code> Schema.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="industries/gyms-fitness-studios.html">Fitness Studio Playbook &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge dark">Brokerages &amp; Wire Trust</span>
+            <h3>Real Estate Brokerages</h3>
+            <p>Block closing wire-fraud spoofing with DMARC <code>p=reject</code>, flatten CRM SPF &amp; deploy <code>RealEstateAgent</code> Schema.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="industries/real-estate-brokerages.html">Real Estate Playbook &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="brand" style="font-size:13.5px;font-weight:500;color:var(--muted);">
+          <span class="brand-svg" style="width:22px;height:22px;border-radius:6px;">
+            <svg width="14" height="14" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>&copy; 2026 SitePulse Digital. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+          <a href="industries/dental-clinics.html">Dental</a>
+          <a href="industries/medspas-aesthetics.html">MedSpas</a>
+          <a href="industries/home-contractors.html">Contractors</a>
+          <a href="industries/gyms-fitness-studios.html">Gyms &amp; Fitness</a>
+          <a href="industries/real-estate-brokerages.html">Real Estate</a>
+          <a href="industries/law-firms.html">Law Firms</a>
+          <a href="industries/cpa-firms.html">CPA Firms</a>
+          <a href="industries/ecommerce-brands.html">Ecommerce</a>
+          <a href="industries/fintech-wealth.html">FinTech &amp; Wealth</a>
+          <a href="industries/saas-b2b.html">B2B SaaS</a>
+          <a href="tools/monitoring-mrr-roi-estimator.html">Monitoring ROI</a>
+          <a href="tools/dmarc-checker.html">DMARC Checker</a>
+          <a href="tools/ai-crawler-robots-tester.html">AI Path Tester</a>
+          <a href="tools/ssl-security-header-grader.html">SSL Grader</a>
+          <a href="tools/dmarc-policy-grader.html">Batch DMARC</a>
+          <a href="tools/meta-og-ai-preview.html">Meta &amp; OG Preview</a>
+          <a href="tools/verified-trust-badge-generator.html">Trust Badge</a>
+          <a href="tools/soc2-readiness-policy-generator.html">SOC 2 Builder</a>
+          <a href="tools/gdpr-eu-ai-act-generator.html">GDPR &amp; EU AI Act</a>
+          <a href="tools/landed-cost-tariff-margin-calculator.html">Landed Cost Calc</a>
+          <a href="tools/revops-unit-economics-calculator.html">RevOps Calc</a>
+          <a href="compare/dmarc-monitoring-tools.html">DMARC Compare</a>
+          <a href="compare/ai-geo-llms-tools.html">AI-GEO Compare</a>
+          <a href="compare/wcag-accessibility-tools.html">WCAG Compare</a>
+          <a href="compare/stack-partners.html">Stack Partners</a>
+          <a href="compare/real-world-finance-business-tools.html">Real-World Hub</a>
+          <a href="directory/index.html">2026 Directory</a>
+          <a href="datasets/index.html">Research Datasets</a>
+          <a href="apac/index.html">APAC 雙語版</a>
+          <a href="merch/index.html">POD Merch</a>
+          <a href="newsletter/index.html">Data Newsletter</a>
+          <a href="widgets/index.html">Embed Widgets</a>
+          <a href="mods/index.html">Game Mods</a>
+          <a href="games/index.html">Pulse Arcade</a>
+          <a href="tools/schema-generator.html">Schema Builder</a>
+          <a href="tools/llms-txt-generator.html">llms.txt</a>
+          <a href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Agency Kit</a>
+          <a href="https://apify.com/sitepulsedigital" target="_blank" rel="noopener">Apify APIs</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="mailto:vito@sitepulsedigital.com">vito@sitepulsedigital.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById("heroAuditForm");
+      const input = document.getElementById("heroDomainInput");
+      const btn = document.getElementById("heroScanBtn");
+      const titleEl = document.getElementById("lwDomainTitle");
+      const pillEl = document.getElementById("lwStatusPill");
+      const hNum = document.getElementById("lwHealthNum");
+      const hSub = document.getElementById("lwHealthSub");
+      const hArc = document.getElementById("lwHealthArc");
+      const gNum = document.getElementById("lwGeoNum");
+      const gSub = document.getElementById("lwGeoSub");
+      const gArc = document.getElementById("lwGeoArc");
+      const dmarcEl = document.getElementById("lwDmarc");
+      const spfEl = document.getElementById("lwSpf");
+      const mxEl = document.getElementById("lwMx");
+      const aiEl = document.getElementById("lwAi");
+      const noteEl = document.getElementById("lwActionNote");
+      const deepLink = document.getElementById("lwDeepLink");
+
+      function cleanDomain(raw) {
+        let s = (raw || "").trim().toLowerCase();
+        if (s.includes("@")) s = s.split("@").pop();
+        s = s.replace(/^https?:\/\//, "").split("/")[0].split("?")[0].replace(/^www\./, "");
+        return s.replace(/[^a-z0-9.-]/g, "");
+      }
+
+      async function doh(name, type) {
+        const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, {
+          headers: { accept: "application/dns-json" }
+        });
+        const j = await r.json();
+        return (j.Answer || []).map(a => String(a.data || "").replace(/^"|"$/g, ""));
+      }
+
+      function detectHost(mx) {
+        const joined = mx.join(" ").toLowerCase();
+        if (!joined) return "No MX Found";
+        if (joined.includes("google") || joined.includes("aspmx")) return "Google Workspace";
+        if (joined.includes("outlook") || joined.includes("protection.outlook")) return "Microsoft 365";
+        if (joined.includes("zoho")) return "Zoho Mail";
+        if (joined.includes("mimecast") || joined.includes("proofpoint")) return "Enterprise Relay";
+        if (joined.includes("proton")) return "Proton Mail";
+        return mx[0].split(" ").pop().replace(/\.$/, "").slice(0, 22);
+      }
+
+      function setPill(el, text, cls) {
+        el.textContent = text;
+        el.className = "pill-status " + cls;
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const domain = cleanDomain(input.value);
+        if (!domain || !domain.includes(".")) {
+          input.focus();
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "Scanning...";
+        titleEl.textContent = domain;
+        pillEl.textContent = "● SCANNING";
+        try {
+          const [mx, txt, dmarcTxt] = await Promise.all([
+            doh(domain, "MX"),
+            doh(domain, "TXT"),
+            doh("_dmarc." + domain, "TXT")
+          ]);
+          const spfRec = txt.find(t => t.toLowerCase().includes("v=spf1")) || "";
+          const dmarcRec = dmarcTxt.find(t => t.toLowerCase().includes("v=dmarc1")) || "";
+          const pMatch = dmarcRec.match(/\bp=([a-z]+)/i);
+          const dmarcPol = pMatch ? pMatch[1].toLowerCase() : "missing";
+
+          let score = 20;
+          if (mx.length) score += 20;
+          if (spfRec) score += 25;
+          if (dmarcPol === "reject" || dmarcPol === "quarantine") score += 35;
+          else if (dmarcPol === "none") score += 15;
+
+          const grade = score >= 90 ? "A+" : score >= 80 ? "A" : score >= 65 ? "B" : score >= 45 ? "C" : "D";
+          const circ = 163.36;
+          hNum.textContent = String(score);
+          hArc.setAttribute("stroke-dashoffset", String((circ * (1 - score / 100)).toFixed(1)));
+          hArc.setAttribute("stroke", score >= 80 ? "#059669" : score >= 55 ? "#d97706" : "#dc2626");
+          hSub.textContent = score >= 80 ? "Strong Auth" : "Leak Detected";
+
+          gNum.textContent = grade;
+          gArc.setAttribute("stroke-dashoffset", String((circ * (1 - score / 100)).toFixed(1)));
+          gSub.textContent = score >= 80 ? "Verified Live" : "Needs Fix";
+
+          if (dmarcPol === "reject" || dmarcPol === "quarantine") setPill(dmarcEl, dmarcPol.toUpperCase() + " • PASS", "pill-ok");
+          else if (dmarcPol === "none") setPill(dmarcEl, "p=none • MONITOR ONLY", "pill-warn");
+          else setPill(dmarcEl, "MISSING • SPAM RISK", "pill-bad");
+
+          if (spfRec) setPill(spfEl, "VALID • PASS", "pill-ok");
+          else setPill(spfEl, "MISSING SPF", "pill-bad");
+
+          setPill(mxEl, detectHost(mx), mx.length ? "pill-neutral" : "pill-warn");
+          setPill(aiEl, "Inspect in Deep Tool", "pill-neutral");
+          pillEl.textContent = "● LIVE RESULT";
+
+          if (score < 80) {
+            noteEl.textContent = "Issues found on " + domain + " — fix in 24h ($299).";
+            deepLink.textContent = "Fix in 24h ($299) →";
+            deepLink.href = "mailto:vito@sitepulsedigital.com?subject=" + encodeURIComponent("Fix " + domain + " in 24h ($299)");
+          } else {
+            noteEl.textContent = "Solid DNS on " + domain + ". Check AI bots & Schema next.";
+            deepLink.textContent = "Full Deep Audit →";
+            deepLink.href = "tools/dmarc-checker.html?domain=" + encodeURIComponent(domain);
+          }
+          document.dispatchEvent(new CustomEvent("sitepulse:domain-audited", { detail: { domain: domain, score: score } }));
+        } catch (err) {
+          pillEl.textContent = "● RETRY";
+          noteEl.textContent = "Could not query DNS right now. Try the full DMARC tool.";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Audit Live";
+        }
+      });
+    })();
+  </script>
+  <script src="assets/checkout-switcher.js" defer></script>
+  <script src="assets/conversion-lift.js" data-sp-context="default" defer></script>
+</body>
+</html>

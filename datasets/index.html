@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quarterly Anonymized Web Readiness Research Datasets (Q4 2026 · Parquet &amp; CSV) — SitePulse Digital</title>
+  <meta name="description" content="License strictly Zero-PII quarterly benchmark datasets across 1,724 audited domains in 10 verticals: DMARC, SPF, AI-Search /llms.txt, WCAG 2.2 AA &amp; Ecommerce CRO in Apache Parquet, CSV, JSONL &amp; SQLite ($29–$199)." />
+  <link rel="canonical" href="https://sitepulsedigital.com/datasets/index.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .disclosure-box {
+      background: #fafafa; border: 1px solid var(--border); border-left: 3px solid var(--emerald);
+      border-radius: 10px; padding: 14px 18px; font-size: 13px; color: var(--ink-secondary);
+      margin-top: 22px; line-height: 1.55;
+    }
+    .disclosure-box strong { color: var(--ink); }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px;
+    }
+    .kpi-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-box small { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+    .kpi-box strong { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); display: block; }
+    .kpi-box span { font-size: 12px; color: var(--emerald); font-weight: 600; }
+
+    .pack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+    .pack-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+    }
+    .pack-card.featured { border: 1.8px solid var(--ink); box-shadow: var(--shadow-md); }
+    .pack-tag {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+      background: #ecfdf5; color: var(--emerald); border: 1px solid #a7f3d0; width: fit-content;
+      margin-bottom: 12px;
+    }
+    .pack-card h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; color: var(--ink); }
+    .pack-price { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); margin: 6px 0 4px; }
+    .pack-price small { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .pack-desc { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.55; margin-bottom: 14px; }
+    .pack-list { list-style: none; padding: 0; margin: 0 0 18px; font-size: 13px; color: var(--ink-secondary); flex: 1; }
+    .pack-list li { padding: 6px 0; border-bottom: 1px solid #f3f4f6; }
+    .pack-list li:last-child { border-bottom: none; }
+    .hash-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+      background: #fafafa; border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 10px; color: var(--muted); margin-bottom: 14px; word-break: break-all;
+    }
+
+    .controls-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn {
+      font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .select-input {
+      padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: #ffffff; color: var(--ink); font-size: 13px; font-weight: 600; font-family: inherit;
+    }
+    .cmp-wrap {
+      overflow-x: auto; background: #ffffff; border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow-sm);
+    }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.cmp th, table.cmp td {
+      padding: 13px 15px; border-bottom: 1px solid #f3f4f6; text-align: left; vertical-align: middle;
+    }
+    table.cmp th {
+      background: #fafafa; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.cmp tr:last-child td { border-bottom: none; }
+    .schema-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; align-items: start; }
+    .code-box {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; line-height: 1.55; color: var(--ink); overflow-x: auto; white-space: pre;
+    }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px; box-shadow: var(--shadow-md);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start;
+    }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .metric-card {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .metric-card.best { background: #ffffff; border: 1.5px solid var(--ink); }
+    .metric-card small { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .metric-card strong { font-size: 22px; font-weight: 800; color: var(--ink); }
+    .metric-card span { display: block; font-size: 11.5px; color: var(--emerald); font-weight: 600; margin-top: 3px; }
+    .toast-ok { font-size: 12.5px; font-weight: 600; color: var(--emerald); min-height: 18px; margin-top: 8px; }
+    @media (max-width: 960px) {
+      .kpi-strip, .pack-grid, .schema-grid, .calc-panel, .metric-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Benchmark Directory", "item": "https://sitepulsedigital.com/directory/index.html" },
+          { "@type": "ListItem", "position": 3, "name": "Quarterly Research Datasets (Q4 2026)", "item": "https://sitepulsedigital.com/datasets/index.html" }
+        ]
+      },
+      {
+        "@type": "DataCatalog",
+        "name": "SitePulse Digital Quarterly Web Technical Readiness Research Datasets",
+        "description": "Strictly Zero-PII quarterly anonymized datasets across 1,724 audited domains in 10 industries covering DMARC/SPF, AI-Search /llms.txt, WCAG 2.2 AA, and DTC Ecommerce CRO in Apache Parquet v1.0, CSV, JSONL, and SQLite.",
+        "url": "https://sitepulsedigital.com/datasets/index.html",
+        "publisher": {
+          "@type": "Organization",
+          "name": "SitePulse Digital",
+          "url": "https://sitepulsedigital.com/"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "SitePulse Q4 2026 Anonymized Multi-Vertical Web Technical Readiness Corpus",
+        "description": "1,724 strictly Zero-PII domain readiness records across 10 commercial verticals in Apache Parquet v1.0, RFC-4180 CSV, JSONL, and SQLite with SHA-256 verification manifests.",
+        "url": "https://sitepulsedigital.com/datasets/index.html",
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://sitepulsedigital.com/datasets/sample_2026q4_benchmarks.csv"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://sitepulsedigital.com/datasets/sample_2026q4_benchmarks.json"
+          }
+        ],
+        "creator": {
+          "@type": "Organization",
+          "name": "SitePulse Digital Research"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "name": "SitePulse Research Dataset License & Schema Explorer",
+        "url": "https://sitepulsedigital.com/datasets/index.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the dataset contain raw domain names, prospect emails, or personal data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every SitePulse Digital research release is strictly Zero-PII. Raw domain names, URLs, emails, and business names are stripped in memory prior to serialization, and record-level rows use non-reversible sequential cohort identifiers (SP-2026Q4-0001..N)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which file formats and analytics engines are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every table ships in identical Apache Parquet v1.0 (GZIP-compressed, compatible with DuckDB, PyArrow, Pandas, Polars, Spark, Snowflake, and BigQuery), RFC-4180 CSV, and UTF-8 JSONL. The $199 Complete Corpus also includes an indexed SQLite 3 database with 3 pre-built analytical views."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can security teams or agencies verify dataset integrity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every ZIP archive contains a MANIFEST_SHA256.json file and a zero-dependency starter_notebooks/analyze_dataset.py script that checks SHA-256 hashes across every Parquet, CSV, JSONL, SQLite, and PDF file."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="SitePulse Digital Home">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0a0a0a"/>
+          <path d="M12 34h12l6-16 8 28 6-14h8" fill="none" stroke="#059669" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>SitePulse Digital</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../directory/index.html">Benchmark Directory</a>
+        <a href="../newsletter/index.html">Data Briefing</a>
+        <a href="../compare/stack-partners.html">Stack Partners</a>
+        <a href="sample_2026q4_benchmarks.csv" download>Free CSV Sample</a>
+        <a href="#tiers" class="btn btn-primary btn-sm">License Datasets ($29–$199)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Q4 2026 Research Release · Apache Parquet v1.0 + CSV + JSONL + SQLite</span>
+        <h1>Quarterly Anonymized Web Technical Readiness Datasets</h1>
+        <p class="lead">
+          Strictly <strong>Zero-PII</strong> multi-vertical benchmark datasets built from <strong>1,724 audited domains</strong> across 10 commercial industries. Ready for DuckDB, PyArrow, Pandas, Polars, BI dashboards, VC/PE diligence, and AI/RAG evaluation pipelines — verified by cryptographic SHA-256 manifests.
+        </p>
+        <div class="cta-row">
+          <a href="#tiers" class="btn btn-primary">Compare License Tiers ($29 / $79 / $199)</a>
+          <a href="sample_2026q4_benchmarks.csv" download class="btn btn-secondary">Download Free Q4 Sample CSV</a>
+          <a href="sample_2026q4_benchmarks.json" download class="btn btn-secondary">Download JSON Sample</a>
+        </div>
+
+        <div class="disclosure-box">
+          <strong>Zero-PII Privacy &amp; Reproducibility Attestation:</strong> Every release is programmatically validated before packaging to contain <strong>zero raw domain names, zero website URLs, zero personal emails, and zero business names</strong>. Cohort records use sequential opaque IDs (<code>SP-2026Q4-0001..1724</code>) immune to rainbow-table domain hashing.
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <small>Anonymized Corpus</small>
+            <strong id="kpiAudits">1,724</strong>
+            <span>10 high-LTV commercial verticals</span>
+          </div>
+          <div class="kpi-box">
+            <small>DMARC Enforced Avg</small>
+            <strong id="kpiDmarc">41.9%</strong>
+            <span>58.1% remain spoofable (p=none/missing)</span>
+          </div>
+          <div class="kpi-box">
+            <small>AI-Search /llms.txt</small>
+            <strong id="kpiGeo">11.7%</strong>
+            <span>RFC 9309 + JSON-LD citation gap</span>
+          </div>
+          <div class="kpi-box">
+            <small>SHA-256 Corpus Digest</small>
+            <strong id="kpiHash">130fec3aba5a</strong>
+            <span>Verified Parquet + CSV + JSONL parity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tiers" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Commercial Licensing Tiers</span>
+          <h2>Instant Self-Serve Parquet &amp; CSV Dataset Packs</h2>
+          <p>One-time commercial research licenses for security teams, SEO/GEO agencies, SaaS product managers, and AI researchers — or subscribe annually for all 4 quarterly refreshes.</p>
+        </div>
+
+        <div class="pack-grid">
+          <article class="pack-card">
+            <span class="pack-tag">SKU 1 · Deliverability</span>
+            <h3>DMARC &amp; Email Security Benchmark Dataset</h3>
+            <div class="pack-price">$29 <small>one-time · single team</small></div>
+            <p class="pack-desc">3 typed tables covering DMARC policy enforcement, SPF RFC 7208 lookup limits, DKIM alignment, MTA-STS, CAA, and estimated monthly revenue leaks across 10 verticals.</p>
+            <ul class="pack-list">
+              <li><code>dmarc_vertical_benchmarks</code> (10 verticals × 18 cols)</li>
+              <li><code>dmarc_policy_distribution</code> (40 policy cohorts)</li>
+              <li><code>dmarc_cohort_records</code> (1,724 Zero-PII rows)</li>
+              <li>Apache Parquet v1.0 + RFC-4180 CSV + JSONL</li>
+              <li>Vector PDF Data Dictionary + SHA-256 verifier</li>
+            </ul>
+            <div class="hash-pill">ZIP: sitepulse_dmarc_email_security_dataset_2026q4_29.zip</div>
+            <a href="mailto:vito@sitepulsedigital.com?subject=License%20Request%3A%20DMARC%20%26%20Email%20Security%20Dataset%20%28Q4%202026%20-%20%2429%29&body=Hi%20SitePulse%20Research%2C%0A%0APlease%20send%20the%20instant%20checkout%20link%20for%20the%20Q4%202026%20DMARC%20%26%20Email%20Security%20Benchmark%20Dataset%20%28%2429%29." class="btn btn-secondary">License $29 Pack</a>
+          </article>
+
+          <article class="pack-card">
+            <span class="pack-tag">SKU 2 · AI-GEO + WCAG</span>
+            <h3>AI-Search (GEO), /llms.txt &amp; WCAG 2.2 Dataset</h3>
+            <div class="pack-price">$79 <small>one-time · agency / research</small></div>
+            <p class="pack-desc">3 typed tables quantifying /llms.txt adoption, RFC 9309 bot policies (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot), JSON-LD, ADA Title III risk &amp; EU AI Act Art. 50 flags.</p>
+            <ul class="pack-list">
+              <li><code>ai_geo_readiness_benchmarks</code> (10 verticals × 13 cols)</li>
+              <li><code>wcag_ada_risk_benchmarks</code> (10 verticals × 12 cols)</li>
+              <li><code>ai_geo_wcag_cohort_records</code> (1,724 Zero-PII rows)</li>
+              <li>Apache Parquet v1.0 + RFC-4180 CSV + JSONL</li>
+              <li>Vector PDF Data Dictionary + Python starter</li>
+            </ul>
+            <div class="hash-pill">ZIP: sitepulse_ai_geo_wcag_compliance_dataset_2026q4_79.zip</div>
+            <a href="mailto:vito@sitepulsedigital.com?subject=License%20Request%3A%20AI-Search%20GEO%20%26%20WCAG%202.2%20Dataset%20%28Q4%202026%20-%20%2479%29&body=Hi%20SitePulse%20Research%2C%0A%0APlease%20send%20the%20instant%20checkout%20link%20for%20the%20Q4%202026%20AI-Search%20GEO%20%26%20WCAG%202.2%20Dataset%20%28%2479%29." class="btn btn-secondary">License $79 Pack</a>
+          </article>
+
+          <article class="pack-card featured">
+            <span class="pack-tag">SKU 3 · Best Value · All 8 Tables + SQLite</span>
+            <h3>Complete Web Readiness Corpus + SQLite Lakehouse</h3>
+            <div class="pack-price">$199 <small>one-time · commercial / enterprise</small></div>
+            <p class="pack-desc">Every table from SKU 1 &amp; SKU 2 plus DTC Ecommerce CRO platform cohorts (Shopify/Woo/BigCommerce), 4-quarter longitudinal trends (2026Q1–Q4), and an indexed SQLite 3 database.</p>
+            <ul class="pack-list">
+              <li>All <strong>8 typed tables</strong> in Parquet v1.0 + CSV + JSONL</li>
+              <li><strong>Indexed SQLite 3 database</strong> + 3 analytical SQL views</li>
+              <li>4-quarter trend series (<code>2026Q1..2026Q4</code>) + Ecommerce CRO</li>
+              <li>Executive Research Brief Vector PDF + SQL/Python recipes</li>
+              <li>Commercial attribution rights for decks, blogs &amp; RAG evals</li>
+            </ul>
+            <div class="hash-pill">ZIP: sitepulse_complete_web_readiness_corpus_2026q4_199.zip</div>
+            <a href="mailto:vito@sitepulsedigital.com?subject=License%20Request%3A%20Complete%20Web%20Readiness%20Corpus%20%28Q4%202026%20-%20%24199%29&body=Hi%20SitePulse%20Research%2C%0A%0APlease%20send%20the%20instant%20checkout%20link%20%2F%20invoice%20for%20the%20Q4%202026%20Complete%20Web%20Readiness%20Corpus%20%28%24199%29." class="btn btn-primary">License $199 Complete Corpus</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Live Open Sample Preview (Q4 2026)</span>
+          <h2>Explore the 10-Vertical Benchmark Matrix</h2>
+          <p>Inspect live aggregated numbers directly from <code>sample_2026q4_benchmarks.json</code> before licensing the full 1,724-record Parquet &amp; SQLite release.</p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-row" role="group" aria-label="Filter verticals by category">
+            <button type="button" class="chip-btn active" data-ds-cat="all">All 10 Verticals</button>
+            <button type="button" class="chip-btn" data-ds-cat="B2B &amp; SaaS">B2B &amp; SaaS</button>
+            <button type="button" class="chip-btn" data-ds-cat="Ecommerce &amp; Agencies">Ecommerce &amp; Agencies</button>
+            <button type="button" class="chip-btn" data-ds-cat="Healthcare &amp; Legal">Healthcare &amp; Legal</button>
+            <button type="button" class="chip-btn" data-ds-cat="Local Services">Local Services</button>
+          </div>
+          <label for="dsSortSelect" style="font-size:13px;font-weight:600;color:var(--ink-secondary);">
+            Sort by:
+            <select id="dsSortSelect" class="select-input">
+              <option value="composite_score">Composite Score (High -> Low)</option>
+              <option value="dmarc_enforced_pct">DMARC Enforced %</option>
+              <option value="ai_geo_ready_pct">AI-Search /llms.txt %</option>
+              <option value="wcag_low_risk_pct">WCAG 2.2 Low-Risk %</option>
+              <option value="est_monthly_leak_usd">Est. Monthly Leak ($)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="cmp-wrap">
+          <table class="cmp" id="datasetPreviewTable">
+            <thead>
+              <tr>
+                <th>Vertical</th>
+                <th>Category</th>
+                <th>Sample (n)</th>
+                <th>Composite</th>
+                <th>DMARC Enforced</th>
+                <th>SPF &lt;=10</th>
+                <th>AI-GEO /llms.txt</th>
+                <th>WCAG Low-Risk</th>
+                <th>Est. Leak / Mo</th>
+              </tr>
+            </thead>
+            <tbody id="datasetPreviewBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="schema" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Typed Apache Parquet Schema &amp; Queries</span>
+          <h2>Inspect Exact Column Types &amp; Ready-to-Run DuckDB / SQLite Recipes</h2>
+        </div>
+
+        <div class="filter-row" style="margin-bottom:18px;" role="group" aria-label="Select dataset table schema">
+          <button type="button" class="chip-btn active" data-schema-tab="dmarc_vertical_benchmarks">dmarc_vertical_benchmarks</button>
+          <button type="button" class="chip-btn" data-schema-tab="dmarc_cohort_records">dmarc_cohort_records</button>
+          <button type="button" class="chip-btn" data-schema-tab="ai_geo_readiness_benchmarks">ai_geo_readiness_benchmarks</button>
+          <button type="button" class="chip-btn" data-schema-tab="wcag_ada_risk_benchmarks">wcag_ada_risk_benchmarks</button>
+          <button type="button" class="chip-btn" data-schema-tab="quarterly_trend_series">quarterly_trend_series</button>
+        </div>
+
+        <div class="schema-grid">
+          <div class="cmp-wrap">
+            <table class="cmp" id="schemaTable">
+              <thead>
+                <tr>
+                  <th>Column Name</th>
+                  <th>Parquet Type</th>
+                  <th>Nullability</th>
+                </tr>
+              </thead>
+              <tbody id="schemaTableBody"></tbody>
+            </table>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:8px;">DuckDB / PyArrow / SQLite Quick-Start</div>
+            <pre id="schemaCodePreview" class="code-box"></pre>
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="copyQueryBtn" class="btn btn-secondary btn-sm">Copy Query Snippet</button>
+              <a href="https://sitepulsedigital.gumroad.com" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Browse Gumroad Storefront</a>
+            </div>
+            <div id="copyQueryToast" class="toast-ok" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Build-vs-License ROI Calculator</span>
+          <h2>Estimate Research License Cost vs. In-House Scraping Engineering</h2>
+        </div>
+
+        <div class="calc-panel">
+          <div>
+            <label for="calcTierSelect" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Select Dataset License Tier</label>
+            <select id="calcTierSelect" class="select-input" style="width:100%;margin-bottom:16px;">
+              <option value="29">SKU 1 — DMARC &amp; Email Security Pack ($29 one-time)</option>
+              <option value="79">SKU 2 — AI-Search GEO &amp; WCAG 2.2 Pack ($79 one-time)</option>
+              <option value="199" selected>SKU 3 — Complete Corpus + SQLite Lakehouse ($199 one-time)</option>
+              <option value="499">Annual 4-Quarter Refresh Subscription ($499 / year)</option>
+            </select>
+
+            <label for="calcHourlyRate" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">
+              In-House Data Engineer Hourly Rate: <strong id="calcHourlyRateVal">$110/hr</strong>
+            </label>
+            <input type="range" id="calcHourlyRate" min="50" max="250" step="10" value="110" style="width:100%;margin-bottom:16px;accent-color:#0a0a0a;" />
+
+            <label for="calcBuildHours" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">
+              Estimated In-House Crawl, Parse &amp; Anonymize Effort: <strong id="calcBuildHoursVal">32 hrs</strong>
+            </label>
+            <input type="range" id="calcBuildHours" min="8" max="80" step="4" value="32" style="width:100%;margin-bottom:16px;accent-color:#0a0a0a;" />
+
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">
+              Need automated weekly monitoring or bespoke API feeds instead of static quarterly datasets? Pair with our <a href="https://apify.com/sitepulsedigital" target="_blank" rel="noopener">Apify Pay-Per-Event APIs</a> or <a href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">$49 Agency Automation Kit</a>.
+            </p>
+          </div>
+
+          <div>
+            <div class="metric-grid">
+              <div class="metric-card best">
+                <small>Selected License Cost</small>
+                <strong id="outLicenseCost">$199</strong>
+                <span id="outPerAudit">$0.12 / anonymized audit</span>
+              </div>
+              <div class="metric-card">
+                <small>In-House Build Equivalent</small>
+                <strong id="outBuildCost">$3,520</strong>
+                <span>Crawl + DoH + WCAG + QA</span>
+              </div>
+              <div class="metric-card">
+                <small>Net Engineering Savings</small>
+                <strong id="outNetSavings">$3,321</strong>
+                <span id="outRoiMultiple">17.7× instant payback</span>
+              </div>
+              <div class="metric-card">
+                <small>Included Format Parity</small>
+                <strong id="outFormats">Parquet + SQLite</strong>
+                <span>Zero-PII + SHA-256 manifest</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a id="outLicenseMailto" href="mailto:vito@sitepulsedigital.com?subject=Dataset%20License%20Request" class="btn btn-primary">Request Invoice / Instant Checkout</a>
+              <button type="button" id="copyLicenseBriefBtn" class="btn btn-secondary">Copy Procurement Summary</button>
+            </div>
+            <div id="copyLicenseToast" class="toast-ok" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="scopeEstimator" data-default-vertical="saas-b2b"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SitePulse Digital Research</strong> · Strictly Zero-PII Web Technical Readiness Datasets (Q4 2026) ·
+        <a href="mailto:vito@sitepulsedigital.com">vito@sitepulsedigital.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../directory/index.html">Benchmark Directory</a>
+        <a href="../newsletter/index.html">Data Briefing</a>
+        <a href="../compare/stack-partners.html">Stack Partners</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/scope-estimator.js"></script>
+  <script src="../assets/dataset-license-calc.js"></script>
+  <script src="../assets/conversion-lift.js" data-sp-context="saas-b2b" defer></script>
+</body>
+</html>

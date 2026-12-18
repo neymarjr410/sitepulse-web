@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best DMARC Monitoring &amp; Email Deliverability Tools Compared (2026) — SitePulse Digital</title>
+  <meta name="description" content="Side-by-side 2026 comparison of DMARC monitoring and email deliverability platforms: SitePulse Digital, Cloudflare DMARC, Postmark, PowerDMARC, dmarcian, EasyDMARC, and Valimail — with an interactive annual cost calculator." />
+  <link rel="canonical" href="https://sitepulsedigital.com/compare/dmarc-monitoring-tools.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .disclosure-box {
+      background: #fafafa; border: 1px solid var(--border); border-left: 3px solid var(--ink);
+      border-radius: 10px; padding: 14px 18px; font-size: 13px; color: var(--ink-secondary);
+      margin-top: 22px; line-height: 1.55;
+    }
+    .disclosure-box strong { color: var(--ink); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip-btn {
+      font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .cmp-wrap {
+      overflow-x: auto; background: #ffffff; border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow-sm);
+    }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.cmp th, table.cmp td {
+      padding: 15px 16px; border-bottom: 1px solid #f3f4f6; text-align: left; vertical-align: top;
+    }
+    table.cmp th {
+      background: #fafafa; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.cmp tr:last-child td { border-bottom: none; }
+    table.cmp tr.highlight-row { background: #fafafa; }
+    .vendor-name { font-weight: 800; color: var(--ink); font-size: 14.5px; display: block; margin-bottom: 2px; }
+    .vendor-sub { font-size: 12px; color: var(--muted); }
+    .price-cell { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; box-shadow: var(--shadow-md);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center;
+    }
+    .toggle-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      background: #fafafa; border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 10px; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    }
+    .toggle-row input { width: 16px; height: 16px; accent-color: #0a0a0a; cursor: pointer; }
+    .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .cost-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .cost-card.best { border: 1.5px solid var(--ink); background: #ffffff; }
+    .cost-card small { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .cost-card strong { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+    .cost-card span { display: block; font-size: 11.5px; color: var(--emerald); font-weight: 600; margin-top: 3px; }
+    .quick-doh {
+      background: #ffffff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 22px; box-shadow: var(--shadow-lg);
+    }
+    @media (max-width: 960px) {
+      .calc-panel { grid-template-columns: 1fr; }
+      .cost-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Comparison Guides", "item": "https://sitepulsedigital.com/compare/dmarc-monitoring-tools.html" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Best DMARC Monitoring and Email Deliverability Tools (2026)",
+        "itemListOrder": "https://schema.org/ItemListUnordered",
+        "numberOfItems": 7,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital (Bulk Apify API, Agency Kit & Diff Monitoring)" },
+          { "@type": "ListItem", "position": 2, "name": "Cloudflare DMARC Management" },
+          { "@type": "ListItem", "position": 3, "name": "Postmark DMARC Digests" },
+          { "@type": "ListItem", "position": 4, "name": "PowerDMARC" },
+          { "@type": "ListItem", "position": 5, "name": "dmarcian" },
+          { "@type": "ListItem", "position": 6, "name": "EasyDMARC" },
+          { "@type": "ListItem", "position": 7, "name": "Valimail" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the cheapest way to audit DMARC, SPF, and DKIM across 50+ client domains?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most traditional DMARC SaaS platforms charge per domain ($8 to $36+ per domain per month). For bulk auditing or agency prospecting across 50 to 5,000 domains, pay-per-event APIs such as SitePulse Bulk DMARC Guard ($0.004 per domain on Apify) or self-hosted audit toolkits cost a fraction of monthly per-domain SaaS seats."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should a business use Cloudflare DMARC Management vs a dedicated DMARC platform?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If your DNS is already hosted on Cloudflare and you only need basic free RUA sender visibility for 1 to 3 domains, Cloudflare DMARC Management is an excellent zero-cost baseline. If you need multi-domain alerts, SPF 10-lookup remediation, SSL/AI-search bundling, or hands-on DNS enforcement to p=reject, a dedicated monitoring stack or fixed-price fix sprint saves engineering time."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../index.html">
+          <span class="brand-svg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>SitePulse <span class="brand-sub">Digital</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm active" href="dmarc-monitoring-tools.html">DMARC Compare</a>
+          <a class="hide-sm" href="ai-geo-llms-tools.html">AI-GEO Compare</a>
+          <a class="hide-sm" href="wcag-accessibility-tools.html">WCAG Compare</a>
+          <a class="hide-sm" href="stack-partners.html">Stack Partners</a>
+          <a class="hide-sm" href="real-world-finance-business-tools.html">Real-World Hub</a>
+          <a class="hide-sm" href="../tools/dmarc-checker.html">DMARC Checker</a>
+          <a class="hide-sm" href="../demo-report.html">Sample Report</a>
+          <a class="btn btn-primary btn-sm" href="https://apify.com/sitepulsedigital/bulk-email-deliverability-dmarc-guard" target="_blank" rel="noopener">Bulk DMARC API ($0.004)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Home</a> <span>/</span> <span>Compare</span> <span>/</span> <strong>DMARC Monitoring Tools (2026)</strong></div>
+      <div class="hero-grid">
+        <div>
+          <div class="kicker"><span class="kicker-dot"></span>Independent 2026 Buyer's Guide &bull; 7 Platforms Compared</div>
+          <h1>Best DMARC Monitoring &amp; Email Deliverability Tools (2026)</h1>
+          <p class="lead">
+            Compare pricing, API/MCP automation, SPF 10-lookup handling, and agency multi-domain economics across
+            <strong>SitePulse Digital, Cloudflare DMARC, Postmark, PowerDMARC, dmarcian, EasyDMARC, and Valimail</strong>
+            — before paying per-domain SaaS markups.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#comparison-matrix">Jump to 7-Tool Matrix &darr;</a>
+            <a class="btn btn-secondary" href="#cost-calculator">Calculate Annual Cost</a>
+            <a class="btn btn-secondary" href="../tools/dmarc-checker.html">Run Free Live DNS Check</a>
+          </div>
+          <div class="disclosure-box" role="note" aria-label="Editorial and affiliate disclosure">
+            <strong>Editorial &amp; Affiliate Disclosure:</strong> This guide is maintained by SitePulse Digital. Some outbound references to third-party SaaS platforms may participate in partner or affiliate referral programs at no additional cost to you. Public starting prices are compiled from vendor pricing pages; we explicitly highlight where SitePulse Digital offers its own Pay-Per-Event Apify API, self-hosted kit, or managed fix sprint so you can compare objectively.
+          </div>
+        </div>
+
+        <div class="quick-doh" aria-label="Live DMARC quick check">
+          <div class="lw-head">
+            <div class="lw-brand">
+              <span class="brand-svg" style="width:24px;height:24px;border-radius:6px;">
+                <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                  <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span id="cmpDomainTitle">Check Your Domain First</span>
+            </div>
+            <span class="lw-live" id="cmpStatusPill">&#9679; LIVE DOH</span>
+          </div>
+          <form class="lw-form" id="cmpDohForm">
+            <input class="lw-input" id="cmpDomainInput" type="text" placeholder="Enter your domain (e.g. yourcompany.com)" aria-label="Domain to check" required />
+            <button class="btn btn-primary btn-sm" type="submit" id="cmpScanBtn">Check Now</button>
+          </form>
+          <div class="lw-rows">
+            <div class="lw-row"><span>DMARC Policy (<code>_dmarc</code>)</span><span class="pill-status pill-neutral" id="cmpDmarc">Enter Domain</span></div>
+            <div class="lw-row"><span>SPF Record (<code>v=spf1</code>)</span><span class="pill-status pill-neutral" id="cmpSpf">Enter Domain</span></div>
+            <div class="lw-row"><span>MX Mail Provider</span><span class="pill-status pill-neutral" id="cmpMx">Enter Domain</span></div>
+            <div class="lw-row"><span>Recommended Stack</span><span class="pill-status pill-ok" id="cmpRec">Compare Below</span></div>
+          </div>
+          <div class="lw-cta">
+            <span class="lw-note" id="cmpNote">100% browser-side Cloudflare DoH query. Zero signup.</span>
+            <a class="btn btn-secondary btn-sm" href="../tools/spf-dkim-builder.html">Build DNS Fixes &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 7-Tool Matrix -->
+    <section id="comparison-matrix">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Side-by-Side Comparison Matrix</div>
+          <h2>7 DMARC &amp; Deliverability Tools Compared</h2>
+          <p class="sub">Filter by your operating model — solo domain owner, multi-client digital agency, or automated RevOps / AI-agent workflow.</p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter DMARC tools">
+          <button type="button" class="chip-btn active" data-filter="all">All 7 Platforms</button>
+          <button type="button" class="chip-btn" data-filter="free">Has Free Tier</button>
+          <button type="button" class="chip-btn" data-filter="agency">Agency / Multi-Domain</button>
+          <button type="button" class="chip-btn" data-filter="api">API &amp; Automation</button>
+        </div>
+
+        <div class="cmp-wrap">
+          <table class="cmp" id="cmpTable">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Public Pricing</th>
+                <th>Best Fit</th>
+                <th>Bulk API / MCP</th>
+                <th>Bundled Checks</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row" data-tags="free agency api">
+                <td>
+                  <span class="vendor-name">SitePulse Digital</span>
+                  <span class="vendor-sub">Pay-Per-Event API + Agency Kit + Diff Retainer</span>
+                </td>
+                <td class="price-cell">$0.004/domain<br><span class="vendor-sub">$49 Kit &bull; $99/mo Monitor &bull; $299 Fix</span></td>
+                <td>Agencies, RevOps &amp; SMBs wanting instant fixes or bulk API without per-seat bloat</td>
+                <td><span class="pill-status pill-ok">Apify PPE + MCP</span></td>
+                <td>DMARC, SPF 10-lookup, 10 DKIM, BIMI, MTA-STS, SSL/OWASP, AI-Search <code>/llms.txt</code></td>
+                <td>
+                  <a class="btn btn-primary btn-sm" href="https://apify.com/sitepulsedigital/bulk-email-deliverability-dmarc-guard" target="_blank" rel="noopener">Run API &rarr;</a>
+                </td>
+              </tr>
+              <tr data-tags="free">
+                <td>
+                  <span class="vendor-name">Cloudflare DMARC Management</span>
+                  <span class="vendor-sub">Built into Cloudflare DNS Dashboard</span>
+                </td>
+                <td class="price-cell">$0<br><span class="vendor-sub">Requires Cloudflare DNS</span></td>
+                <td>Single-domain teams already hosting DNS on Cloudflare needing basic RUA visibility</td>
+                <td><span class="pill-status pill-neutral">DNS Only</span></td>
+                <td>Aggregate RUA sender list &amp; basic SPF/DKIM pass summary</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://www.cloudflare.com/application-services/products/email-security/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="free">
+                <td>
+                  <span class="vendor-name">Postmark DMARC Digests</span>
+                  <span class="vendor-sub">Lightweight Weekly Email Summary</span>
+                </td>
+                <td class="price-cell">$0 – $14/mo<br><span class="vendor-sub">Per domain for daily/API</span></td>
+                <td>Founders &amp; SaaS devs wanting a simple weekly inbox summary for 1 domain</td>
+                <td><span class="pill-status pill-warn">Paid Tier</span></td>
+                <td>Weekly RUA XML parsing &amp; source breakdown</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://dmarc.postmarkapp.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="free agency api">
+                <td>
+                  <span class="vendor-name">PowerDMARC</span>
+                  <span class="vendor-sub">Multi-Protocol Hosted Email Auth Suite</span>
+                </td>
+                <td class="price-cell">From $8/mo<br><span class="vendor-sub">Scales by domain &amp; volume</span></td>
+                <td>MSPs wanting hosted MTA-STS, TLS-RPT, BIMI &amp; hosted SPF dashboards</td>
+                <td><span class="pill-status pill-ok">REST API</span></td>
+                <td>DMARC XML, Hosted BIMI, Hosted MTA-STS, Threat Intel</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://powerdmarc.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="free agency">
+                <td>
+                  <span class="vendor-name">dmarcian</span>
+                  <span class="vendor-sub">Dedicated DMARC Forensics &amp; Compliance</span>
+                </td>
+                <td class="price-cell">From $24/mo<br><span class="vendor-sub">Scales by volume &amp; domains</span></td>
+                <td>Security &amp; compliance teams transitioning complex multi-vendor orgs to <code>p=reject</code></td>
+                <td><span class="pill-status pill-warn">Enterprise</span></td>
+                <td>Deep RUA/RUF XML forensics, Domain Overview, SPF Surveyor</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://dmarcian.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="free agency api">
+                <td>
+                  <span class="vendor-name">EasyDMARC</span>
+                  <span class="vendor-sub">MSP Portal &amp; Managed SPF Flattening</span>
+                </td>
+                <td class="price-cell">From $35.99/mo<br><span class="vendor-sub">Per-domain MSP tiers</span></td>
+                <td>IT MSPs managing hosted EasySPF dynamic flattening across client tenants</td>
+                <td><span class="pill-status pill-ok">MSP API</span></td>
+                <td>EasySPF flattening, RUA dashboards, Reputation &amp; Blacklist checks</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://easydmarc.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="api">
+                <td>
+                  <span class="vendor-name">Valimail</span>
+                  <span class="vendor-sub">Enterprise Automated Sender Authorization</span>
+                </td>
+                <td class="price-cell">Custom<br><span class="vendor-sub">Enterprise annual contract</span></td>
+                <td>Fortune 1000 &amp; regulated enterprises with 100+ approved SaaS mail senders</td>
+                <td><span class="pill-status pill-ok">Enterprise API</span></td>
+                <td>Automated Hosted SPF/DMARC macro enforcement &amp; Brand Indicators</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://www.valimail.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Stack Cost Calculator -->
+    <section id="cost-calculator" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Interactive Cost &amp; ROI Estimator</div>
+          <h2>Calculate Your Annual DMARC Monitoring Cost</h2>
+          <p class="sub">Slide your domain count to compare traditional per-domain SaaS fees against pay-per-event APIs, self-hosted agency automation, and fixed-price remediation.</p>
+        </div>
+
+        <div class="calc-panel">
+          <div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Domains to Audit / Monitor</span>
+                <strong id="lblDomains">25 domains</strong>
+              </div>
+              <input id="rngDomains" type="range" min="1" max="250" value="25" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Checks per Month per Domain</span>
+                <strong id="lblFreq">4&times; / month (Weekly)</strong>
+              </div>
+              <input id="rngFreq" type="range" min="1" max="30" value="4" />
+            </div>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="chkApi" checked />
+              <span>Need automated n8n / Python / MCP API workflows</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="chkFix" />
+              <span>Need done-for-you 24h DNS + <code>/llms.txt</code> deployment</span>
+            </label>
+          </div>
+
+          <div>
+            <div class="cost-grid">
+              <div class="cost-card">
+                <small>Typical Per-Domain SaaS ($18/dom/mo)</small>
+                <strong id="outSaas">$5,400/yr</strong>
+                <span style="color:var(--bad);" id="outSaasSub">Linear per-domain seat tax</span>
+              </div>
+              <div class="cost-card best">
+                <small>SitePulse Apify PPE API ($0.004/check)</small>
+                <strong id="outApi">$4.80/yr</strong>
+                <span id="outApiSave">Save 99% vs per-domain SaaS</span>
+              </div>
+              <div class="cost-card">
+                <small>SitePulse Agency Audit Kit (One-Time)</small>
+                <strong>$49</strong>
+                <span>Unlimited client domains forever</span>
+              </div>
+              <div class="cost-card">
+                <small>SitePulse Managed Diff Retainer</small>
+                <strong id="outRetainer">$99/mo</strong>
+                <span id="outRetainerNote">Weekly alerts across 8 monitors</span>
+              </div>
+            </div>
+
+            <div class="cta-row" style="margin-bottom:0;">
+              <a class="btn btn-primary" id="calcPrimaryCta" href="https://apify.com/sitepulsedigital/bulk-email-deliverability-dmarc-guard" target="_blank" rel="noopener">Run Bulk DMARC API &rarr;</a>
+              <a class="btn btn-secondary" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Buy $49 Agency Kit</a>
+              <a class="btn btn-secondary" href="mailto:vito@sitepulsedigital.com?subject=DMARC%20Fix%20or%20Weekly%20Monitoring%20Inquiry">Book $299 Fix / $99/mo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buyer Personas -->
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Decision Framework</div>
+          <h2>Which Stack Fits Your Team Best?</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <span class="badge green">1–2 Domains</span>
+            <h3>Clinics, Law &amp; CPA Firms</h3>
+            <p>Use free <strong>Cloudflare DMARC</strong> or our <a href="../tools/dmarc-checker.html" style="text-decoration:underline;">Live DMARC Checker</a>. If records are missing, book a one-time <strong>$299 24-Hour Express Fix</strong> instead of a $36/mo dashboard you never log into.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="mailto:vito@sitepulsedigital.com?subject=Book%2024-Hour%20Express%20DMARC%20Fix%20(%24299)">Book 24h Fix ($299) &rarr;</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="badge dark">10–100+ Domains</span>
+            <h3>Agencies &amp; SEO Consultants</h3>
+            <p>Audit prospect &amp; client domains at <strong>$0.004/domain</strong> via Apify or run our <strong>$49 Agency Lead-Audit Kit</strong> locally to pitch $299–$1,500 deliverability &amp; GEO sprints with branded reports.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Get Agency Kit ($49) &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">Automation &amp; AI</span>
+            <h3>RevOps &amp; n8n Builders</h3>
+            <p>Connect our zero-proxy <strong>Bulk DMARC Guard API</strong> directly into n8n, Make, or MCP AI Agents to enrich CRM leads with SPF/DMARC/MX health before outbound sequences fire.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="https://apify.com/sitepulsedigital/bulk-email-deliverability-dmarc-guard" target="_blank" rel="noopener">Open Apify Actor &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">Compliance</span>
+            <h3>Enterprise &amp; SOC2 Teams</h3>
+            <p>For 100+ internal SaaS senders needing automated XML forensics &amp; dynamic SPF macros, evaluate <strong>dmarcian</strong>, <strong>EasyDMARC</strong>, or <strong>Valimail</strong> — paired with our <a href="../tools/ssl-security-header-grader.html" style="text-decoration:underline;">SSL Header Grader</a>.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="../tools/ssl-security-header-grader.html">Check SSL &amp; SOC2 &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="alt" style="padding:56px 0;">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:28px;">
+          <div class="eyebrow">Deliverability FAQ</div>
+          <h2>Common Questions Before Choosing a DMARC Tool</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-card">
+            <h3>Do I need a monthly DMARC SaaS subscription to reach <code>p=reject</code>?</h3>
+            <p>No. Reaching <code>p=quarantine</code> or <code>p=reject</code> requires auditing your active mail senders (Google Workspace, Microsoft 365, Klaviyo, Stripe, HubSpot), aligning DKIM and SPF under the RFC 7208 10-lookup cap, and publishing clean DNS TXT records. Once deployed, lightweight weekly diff alerts catch accidental DNS drift.</p>
+          </div>
+          <div class="faq-card">
+            <h3>What is the difference between DMARC XML RUA parsing and live DNS diff monitoring?</h3>
+            <p>RUA XML platforms parse daily aggregate delivery reports sent by Gmail/Yahoo/Microsoft to uncover unknown sending IPs. Live DNS diff monitors (like SitePulse) watch for broken SPF lookups, revoked DKIM keys, expired TLS certs, and accidental policy downgrades in real time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="brand" style="font-size:13.5px;font-weight:500;color:var(--muted);">
+          <span class="brand-svg" style="width:22px;height:22px;border-radius:6px;">
+            <svg width="14" height="14" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>&copy; 2026 SitePulse Digital. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="dmarc-monitoring-tools.html">DMARC Compare</a>
+          <a href="ai-geo-llms-tools.html">AI-GEO Compare</a>
+          <a href="wcag-accessibility-tools.html">WCAG Compare</a>
+          <a href="stack-partners.html">Stack Partners</a>
+          <a href="real-world-finance-business-tools.html">Real-World Hub</a>
+          <a href="../tools/dmarc-checker.html">DMARC Checker</a>
+          <a href="../tools/spf-dkim-builder.html">SPF/DKIM Builder</a>
+          <a href="../tools/ai-crawler-robots-tester.html">AI Path Tester</a>
+          <a href="../tools/ssl-security-header-grader.html">SSL Header Grader</a>
+          <a href="../demo-report.html">Sample Report</a>
+          <a href="../privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Filter buttons
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.dataset.filter;
+          document.querySelectorAll("#cmpTable tbody tr").forEach(tr => {
+            const tags = (tr.dataset.tags || "").split(/\s+/);
+            tr.style.display = f === "all" || tags.includes(f) ? "" : "none";
+          });
+        });
+      });
+
+      // Cost calculator
+      const rngDom = document.getElementById("rngDomains");
+      const rngFreq = document.getElementById("rngFreq");
+      const chkApi = document.getElementById("chkApi");
+      const chkFix = document.getElementById("chkFix");
+
+      function updateCalc() {
+        const domains = parseInt(rngDom.value, 10) || 1;
+        const freq = parseInt(rngFreq.value, 10) || 4;
+        document.getElementById("lblDomains").textContent = `${domains} domain${domains > 1 ? "s" : ""}`;
+        document.getElementById("lblFreq").textContent = `${freq}\u00d7 / month`;
+
+        const saasAnnual = domains * 18 * 12;
+        const apiAnnual = domains * freq * 12 * 0.004;
+        const savingsPct = Math.max(0, Math.min(99, Math.round((1 - apiAnnual / Math.max(1, saasAnnual)) * 100)));
+
+        document.getElementById("outSaas").textContent = `$${saasAnnual.toLocaleString()}/yr`;
+        document.getElementById("outApi").textContent = `$${apiAnnual.toFixed(2)}/yr`;
+        document.getElementById("outApiSave").textContent = `Save ~${savingsPct}% vs per-domain SaaS`;
+
+        const tierPrice = domains <= 5 ? "$99/mo" : domains <= 25 ? "$299/mo" : "$500/mo";
+        const tierLabel = domains <= 5 ? "Starter (up to 5 domains)" : domains <= 25 ? "Growth (up to 25 domains)" : "Agency White-Label (100+ domains)";
+        document.getElementById("outRetainer").textContent = tierPrice;
+        document.getElementById("outRetainerNote").textContent = tierLabel;
+
+        const cta = document.getElementById("calcPrimaryCta");
+        if (chkFix.checked) {
+          cta.textContent = "Book 24h Express Fix ($299) \u2192";
+          cta.href = "mailto:vito@sitepulsedigital.com?subject=" + encodeURIComponent(`24-Hour DMARC & AI-Search Fix for ${domains} domain(s) ($299)`);
+          cta.removeAttribute("target");
+        } else if (chkApi.checked) {
+          cta.textContent = "Run Bulk DMARC API ($0.004) \u2192";
+          cta.href = "https://apify.com/sitepulsedigital/bulk-email-deliverability-dmarc-guard";
+          cta.setAttribute("target", "_blank");
+        } else {
+          cta.textContent = "Buy Unlimited Agency Kit ($49) \u2192";
+          cta.href = "https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit";
+          cta.setAttribute("target", "_blank");
+        }
+      }
+
+      [rngDom, rngFreq, chkApi, chkFix].forEach(el => el.addEventListener("input", updateCalc));
+      updateCalc();
+
+      // Live Cloudflare DoH Quick Check
+      async function doh(name, type) {
+        const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, {
+          headers: { accept: "application/dns-json" }
+        });
+        const j = await r.json();
+        return (j.Answer || []).map(a => String(a.data || "").replace(/^"|"$/g, ""));
+      }
+
+      function setBadge(id, text, cls) {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        el.className = "pill-status " + cls;
+      }
+
+      document.getElementById("cmpDohForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const raw = document.getElementById("cmpDomainInput").value.trim().toLowerCase();
+        const domain = raw.replace(/^https?:\/\//, "").split("/")[0].replace(/^www\./, "").replace(/[^a-z0-9.-]/g, "");
+        if (!domain || !domain.includes(".")) return;
+        const btn = document.getElementById("cmpScanBtn");
+        btn.disabled = true;
+        btn.textContent = "Checking...";
+        document.getElementById("cmpDomainTitle").textContent = domain;
+        document.getElementById("cmpStatusPill").textContent = "\u25cf SCANNING";
+        try {
+          const [mx, txt, dmarc] = await Promise.all([
+            doh(domain, "MX"),
+            doh(domain, "TXT"),
+            doh("_dmarc." + domain, "TXT")
+          ]);
+          const spfRec = txt.find(t => t.toLowerCase().includes("v=spf1")) || "";
+          const dmarcRec = dmarc.find(t => t.toLowerCase().includes("v=dmarc1")) || "";
+          const pMatch = dmarcRec.match(/\bp=([a-z]+)/i);
+          const pol = pMatch ? pMatch[1].toLowerCase() : "";
+
+          if (pol === "reject" || pol === "quarantine") setBadge("cmpDmarc", pol.toUpperCase() + " \u2022 PASS", "pill-ok");
+          else if (pol === "none") setBadge("cmpDmarc", "p=none \u2022 MONITOR ONLY", "pill-warn");
+          else setBadge("cmpDmarc", "MISSING \u2022 SPAM RISK", "pill-bad");
+
+          if (spfRec) setBadge("cmpSpf", "VALID \u2022 PASS", "pill-ok");
+          else setBadge("cmpSpf", "MISSING SPF", "pill-bad");
+
+          const mxJoin = mx.join(" ").toLowerCase();
+          const host = !mxJoin ? "No MX" : mxJoin.includes("google") ? "Google Workspace" : mxJoin.includes("outlook") ? "Microsoft 365" : mxJoin.includes("zoho") ? "Zoho Mail" : "Custom MX";
+          setBadge("cmpMx", host, mx.length ? "pill-neutral" : "pill-warn");
+
+          if (!pol || pol === "none" || !spfRec) {
+            setBadge("cmpRec", "$299 24h Fix or DIY Builder", "pill-warn");
+            document.getElementById("cmpNote").textContent = "Authentication gaps detected on " + domain + " — compare fix options below.";
+          } else {
+            setBadge("cmpRec", "API Diff Monitor ($0.004)", "pill-ok");
+            document.getElementById("cmpNote").textContent = "Strong DMARC/SPF on " + domain + " — keep it protected with weekly diff alerts.";
+          }
+          document.getElementById("cmpStatusPill").textContent = "\u25cf LIVE RESULT";
+        } catch (err) {
+          document.getElementById("cmpStatusPill").textContent = "\u25cf RETRY";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Check Now";
+        }
+      });
+    })();
+  </script>
+  <script src="../assets/conversion-lift.js" data-sp-context="law-firms" defer></script>
+</body>
+</html>

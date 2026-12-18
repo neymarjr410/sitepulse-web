@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The SitePulse Data Briefing — Weekly Deliverability, AI-Search &amp; SaaS Pricing Diffs | Sponsor Media Kit</title>
+  <meta name="description" content="Weekly strictly Zero-PII data briefing covering DMARC enforcement, OWASP security, /llms.txt AI-Search readiness across 1,134+ domains, and SaaS pricing diffs. Transparent $199–$1,499 B2B sponsor slots." />
+  <link rel="canonical" href="https://sitepulsedigital.com/newsletter/index.html" />
+  <link rel="alternate" type="application/rss+xml" title="The SitePulse Data Briefing RSS" href="https://sitepulsedigital.com/newsletter/feed.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The SitePulse Data Briefing — Weekly Deliverability, AI-Search & SaaS Pricing Diffs" />
+  <meta property="og:description" content="Strictly Zero-PII weekly benchmarks across 1,134+ audited domains + SaaS pricing diffs + $199–$1,499 B2B sponsor media kit." />
+  <meta property="og:url" content="https://sitepulsedigital.com/newsletter/index.html" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --border: #e5e7eb;
+      --border-strong: #d4d4d8;
+      --ink: #0a0a0a;
+      --body: #27272a;
+      --muted: #52525b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--ink); }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 15px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #27272a; }
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .hero {
+      padding: 56px 0 42px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    h1 {
+      margin: 16px 0 12px;
+      font-size: clamp(30px, 4.4vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 740px;
+      margin: 0 0 24px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .kpi-val.emerald { color: var(--emerald); }
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .section {
+      padding: 46px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section h2 {
+      font-size: 26px;
+      letter-spacing: -0.025em;
+      margin: 0 0 8px;
+    }
+    .section-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 760px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .panel-soft {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    thead th {
+      background: var(--surface);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .tier-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tier-card.featured {
+      border-color: var(--ink);
+      box-shadow: 0 6px 24px rgba(10, 10, 10, 0.05);
+    }
+    .tier-price {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 8px 0 2px;
+    }
+    .tier-unit {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .tier-desc {
+      font-size: 13px;
+      color: var(--body);
+      margin: 0 0 14px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .field select, .field input[type="range"] {
+      width: 100%;
+    }
+    .field select {
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .out-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .out-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .out-box .k {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .out-box .v {
+      font-size: 21px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .disclosure {
+      margin-top: 20px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--emerald);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--ink); }
+    @media (max-width: 900px) {
+      .kpi-grid, .tier-grid, .two-col, .calc-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/"},
+          {"@type": "ListItem", "position": 2, "name": "The SitePulse Data Briefing", "item": "https://sitepulsedigital.com/newsletter/index.html"}
+        ]
+      },
+      {
+        "@type": "Periodical",
+        "name": "The SitePulse Data Briefing",
+        "url": "https://sitepulsedigital.com/newsletter/index.html",
+        "description": "Weekly Zero-PII Web Deliverability, OWASP Security, AI-Search (/llms.txt) benchmarks across 1,134+ domains and SaaS pricing diffs.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "SitePulse Digital",
+          "url": "https://sitepulsedigital.com/",
+          "email": "vito@sitepulsedigital.com"
+        },
+        "inLanguage": "en",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "SitePulse Data Briefing Sponsorship Tiers",
+        "itemListElement": [
+          {"@type": "Offer", "name": "Classified Link Slot", "price": "199", "priceCurrency": "USD"},
+          {"@type": "Offer", "name": "Tool & API Spotlight", "price": "299", "priceCurrency": "USD"},
+          {"@type": "Offer", "name": "Primary Issue Sponsor", "price": "499", "priceCurrency": "USD"},
+          {"@type": "Offer", "name": "4-Issue Monthly Takeover", "price": "1499", "priceCurrency": "USD"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does The SitePulse Data Briefing publish individual company names or private emails?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Every issue passes an automated Zero-PII validator and publishes strictly anonymized statistical benchmarks across 8 verticals plus public SaaS packaging patterns."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do B2B SaaS teams book a $199-$499 newsletter sponsorship?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the Sponsor ROI Estimator below and email vito@sitepulsedigital.com with your HTTPS landing URL, preferred issue week, and tier. Slots are confirmed asynchronously within 12 hours with UTM click tracking."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="SitePulse Digital Home">
+        <svg width="26" height="26" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="34" height="34" rx="7" fill="#0a0a0a"/>
+          <polyline points="5,18 11.5,18 14.5,9 19,25 22.5,16 29,16" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>SitePulse Digital</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#tools">14 Free Tools</a>
+        <a href="../directory/index.html">2026 Directory</a>
+        <a href="../compare/stack-partners.html">Stack Partners</a>
+        <a href="feed.xml">RSS Feed</a>
+        <a class="btn btn-primary" href="#sponsor" style="padding:7px 13px;font-size:12.5px;">Sponsor ($199&ndash;$499)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Weekly Zero-PII Intelligence &middot; Beehiiv &amp; RSS Ready</span>
+        <h1>The SitePulse Data Briefing: Deliverability, AI-Search &amp; SaaS Pricing Diffs</h1>
+        <p class="lead">
+          One crisp weekly report tracking real DMARC, OWASP, WCAG 2.2 AA, and <code>/llms.txt</code> AI-Search readiness across
+          <strong>1,134+ anonymized domains</strong> &mdash; paired with SaaS pricing &amp; packaging diffs and zero-fluff operator playbooks.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:vito@sitepulsedigital.com?subject=Subscribe%20to%20The%20SitePulse%20Data%20Briefing&amp;body=Please%20add%20me%20to%20the%20weekly%20Zero-PII%20SitePulse%20Data%20Briefing.">Subscribe Free (1-Click Email) &rarr;</a>
+          <a class="btn btn-ghost" href="feed.xml">Subscribe via RSS 2.0</a>
+          <a class="btn btn-ghost" href="issues.json">Open JSON Archive</a>
+          <a class="btn btn-emerald" href="#sponsor">Sponsor Media Kit ($199&ndash;$1,499)</a>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val">1,134+</div>
+            <div class="kpi-label">Anonymized Domains Benchmarked</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">41.2%</div>
+            <div class="kpi-label">Avg DMARC Enforced (p=quarantine/reject)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val emerald">11.3%</div>
+            <div class="kpi-label">Avg AI-GEO /llms.txt Readiness</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">$199&ndash;$499</div>
+            <div class="kpi-label">Direct B2B Sponsor Slots / Issue</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="issue-1">
+      <div class="wrap">
+        <h2>Inside Every Weekly Issue</h2>
+        <p class="section-sub">Two high-signal technical desks in a 4-minute Swiss Concept B briefing — zero scraped PII, zero vendor fluff.</p>
+
+        <div class="two-col">
+          <div class="panel">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#059669;text-transform:uppercase;">DESK 01 &middot; DELIVERABILITY, SECURITY &amp; AI-SEARCH MOVERS</div>
+            <h3 style="margin:6px 0 12px;font-size:18px;">8-Vertical Readiness Snapshot (Zero-PII Baseline)</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Vertical</th>
+                  <th>Score</th>
+                  <th>DMARC</th>
+                  <th>AI-GEO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>B2B SaaS &amp; AI Platforms</strong></td><td><span class="pill">68/100</span></td><td>54.1%</td><td>21.9%</td></tr>
+                <tr><td><strong>Wealth Advisory &amp; FinTech</strong></td><td><span class="pill">63/100</span></td><td>61.7%</td><td>12.8%</td></tr>
+                <tr><td><strong>Digital &amp; RevOps Agencies</strong></td><td><span class="pill">61/100</span></td><td>47.3%</td><td>18.8%</td></tr>
+                <tr><td><strong>DTC Ecommerce &amp; Shopify</strong></td><td>57/100</td><td>43.8%</td><td>14.6%</td></tr>
+                <tr><td><strong>Law Firms &amp; Legal Practices</strong></td><td>52/100</td><td>38.7%</td><td>7.7%</td></tr>
+                <tr><td><strong>CPA, Tax &amp; Accounting</strong></td><td>49/100</td><td>35.8%</td><td>6.7%</td></tr>
+                <tr><td><strong>Dental &amp; Private Clinics</strong></td><td>46/100</td><td>29.4%</td><td>5.2%</td></tr>
+                <tr><td><strong>MedSpas &amp; Specialty Clinics</strong></td><td>44/100</td><td>26.9%</td><td>4.6%</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:12.5px;color:#52525b;margin:12px 0 0;">
+              Full interactive leaderboard &amp; live Cloudflare DoH median comparison: <a href="../directory/index.html" style="font-weight:600;">2026 Benchmark Directory &rarr;</a>
+            </p>
+          </div>
+
+          <div class="panel-soft">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#059669;text-transform:uppercase;">DESK 02 &middot; SAAS PRICING &amp; PACKAGING DIFFS</div>
+            <h3 style="margin:6px 0 12px;font-size:18px;">Latest Pricing &amp; Metering Shifts Tracked</h3>
+            <div style="display:grid;gap:10px;">
+              <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;">
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                  <strong style="font-size:13px;">B2B CRM &amp; RevOps AI Add-Ons</strong>
+                  <span class="pill">+$25–$50/seat</span>
+                </div>
+                <p style="margin:5px 0 0;font-size:12.5px;color:#52525b;">AI enrichment gated behind Pro+ tiers; offload repetitive lookups to pay-per-event APIs ($0.004–$0.015/call).</p>
+              </div>
+              <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;">
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                  <strong style="font-size:13px;">DMARC Vendor Domain-Cap Jumps</strong>
+                  <span class="pill">$199 &rarr; $450/mo</span>
+                </div>
+                <p style="margin:5px 0 0;font-size:12.5px;color:#52525b;">Agencies hit per-domain overages above 5 domains when enforcing <code>p=reject</code>; fixed-tier diffing cuts cost 60%+.</p>
+              </div>
+              <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;">
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                  <strong style="font-size:13px;">AI-GEO Prompt Metering SaaS</strong>
+                  <span class="pill">$99–$499/mo</span>
+                </div>
+                <p style="margin:5px 0 0;font-size:12.5px;color:#52525b;">Fix <code>/llms.txt</code>, RFC 9309 bots, and JSON-LD first before paying recurring prompt-tracking fees.</p>
+              </div>
+              <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;">
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                  <strong style="font-size:13px;">WCAG Overlay Auto-Renewals</strong>
+                  <span class="pill">$490–$1,490/yr</span>
+                </div>
+                <p style="margin:5px 0 0;font-size:12.5px;color:#52525b;">Replace JS overlays with one-time source-code WCAG 2.2 AA remediation + weekly automated regression checks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sponsor">
+      <div class="wrap">
+        <h2>2026 Sponsorship Rate Card &amp; Interactive ROI Estimator</h2>
+        <p class="section-sub">
+          Reach Agency Founders, RevOps Leads, Security/Deliverability Engineers, and B2B SaaS Operators reading real diagnostic data.
+          Compatible with direct bookings, Beehiiv Ad Network CPC, and SparkLoop Boosts.
+        </p>
+
+        <div class="tier-grid">
+          <div class="tier-card">
+            <div>
+              <span class="pill">2 Slots / Issue</span>
+              <h3 style="margin:10px 0 0;font-size:16px;">Classified Link Slot</h3>
+              <div class="tier-price">$199</div>
+              <div class="tier-unit">per issue</div>
+              <p class="tier-desc">Concise 40-word high-intent link below the 8-vertical benchmark table with UTM tracking.</p>
+            </div>
+            <a class="btn btn-ghost" href="mailto:vito@sitepulsedigital.com?subject=SitePulse%20Data%20Briefing%20Sponsorship%20%E2%80%94%20Classified%20Link%20Slot%20(%24199)">Book $199 Slot</a>
+          </div>
+
+          <div class="tier-card">
+            <div>
+              <span class="pill">1 Slot / Issue</span>
+              <h3 style="margin:10px 0 0;font-size:16px;">Tool &amp; API Spotlight</h3>
+              <div class="tier-price">$299</div>
+              <div class="tier-unit">per issue</div>
+              <p class="tier-desc">Mid-issue technical placement directly alongside weekly SaaS Pricing Diffs &amp; Operator Stack.</p>
+            </div>
+            <a class="btn btn-ghost" href="mailto:vito@sitepulsedigital.com?subject=SitePulse%20Data%20Briefing%20Sponsorship%20%E2%80%94%20Tool%20%26%20API%20Spotlight%20(%24299)">Book $299 Slot</a>
+          </div>
+
+          <div class="tier-card featured">
+            <div>
+              <span class="pill">Most Popular &middot; 1 Slot</span>
+              <h3 style="margin:10px 0 0;font-size:16px;">Primary Issue Sponsor</h3>
+              <div class="tier-price">$499</div>
+              <div class="tier-unit">per issue</div>
+              <p class="tier-desc">Top-of-issue hero callout + dedicated 120-word spotlight + UTM button + Web &amp; RSS archive permanence.</p>
+            </div>
+            <a class="btn btn-primary" href="mailto:vito@sitepulsedigital.com?subject=SitePulse%20Data%20Briefing%20Sponsorship%20%E2%80%94%20Primary%20Issue%20Sponsor%20(%24499)">Book $499 Slot</a>
+          </div>
+
+          <div class="tier-card">
+            <div>
+              <span class="pill">Save $497</span>
+              <h3 style="margin:10px 0 0;font-size:16px;">4-Issue Takeover</h3>
+              <div class="tier-price">$1,499</div>
+              <div class="tier-unit">4 consecutive issues</div>
+              <p class="tier-desc">4&times; consecutive Primary Issue placements plus featured brand listing in Web Archive &amp; Media Kit PDF.</p>
+            </div>
+            <a class="btn btn-emerald" href="mailto:vito@sitepulsedigital.com?subject=SitePulse%20Data%20Briefing%20Sponsorship%20%E2%80%94%204-Issue%20Monthly%20Takeover%20(%241499)">Book $1,499 Bundle</a>
+          </div>
+        </div>
+
+        <div class="panel-soft">
+          <h3 style="margin:0 0 14px;font-size:18px;">Sponsor ROI &amp; Effective CPM Calculator</h3>
+          <div class="calc-grid">
+            <div>
+              <div class="field">
+                <label for="spTier"><span>Sponsorship Tier</span></label>
+                <select id="spTier">
+                  <option value="primary_headline">Primary Issue Sponsor ($499 / issue)</option>
+                  <option value="deep_dive_tool">Tool &amp; API Spotlight ($299 / issue)</option>
+                  <option value="classified_link">Classified Link Slot ($199 / issue)</option>
+                  <option value="monthly_takeover">4-Issue Monthly Takeover ($1,499 / 4 issues)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="spImpressions"><span>Estimated Impressions / Issue (Email + Web + Syndication)</span><span id="spImpressionsVal">5,000</span></label>
+                <input id="spImpressions" type="range" min="1000" max="50000" step="500" value="5000" />
+              </div>
+              <div class="field">
+                <label for="spCtr"><span>Expected Sponsor CTR</span><span id="spCtrVal">2.8%</span></label>
+                <input id="spCtr" type="range" min="0.5" max="6.0" step="0.1" value="2.8" />
+              </div>
+              <div class="field">
+                <label for="spConv"><span>Landing Page Lead Conversion</span><span id="spConvVal">6.0%</span></label>
+                <input id="spConv" type="range" min="1.0" max="20.0" step="0.5" value="6.0" />
+              </div>
+              <div class="field">
+                <label for="spLtv"><span>Average Customer LTV (USD)</span><span id="spLtvVal">$1,200</span></label>
+                <input id="spLtv" type="range" min="100" max="10000" step="100" value="1200" />
+              </div>
+            </div>
+
+            <div>
+              <div class="out-grid">
+                <div class="out-box"><div class="k">Placement Cost</div><div class="v" id="outPrice">$499</div></div>
+                <div class="out-box"><div class="k">Projected Clicks</div><div class="v" id="outClicks">140</div></div>
+                <div class="out-box"><div class="k">Effective CPC</div><div class="v" id="outCpc">$3.56</div></div>
+                <div class="out-box"><div class="k">Effective CPM</div><div class="v" id="outCpm">$99.80</div></div>
+                <div class="out-box"><div class="k">Qualified Leads</div><div class="v" id="outLeads">8</div></div>
+                <div class="out-box"><div class="k">Break-Even Deals</div><div class="v" id="outBreakEven">0.42 deals</div></div>
+                <div class="out-box"><div class="k">Est. Revenue (20% Close)</div><div class="v" style="color:#059669;" id="outRevenue">$1,920</div></div>
+                <div class="out-box"><div class="k">Modeled Return</div><div class="v" style="color:#059669;" id="outRoi">3.8x</div></div>
+              </div>
+              <a id="spBookCta" class="btn btn-primary" style="width:100%;" href="mailto:vito@sitepulsedigital.com?subject=SitePulse%20Data%20Briefing%20Sponsorship">Reserve Primary Issue Sponsor ($499) &rarr;</a>
+              <p style="font-size:11.5px;color:#71717a;margin:8px 0 0;">Illustrative planning model only; actual CTR and close rates depend on offer-market fit. Zero-call async booking via <strong>vito@sitepulsedigital.com</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclosure">
+          <strong>Editorial, Affiliate &amp; Zero-PII Disclosure:</strong> Every issue of The SitePulse Data Briefing is validated automatically to publish strictly anonymized aggregate statistics (zero prospect domains, zero personal emails). Partner mentions (Beehiiv, n8n, Apify, Shopify, Vultr, Zoho, Printify) and SparkLoop recommendations are clearly disclosed affiliate or sponsorship placements at zero extra cost to readers. See our full <a href="../compare/stack-partners.html" style="font-weight:600;">Stack &amp; Partner Comparison Hub</a> or <a href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" style="font-weight:600;">$49 Agency Automation Kit</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><strong>SitePulse Digital</strong> &middot; Pure-White Concept B Technical Diagnostics, Cloud APIs &amp; Weekly Data Intelligence</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../demo-report.html">Sample Audit Report</a>
+        <a href="../directory/index.html">2026 Benchmark Directory</a>
+        <a href="../compare/stack-partners.html">Stack Partners</a>
+        <a href="../tools/monitoring-mrr-roi-estimator.html">Monitoring MRR Estimator</a>
+        <a href="feed.xml">RSS 2.0 Feed</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/newsletter-sponsor-calc.js"></script>
+</body>
+</html>

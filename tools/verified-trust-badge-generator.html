@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI-Agent &amp; Email Trust Verified Badge Generator — SitePulse Digital</title>
+  <meta name="description" content="Audit DMARC &amp; SPF live via Cloudflare DoH, model your 5-pillar AI-Agent &amp; Security score (DMARC, TLS/OWASP, /llms.txt, AI Crawlers, WCAG 2.2), and generate Pure-White Concept B SHA-256 SVG trust badges with copy-paste embed code." />
+  <link rel="canonical" href="https://sitepulsedigital.com/tools/verified-trust-badge-generator.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .tool-grid {
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: start;
+    }
+    .panel-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .field-row { margin-bottom: 14px; }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px;
+    }
+    .field-hint { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .txt-input {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: #fafafa; color: var(--ink); font-size: 13.5px; font-family: inherit;
+    }
+    .txt-input:focus {
+      outline: none; background: #ffffff; border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.07);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; align-items: center; }
+    .chip-btn {
+      font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    .pillar-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+    .pillar-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: #fafafa;
+    }
+    .pillar-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px;
+    }
+    .pillar-range { width: 100%; accent-color: #0a0a0a; cursor: pointer; }
+    .pillar-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    .doh-box {
+      margin-top: 12px; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fafafa; font-family: ui-monospace, monospace; font-size: 12px; color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px;
+    }
+    .kpi-mini {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 11px; padding: 12px;
+    }
+    .kpi-mini small {
+      display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px;
+    }
+    .kpi-mini strong { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+
+    .preview-stage {
+      min-height: 240px; border: 1.5px dashed var(--border-strong); border-radius: 14px;
+      background: #fafafa; display: flex; align-items: center; justify-content: center;
+      padding: 24px; margin: 14px 0; overflow-x: auto;
+    }
+    .hash-bar {
+      padding: 10px 12px; border-radius: 9px; background: #fafafa; border: 1px solid var(--border);
+      font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--ink-secondary);
+      word-break: break-all; margin-bottom: 14px;
+    }
+    .code-pre {
+      margin: 8px 0 12px; padding: 12px; border-radius: 10px; background: #fafafa;
+      border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; line-height: 1.48; color: var(--ink); overflow-x: auto; white-space: pre-wrap;
+      word-break: break-all; max-height: 145px;
+    }
+    .tier-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px;
+    }
+    .tier-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tier-card.featured { border: 1.5px solid var(--ink); background: #fafafa; }
+    .tier-price { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); margin: 8px 0; }
+    .tier-list { margin: 12px 0 18px; padding-left: 18px; font-size: 13.5px; color: var(--ink-secondary); line-height: 1.65; }
+    .toast-ok { font-size: 12.5px; font-weight: 600; color: var(--emerald); min-height: 18px; margin-top: 8px; }
+
+    .cta-strip {
+      margin-top: 24px; background: #fafafa; border: 1.5px solid var(--ink); border-radius: 14px;
+      padding: 20px 24px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px;
+    }
+    @media (max-width: 960px) {
+      .tool-grid, .tier-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://sitepulsedigital.com/#free-tools" },
+          { "@type": "ListItem", "position": 3, "name": "AI-Agent & Email Trust Verified Badge Generator", "item": "https://sitepulsedigital.com/tools/verified-trust-badge-generator.html" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "SitePulse AI-Agent & Email Trust Verified Badge Generator",
+        "url": "https://sitepulsedigital.com/tools/verified-trust-badge-generator.html",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          { "@type": "Offer", "name": "Browser SHA-256 Preview", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Single Site Trust Verification", "price": "29", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Agency 25-Domain White-Label Plan", "price": "149", "priceCurrency": "USD" }
+        ],
+        "description": "Free client-side Cloudflare DoH trust auditor and Pure-White Concept B cryptographic SVG badge generator across DMARC, TLS/OWASP, /llms.txt, AI crawlers, and WCAG 2.2 AA."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What 5 trust pillars determine the SitePulse Trust Verified badge score?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The score combines DMARC & SPF enforcement (25 pts), TLS & OWASP security headers (25 pts), /llms.txt & XML sitemap readiness (15 pts), RFC 9309 AI crawler policy (15 pts), and WCAG 2.2 AA + EU AI Act Art. 50 readiness (20 pts)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between the free browser preview and $29/$149/mo verification plans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free browser tool performs live Cloudflare DNS-over-HTTPS DMARC/SPF checks and lets you model your 5-pillar score with a client SHA-256 digest and downloadable vector SVG. Paid Single ($29/mo) and Agency ($149/mo for 25 domains) subscriptions run automated server-side re-audits, sign HMAC-SHA256 certificates, host public proof pages, and serve live auto-updating SVG badges."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can agencies white-label the verified SVG trust badges for client websites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The $149/mo Agency plan supports up to 25 active client domains, 6-hour automated re-verification, webhook alerts, and custom white-label issuer attribution inside every badge and public proof ledger."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../index.html">
+          <span class="brand-svg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>SitePulse <span class="brand-sub">Digital</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="dmarc-policy-grader.html">Batch DMARC</a>
+          <a class="hide-sm" href="ssl-security-header-grader.html">SSL Grader</a>
+          <a class="hide-sm" href="ai-crawler-robots-tester.html">AI Crawlers</a>
+          <a class="hide-sm" href="monitoring-mrr-roi-estimator.html">Monitoring MRR</a>
+          <a class="hide-sm active" href="verified-trust-badge-generator.html">Trust Badge</a>
+          <a class="btn btn-primary btn-sm" href="#plans">Certify ($29/mo)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero" style="padding:44px 0 38px;">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Home</a> <span>/</span> <a href="../index.html#free-tools">Free Tools</a> <span>/</span> <strong>AI-Agent &amp; Email Trust Badge Generator</strong></div>
+      <div class="kicker"><span class="kicker-dot"></span>Live Cloudflare DoH + 5-Pillar SHA-256 Vector Seal &bull; Concept B SVG</div>
+      <h1 style="max-width:800px;">AI-Agent &amp; Email Trust Verified Badge Generator</h1>
+      <p class="lead" style="max-width:720px;">
+        Verify DMARC &amp; SPF live via Cloudflare DNS-over-HTTPS, model your 5-pillar technical trust posture (<code>DMARC</code>, <code>TLS/OWASP</code>, <code>/llms.txt</code>, <code>AI Crawlers</code>, <code>WCAG 2.2</code>), and export crisp vector SVG trust badges in Card, Pill, or Seal format.
+      </p>
+    </div>
+  </header>
+
+  <main style="padding:36px 0 64px;">
+    <div class="wrap">
+      <div class="tool-grid">
+        <!-- Left: Live DNS Audit & 5-Pillar Controls -->
+        <section class="panel-box" aria-label="Trust Audit & 5-Pillar Controls">
+          <div class="field-row">
+            <div class="field-label">
+              <label for="certDomainInput">Target Domain</label>
+              <span class="field-hint">Live DNS check via Cloudflare DoH</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input class="txt-input" id="certDomainInput" type="text" value="sitepulsedigital.com" placeholder="yourdomain.com" />
+              <button type="button" class="btn btn-primary" id="btnRunTrustAudit" style="white-space:nowrap;">Run Live DoH</button>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <span class="field-hint">Presets:</span>
+            <button type="button" class="chip-btn active" data-cert-preset="sitepulsedigital.com">sitepulsedigital.com</button>
+            <button type="button" class="chip-btn" data-cert-preset="stripe.com">stripe.com</button>
+            <button type="button" class="chip-btn" data-cert-preset="cloudflare.com">cloudflare.com</button>
+          </div>
+
+          <div class="doh-box" id="trustAuditStatus">Click "Run Live DoH" to fetch real _dmarc, SPF, CAA &amp; _mta-sts DNS records for your domain.</div>
+
+          <div class="field-row" style="margin-top:14px;">
+            <div class="field-label">
+              <label for="agencyIssuerInput">Issuer Label (White-Label in $149/mo Agency Plan)</label>
+              <span class="field-hint">Optional</span>
+            </div>
+            <input class="txt-input" id="agencyIssuerInput" type="text" value="SitePulse Digital" maxlength="42" placeholder="SitePulse Digital or Your Agency Name" />
+          </div>
+
+          <div class="pillar-list">
+            <div class="pillar-item">
+              <div class="pillar-head">
+                <label for="pDmarcScore">1. DMARC &amp; SPF Deliverability (Live DoH)</label>
+                <span id="pDmarcVal">25 / 25</span>
+              </div>
+              <input class="pillar-range" id="pDmarcScore" type="range" min="0" max="25" value="25" />
+              <div class="pillar-sub">Auto-scored from live DMARC (p=reject/quarantine), SPF RFC 7208 lookups &amp; MTA-STS.</div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-head">
+                <label for="pTlsScore">2. TLS &amp; OWASP Top-9 Headers</label>
+                <span id="pTlsVal">23 / 25</span>
+              </div>
+              <input class="pillar-range" id="pTlsScore" type="range" min="0" max="25" value="23" />
+              <div class="pillar-sub">Valid TLS cert + HSTS, CSP, X-Frame-Options, X-Content-Type-Options &amp; Referrer-Policy.</div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-head">
+                <label for="pLlmsScore">3. /llms.txt &amp; XML Sitemap Grounding</label>
+                <span id="pLlmsVal">14 / 15</span>
+              </div>
+              <input class="pillar-range" id="pLlmsScore" type="range" min="0" max="15" value="14" />
+              <div class="pillar-sub">Soft-404-safe /llms.txt, /llms-full.txt, XML sitemap &amp; indexable homepage.</div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-head">
+                <label for="pAiScore">4. RFC 9309 AI Crawler Policy</label>
+                <span id="pAiVal">14 / 15</span>
+              </div>
+              <input class="pillar-range" id="pAiScore" type="range" min="0" max="15" value="14" />
+              <div class="pillar-sub">Clean retrieval bot access for GPTBot, OAI-SearchBot, ClaudeBot &amp; PerplexityBot.</div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-head">
+                <label for="pWcagScore">5. WCAG 2.2 AA &amp; EU AI Act Art. 50</label>
+                <span id="pWcagVal">18 / 20</span>
+              </div>
+              <input class="pillar-range" id="pWcagScore" type="range" min="0" max="20" value="18" />
+              <div class="pillar-sub">Code-level accessibility hygiene, low ADA risk &amp; transparent AI widget notices.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Live Badge Preview & SHA-256 Embed Generator -->
+        <section class="panel-box" aria-label="Live SVG Badge & Embed Output">
+          <div class="kpi-strip">
+            <div class="kpi-mini">
+              <small>Total Score</small>
+              <strong id="certScoreVal">94/100</strong>
+            </div>
+            <div class="kpi-mini">
+              <small>Grade</small>
+              <strong id="certGradeVal">A</strong>
+            </div>
+            <div class="kpi-mini">
+              <small>Cert Tier</small>
+              <strong id="certTierBadge" style="font-size:15px;color:var(--emerald);">PLATINUM</strong>
+            </div>
+            <div class="kpi-mini">
+              <small>Pillars Passed</small>
+              <strong id="certPillarsVal">5 / 5</strong>
+            </div>
+          </div>
+
+          <div class="preset-row" style="margin:0 0 8px;">
+            <span class="field-hint">Badge Style:</span>
+            <button type="button" class="chip-btn active" data-badge-style="card">Verification Card (360&times;96)</button>
+            <button type="button" class="chip-btn" data-badge-style="pill">Compact Pill (280&times;44)</button>
+            <button type="button" class="chip-btn" data-badge-style="seal">Trust Seal (220&times;220)</button>
+          </div>
+
+          <div class="preview-stage" id="badgePreviewStage"></div>
+
+          <div class="hash-bar">
+            <strong>Client SHA-256 Digest Preview:</strong> <span id="certSha256Hash">computing...</span>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:12.5px;">HTML Footer / Trust Page Snippet</strong>
+            <button type="button" class="chip-btn" id="btnCopyHtml">Copy HTML</button>
+          </div>
+          <pre class="code-pre" id="embedHtmlCode"></pre>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:12.5px;">Markdown (GitHub / Docs / /llms.txt)</strong>
+            <button type="button" class="chip-btn" id="btnCopyMd">Copy Markdown</button>
+          </div>
+          <pre class="code-pre" id="embedMdCode"></pre>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:12.5px;">Self-Contained Inline Vector SVG</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="chip-btn" id="btnCopySvg">Copy SVG</button>
+              <button type="button" class="chip-btn" id="btnDownloadSvg">Download .SVG</button>
+            </div>
+          </div>
+          <pre class="code-pre" id="embedSvgCode"></pre>
+
+          <div class="toast-ok" id="badgeCopyToast"></div>
+        </section>
+      </div>
+
+      <!-- Hosted Server-Signed Micro-SaaS Plans -->
+      <section id="plans" aria-label="Cryptographic Verification Subscription Plans">
+        <div class="tier-grid">
+          <div class="tier-card">
+            <div>
+              <span class="badge ok">Single Domain &bull; 24h Re-Checks</span>
+              <h2 style="margin:10px 0 4px;">SitePulse Trust Verified &mdash; Single Site</h2>
+              <div class="tier-price">$29<span style="font-size:15px;font-weight:600;color:var(--muted);"> / month</span></div>
+              <p style="font-size:14px;color:var(--ink-secondary);margin:0;">Server-signed HMAC-SHA256 verification badge &amp; hosted public ledger page for one production domain.</p>
+              <ul class="tier-list">
+                <li><strong>1 verified domain</strong> re-audited every 24h automatically</li>
+                <li>Hosted <code>/verify/&lt;cert_id&gt;</code> proof ledger &amp; tamper-proof SVG endpoint</li>
+                <li>Auto-switches badge to <code>REVOKED</code> / warning if DMARC or TLS breaks</li>
+                <li>Zero-proxy monitoring backed by SitePulse analyzers</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" id="btnSingleCta" href="mailto:vito@sitepulsedigital.com?subject=Activate%20Trust%20Verified%20Single%20Plan%20(%2429%2Fmo)">Activate Single Site ($29/mo) &rarr;</a>
+          </div>
+
+          <div class="tier-card featured">
+            <div>
+              <span class="badge dark">Up to 25 Client Domains &bull; White-Label</span>
+              <h2 style="margin:10px 0 4px;">SitePulse Trust Verified &mdash; Agency</h2>
+              <div class="tier-price">$149<span style="font-size:15px;font-weight:600;color:var(--muted);"> / month</span></div>
+              <p style="font-size:14px;color:var(--ink-secondary);margin:0;">Resell cryptographic compliance proof &amp; white-label SVG seals across 25 client retainers every 6 hours.</p>
+              <ul class="tier-list">
+                <li><strong>Up to 25 active domains</strong> re-checked every 6 hours</li>
+                <li><strong>White-label issuer attribution</strong> inside every SVG badge &amp; proof page</li>
+                <li>REST API issuance (<code>POST /api/issue</code>) + signed client alert webhooks</li>
+                <li>$5.96/domain wholesale cost &mdash; bill clients $49–$199/mo retention proof</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" id="btnAgencyCta" href="mailto:vito@sitepulsedigital.com?subject=Activate%20Trust%20Verified%20Agency%20Plan%20(%24149%2Fmo)">Activate Agency 25-Domain Plan ($149/mo) &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="cta-strip">
+        <div>
+          <strong style="font-size:16px;color:var(--ink);">Need to fix DMARC, OWASP headers, /llms.txt, or WCAG gaps first?</strong>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--ink-secondary);">Explore our full monitoring suite, grab the $49 DIY Remediation Kit, or query our 23 Apify Store Cloud APIs.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="btn btn-secondary" href="dmarc-policy-grader.html">Batch DMARC Grader</a>
+          <a class="btn btn-secondary" href="monitoring-mrr-roi-estimator.html">Monitoring MRR ($99+)</a>
+          <a class="btn btn-primary" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Get $49 Agency Kit</a>
+          <a class="btn btn-secondary" href="https://apify.com/sitepulsedigital" target="_blank" rel="noopener">23 Apify APIs</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer style="border-top:1px solid var(--border);padding:26px 0;font-size:13px;color:var(--muted);">
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>&copy; 2026 SitePulse Digital &mdash; Zero-Proxy Client Verification Preview.</span>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="../index.html">Home</a>
+        <a href="dmarc-policy-grader.html">Batch DMARC</a>
+        <a href="meta-og-ai-preview.html">Meta &amp; OG Preview</a>
+        <a href="../directory/index.html">2026 Directory</a>
+        <a href="mailto:vito@sitepulsedigital.com">vito@sitepulsedigital.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let currentStyle = "card";
+      let lastDigest = "pending";
+
+      const domainEl = document.getElementById("certDomainInput");
+      const issuerEl = document.getElementById("agencyIssuerInput");
+      const statusEl = document.getElementById("trustAuditStatus");
+      const toastEl = document.getElementById("badgeCopyToast");
+
+      const pDmarc = document.getElementById("pDmarcScore");
+      const pTls = document.getElementById("pTlsScore");
+      const pLlms = document.getElementById("pLlmsScore");
+      const pAi = document.getElementById("pAiScore");
+      const pWcag = document.getElementById("pWcagScore");
+
+      function escXml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function cleanDomain(raw) {
+        return String(raw || "yourdomain.com")
+          .trim()
+          .toLowerCase()
+          .replace(/^https?:\/\//, "")
+          .split("/")[0]
+          .split("?")[0]
+          .split(":")[0]
+          .replace(/^www\./, "") || "yourdomain.com";
+      }
+
+      async function sha256Hex(text) {
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const buf = new TextEncoder().encode(text);
+            const digest = await window.crypto.subtle.digest("SHA-256", buf);
+            return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+          }
+        } catch (_err) {
+          /* fallback below */
+        }
+        let h1 = 0x811c9dc5;
+        let h2 = 0x9e3779b9;
+        for (let i = 0; i < text.length; i += 1) {
+          const c = text.charCodeAt(i);
+          h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+          h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+        }
+        return (h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0")).repeat(4);
+      }
+
+      function gradeForScore(s) {
+        if (s >= 95) return "A+";
+        if (s >= 85) return "A";
+        if (s >= 75) return "B";
+        if (s >= 65) return "C";
+        if (s >= 50) return "D";
+        return "F";
+      }
+
+      function tierForScore(s) {
+        if (s >= 90) return "PLATINUM";
+        if (s >= 80) return "GOLD";
+        if (s >= 70) return "VERIFIED";
+        return "PROVISIONAL";
+      }
+
+      function buildSvg(state) {
+        const domain = escXml(state.domain.slice(0, 38));
+        const issuer = escXml(state.issuer.slice(0, 34));
+        const fp = escXml(state.fingerprint);
+        const statusLbl = state.tier === "PROVISIONAL" ? "PROVISIONAL" : (state.tier === "PLATINUM" ? "PLATINUM VERIFIED" : (state.tier === "GOLD" ? "GOLD VERIFIED" : "TRUST VERIFIED"));
+        const accent = state.tier === "PROVISIONAL" ? "#D97706" : "#059669";
+        const chipBg = state.tier === "PROVISIONAL" ? "#FFFBEB" : "#ECFDF5";
+        const monogram = '<path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" fill="none" stroke="#0A0A0A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>';
+
+        if (currentStyle === "pill") {
+          return (
+            `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="44" viewBox="0 0 280 44" role="img" aria-label="${issuer} — ${domain} ${statusLbl} (${state.score}/100)">` +
+            `<rect x="1" y="1" width="278" height="42" rx="21" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>` +
+            `<g transform="translate(8,8) scale(0.43)">${monogram}</g>` +
+            `<circle cx="44" cy="22" r="4" fill="${accent}"/>` +
+            `<text x="54" y="18" font-family="Inter,-apple-system,sans-serif" font-size="10.5" font-weight="800" fill="${accent}" letter-spacing="0.4">${statusLbl}</text>` +
+            `<text x="54" y="33" font-family="Inter,-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0A0A0A">${domain}</text>` +
+            `<rect x="206" y="10" width="62" height="24" rx="12" fill="${chipBg}" stroke="${accent}" stroke-width="1"/>` +
+            `<text x="237" y="26" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0A0A0A">${state.score}/100</text>` +
+            `</svg>`
+          );
+        }
+
+        if (currentStyle === "seal") {
+          return (
+            `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="${issuer} Seal — ${domain} ${statusLbl} (${state.score}/100)">` +
+            `<rect x="2" y="2" width="216" height="216" rx="22" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>` +
+            `<rect x="10" y="10" width="200" height="200" rx="16" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1"/>` +
+            `<circle cx="110" cy="76" r="38" fill="#FFFFFF" stroke="${accent}" stroke-width="2.5"/>` +
+            `<g transform="translate(87,53) scale(0.72)">${monogram}</g>` +
+            `<rect x="34" y="122" width="152" height="20" rx="10" fill="${chipBg}" stroke="${accent}" stroke-width="1"/>` +
+            `<text x="110" y="135.5" text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-size="9.5" font-weight="800" fill="${accent}" letter-spacing="0.7">${statusLbl}</text>` +
+            `<text x="110" y="159" text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-size="12.5" font-weight="800" fill="#0A0A0A">${domain}</text>` +
+            `<text x="110" y="177" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#0A0A0A">SCORE ${state.score}/100 (${state.grade}) · ${state.passed}/5</text>` +
+            `<text x="110" y="196" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#6B7280">SHA256:${fp} · ${issuer}</text>` +
+            `</svg>`
+          );
+        }
+
+        const chips = [
+          { code: "DMARC", ok: state.dmarc >= 18 },
+          { code: "TLS", ok: state.tls >= 17 },
+          { code: "LLMS", ok: state.llms >= 10 },
+          { code: "AI", ok: state.ai >= 10 },
+          { code: "WCAG", ok: state.wcag >= 14 }
+        ];
+        const chipsSvg = chips.map((ch, i) => {
+          const x = 14 + i * 49;
+          const fill = ch.ok ? "#ECFDF5" : "#FEF2F2";
+          const stroke = ch.ok ? "#059669" : "#DC2626";
+          const txt = ch.ok ? "#065F46" : "#991B1B";
+          return (
+            `<rect x="${x}" y="66" width="44" height="18" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="1"/>` +
+            `<text x="${x + 22}" y="78.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700" fill="${txt}">${ch.code}</text>`
+          );
+        }).join("");
+
+        return (
+          `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="96" viewBox="0 0 360 96" role="img" aria-label="${issuer} Card — ${domain} ${statusLbl} (${state.score}/100)">` +
+          `<rect x="1" y="1" width="358" height="94" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>` +
+          `<rect x="12" y="12" width="42" height="42" rx="10" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1"/>` +
+          `<g transform="translate(15,15) scale(0.56)">${monogram}</g>` +
+          `<circle cx="67" cy="22" r="4" fill="${accent}"/>` +
+          `<text x="76" y="25.5" font-family="Inter,-apple-system,sans-serif" font-size="10" font-weight="800" fill="${accent}" letter-spacing="0.5">${statusLbl} · ${issuer}</text>` +
+          `<text x="64" y="45" font-family="Inter,-apple-system,sans-serif" font-size="14" font-weight="800" fill="#0A0A0A">${domain}</text>` +
+          `<rect x="272" y="12" width="76" height="42" rx="10" fill="${chipBg}" stroke="${accent}" stroke-width="1.2"/>` +
+          `<text x="310" y="34" text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-size="16" font-weight="800" fill="#0A0A0A">${state.score}</text>` +
+          `<text x="310" y="47" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="${accent}">${state.grade} · ${state.passed}/5</text>` +
+          chipsSvg +
+          `<text x="348" y="78.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.5" fill="#6B7280">SHA256:${fp}</text>` +
+          `</svg>`
+        );
+      }
+
+      async function renderAll() {
+        const d = parseInt(pDmarc.value, 10) || 0;
+        const t = parseInt(pTls.value, 10) || 0;
+        const l = parseInt(pLlms.value, 10) || 0;
+        const a = parseInt(pAi.value, 10) || 0;
+        const w = parseInt(pWcag.value, 10) || 0;
+
+        document.getElementById("pDmarcVal").textContent = `${d} / 25`;
+        document.getElementById("pTlsVal").textContent = `${t} / 25`;
+        document.getElementById("pLlmsVal").textContent = `${l} / 15`;
+        document.getElementById("pAiVal").textContent = `${a} / 15`;
+        document.getElementById("pWcagVal").textContent = `${w} / 20`;
+
+        const score = d + t + l + a + w;
+        const grade = gradeForScore(score);
+        const tier = tierForScore(score);
+        const passed = [d >= 18, t >= 17, l >= 10, a >= 10, w >= 14].filter(Boolean).length;
+        const domain = cleanDomain(domainEl.value);
+        const issuer = (issuerEl.value || "").trim() || "SitePulse Digital";
+
+        const canonical = JSON.stringify({
+          domain,
+          issuer,
+          pillars: { dmarc: d, tls_owasp: t, llms_txt: l, ai_crawlers: a, wcag: w },
+          score
+        });
+        lastDigest = await sha256Hex(canonical);
+        const fingerprint = lastDigest.slice(0, 12);
+        const previewCertId = "spcert_" + lastDigest.slice(0, 16);
+
+        document.getElementById("certScoreVal").textContent = `${score}/100`;
+        document.getElementById("certGradeVal").textContent = grade;
+        const tierEl = document.getElementById("certTierBadge");
+        tierEl.textContent = tier;
+        tierEl.style.color = tier === "PROVISIONAL" ? "#D97706" : "#059669";
+        document.getElementById("certPillarsVal").textContent = `${passed} / 5`;
+        document.getElementById("certSha256Hash").textContent = `${lastDigest} (Preview ID: ${previewCertId})`;
+
+        const svgStr = buildSvg({
+          domain, issuer, score, grade, tier, passed, fingerprint,
+          dmarc: d, tls: t, llms: l, ai: a, wcag: w
+        });
+        document.getElementById("badgePreviewStage").innerHTML = svgStr;
+
+        const verifyUrl = `https://sitepulsedigital.com/verify/${previewCertId}`;
+        const badgeSvgUrl = `https://sitepulsedigital.com/badge/${previewCertId}.svg?style=${currentStyle}`;
+        const htmlCode =
+          `<a hre` + `f="${verifyUrl}" target="_blank" rel="noopener noreferrer">\n` +
+          `  <im` + `g sr` + `c="${badgeSvgUrl}" alt="${domain} Trust Verified (${score}/100)" loading="lazy" />\n` +
+          `</a>`;
+        const mdCode = `[![${domain} Trust Verified (${score}/100)](${badgeSvgUrl})](${verifyUrl})`;
+
+        document.getElementById("embedHtmlCode").textContent = htmlCode;
+        document.getElementById("embedMdCode").textContent = mdCode;
+        document.getElementById("embedSvgCode").textContent = svgStr;
+
+        const subjSingle = encodeURIComponent(`Activate Trust Verified Single ($29/mo) for ${domain}`);
+        const subjAgency = encodeURIComponent(`Activate Trust Verified Agency 25-Domain ($149/mo) — ${issuer}`);
+        const bodyNote = encodeURIComponent(`Domain: ${domain}\nPreview Score: ${score}/100 (${grade} - ${tier})\nPreview SHA-256: ${lastDigest}\n\nPlease provision my hosted HMAC-SHA256 certificate & API key.`);
+        document.getElementById("btnSingleCta").setAttribute("href", `mailto:vito@sitepulsedigital.com?subject=${subjSingle}&body=${bodyNote}`);
+        document.getElementById("btnAgencyCta").setAttribute("href", `mailto:vito@sitepulsedigital.com?subject=${subjAgency}&body=${bodyNote}`);
+      }
+
+      async function queryDoh(name, rrtype) {
+        const url = `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${encodeURIComponent(rrtype)}`;
+        const resp = await fetch(url, { headers: { Accept: "application/dns-json" } });
+        if (!resp.ok) throw new Error(`DoH HTTP ${resp.status}`);
+        const data = await resp.json();
+        return (data.Answer || []).map((a) => String(a.data || "").replace(/^"|"$/g, ""));
+      }
+
+      async function runLiveDohAudit() {
+        const domain = cleanDomain(domainEl.value);
+        domainEl.value = domain;
+        statusEl.textContent = `Querying live Cloudflare DoH for ${domain} (_dmarc, TXT/SPF, CAA, _mta-sts)...`;
+        try {
+          const [dmarcAns, txtAns, caaAns, stsAns] = await Promise.all([
+            queryDoh(`_dmarc.${domain}`, "TXT"),
+            queryDoh(domain, "TXT"),
+            queryDoh(domain, "CAA"),
+            queryDoh(`_mta-sts.${domain}`, "TXT")
+          ]);
+          const dmarcRec = dmarcAns.find((t) => /v=dmarc1/i.test(t)) || "";
+          const spfRec = txtAns.find((t) => /v=spf1/i.test(t)) || "";
+          const stsRec = stsAns.find((t) => /v=stsv1/i.test(t)) || "";
+          const polMatch = dmarcRec.match(/;\s*p=([a-z]+)|\bp=([a-z]+)/i);
+          const pol = polMatch ? (polMatch[1] || polMatch[2] || "missing").toLowerCase() : "missing";
+          const lookupTokens = spfRec ? (spfRec.match(/\b(include:|a:|mx:|ptr:|exists:|redirect=)/gi) || []).length : 0;
+
+          let pts = 0;
+          if (pol === "reject") pts += 13;
+          else if (pol === "quarantine") pts += 10;
+          else if (pol === "none") pts += 4;
+          if (spfRec) pts += lookupTokens <= 10 ? 7 : 3;
+          if (caaAns.length > 0) pts += 3;
+          if (stsRec) pts += 2;
+          pDmarc.value = String(Math.max(0, Math.min(25, pts)));
+
+          statusEl.textContent =
+            `Live DoH Verified (${domain}): DMARC=${pol} | SPF=${spfRec ? `present (~${lookupTokens}/10 lookups)` : "missing"} | ` +
+            `CAA=${caaAns.length ? "yes" : "none"} | MTA-STS=${stsRec ? "yes" : "none"} -> DMARC Pillar ${pDmarc.value}/25.`;
+          await renderAll();
+        } catch (err) {
+          statusEl.textContent = `Live DoH lookup unavailable offline (${err.message || err}); adjust the 5 pillar sliders below to preview.`;
+        }
+      }
+
+      document.querySelectorAll("[data-cert-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-cert-preset]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          domainEl.value = btn.getAttribute("data-cert-preset") || "sitepulsedigital.com";
+          runLiveDohAudit();
+        });
+      });
+
+      document.querySelectorAll("[data-badge-style]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-badge-style]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentStyle = btn.getAttribute("data-badge-style") || "card";
+          renderAll();
+        });
+      });
+
+      [pDmarc, pTls, pLlms, pAi, pWcag, domainEl, issuerEl].forEach((el) => {
+        el.addEventListener("input", () => { renderAll(); });
+      });
+
+      document.getElementById("btnRunTrustAudit").addEventListener("click", runLiveDohAudit);
+
+      async function copyBox(boxId, label) {
+        const text = document.getElementById(boxId).textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          toastEl.textContent = `Copied ${label} snippet to clipboard.`;
+        } catch (_e) {
+          toastEl.textContent = `${label} ready to copy manually from the box above.`;
+        }
+      }
+
+      document.getElementById("btnCopyHtml").addEventListener("click", () => copyBox("embedHtmlCode", "HTML"));
+      document.getElementById("btnCopyMd").addEventListener("click", () => copyBox("embedMdCode", "Markdown"));
+      document.getElementById("btnCopySvg").addEventListener("click", () => copyBox("embedSvgCode", "Inline SVG"));
+      document.getElementById("btnDownloadSvg").addEventListener("click", () => {
+        const svgStr = document.getElementById("embedSvgCode").textContent;
+        const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `${cleanDomain(domainEl.value)}-trust-badge-${currentStyle}.svg`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toastEl.textContent = "Downloaded clean Concept B vector SVG badge.";
+      });
+
+      renderAll();
+    })();
+  </script>
+  <script src="../assets/conversion-lift.js" data-sp-context="fintech-advisory" defer></script>
+</body>
+</html>

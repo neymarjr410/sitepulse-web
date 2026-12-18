@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free SPF, DKIM &amp; DMARC DNS Record Builder (10-Lookup Validator) — SitePulse Digital</title>
+  <meta name="description" content="Generate copy-paste SPF, DMARC, and DKIM DNS TXT records for Google Workspace, Microsoft 365, Zoho, SendGrid, Mailgun, Klaviyo, and HubSpot with real-time RFC 7208 10-lookup validation." />
+  <link rel="canonical" href="https://sitepulsedigital.com/tools/spf-dkim-builder.html" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="stylesheet" href="../assets/brand-light.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0a0a0a; background: #ffffff; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 72px; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; flex-wrap: wrap; gap: 12px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 16px; }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; }
+    .hero { text-align: center; padding: 40px 0 26px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; margin: 10px 0; }
+    .lead { color: #6b7280; max-width: 660px; margin: 0 auto; font-size: 15px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-top: 20px; }
+    .panel { border-radius: 14px; padding: 22px; }
+    .panel h2 { font-size: 16px; font-weight: 700; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e5e7eb; }
+    label.field { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 5px; }
+    input[type="text"], input[type="email"], select { width: 100%; padding: 10px 12px; border-radius: 9px; font-size: 14px; }
+    .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
+    .chk {
+      display: flex; align-items: center; gap: 8px; padding: 9px 11px;
+      border: 1px solid #e5e7eb; border-radius: 9px; background: #fafafa;
+      font-size: 13px; cursor: pointer;
+    }
+    .code-block {
+      background: #fafafa; border: 1px solid #e5e7eb; border-radius: 10px;
+      padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px; word-break: break-all; margin-top: 8px; white-space: pre-wrap;
+    }
+    .row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; }
+    .copy-btn { padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .lookup-bar { margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; }
+    .lookup-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; }
+    .lookup-bad { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+    .cta-strip {
+      margin-top: 26px; border: 1px solid #e5e7eb; border-radius: 14px; padding: 22px;
+      background: #fafafa; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    }
+    .btn-link { display: inline-block; padding: 10px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="../index.html">
+      <img src="../assets/logo.png" alt="SitePulse Digital" class="brand-mark" />
+      <span>SitePulse Digital</span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="dmarc-checker.html">DMARC Check</a>
+      <a href="spf-dkim-builder.html" class="active">SPF/DKIM Builder</a>
+      <a href="llms-txt-generator.html">/llms.txt Gen</a>
+      <a href="agency-roi-calculator.html">ROI Calculator</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <span class="pill">100% Client-Side &bull; RFC 7208 &amp; 7489 Compliant</span>
+    <h1>SPF, DKIM &amp; DMARC DNS Record Builder</h1>
+    <p class="lead">Select every service that sends email for your domain. Get instant, validated copy-paste TXT records that keep your business emails out of spam folders.</p>
+  </section>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h2>1. Configure Your Mail Senders</h2>
+      <label class="field" for="domInput">Your Domain</label>
+      <input id="domInput" type="text" value="example.com" placeholder="yourdomain.com" />
+
+      <label class="field" for="ruaInput">DMARC Aggregate Report Email (RUA)</label>
+      <input id="ruaInput" type="email" value="dmarc@example.com" placeholder="dmarc@yourdomain.com" />
+
+      <label class="field" for="polSelect">DMARC Enforcement Policy</label>
+      <select id="polSelect">
+        <option value="none">p=none (Monitor Only — Safe Week 1)</option>
+        <option value="quarantine" selected>p=quarantine (Recommended — Spam Spoofers)</option>
+        <option value="reject">p=reject (Maximum Protection — Block All Spoofs)</option>
+      </select>
+
+      <label class="field" for="allSelect">SPF All Qualifier</label>
+      <select id="allSelect">
+        <option value="~all" selected>~all (SoftFail — Recommended with DMARC)</option>
+        <option value="-all">-all (HardFail — Strict Reject)</option>
+      </select>
+
+      <label class="field">Authorized Email Senders (Auto-Counts RFC 7208 Lookups)</label>
+      <div class="checks" id="providerChecks"></div>
+    </div>
+
+    <div class="panel">
+      <h2>2. Copy-Paste Verified DNS Records</h2>
+      <div id="lookupStatus" class="lookup-bar lookup-ok">DNS Lookups: 3 / 10 (Safe)</div>
+
+      <div class="row-head">
+        <strong>SPF Record (Host: <code>@</code> &bull; Type: <code>TXT</code>)</strong>
+        <button class="copy-btn btn-outline" type="button" data-copy="spfOut">Copy SPF</button>
+      </div>
+      <div class="code-block" id="spfOut"></div>
+
+      <div class="row-head">
+        <strong>DMARC Record (Host: <code>_dmarc</code> &bull; Type: <code>TXT</code>)</strong>
+        <button class="copy-btn btn-outline" type="button" data-copy="dmarcOut">Copy DMARC</button>
+      </div>
+      <div class="code-block" id="dmarcOut"></div>
+
+      <div class="row-head">
+        <strong>Provider DKIM Setup Checklist</strong>
+      </div>
+      <div class="code-block" id="dkimNotes" style="font-family:inherit;line-height:1.55;"></div>
+    </div>
+  </div>
+
+  <div class="cta-strip">
+    <div>
+      <strong style="font-size:15px;">Don't want to risk breaking live company email DNS?</strong>
+      <p style="font-size:13.5px;color:#6b7280;margin-top:3px;">We configure SPF, 2048-bit DKIM, DMARC, /llms.txt &amp; JSON-LD cleanly in 24 hours with zero downtime.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn-link btn" href="mailto:vito@sitepulsedigital.com?subject=Book%2024-Hour%20Express%20Fix%20(%24299)">Book 24h Fix ($299)</a>
+      <a class="btn-link btn-outline" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Agency Kit ($49)</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROVIDERS = [
+  { id: "gws", name: "Google Workspace", inc: "include:_spf.google.com", lookups: 3, dkim: "Google Admin -> Apps -> Gmail -> Authenticate email -> Generate 2048-bit TXT (google._domainkey)", checked: true },
+  { id: "m365", name: "Microsoft 365", inc: "include:spf.protection.outlook.com", lookups: 2, dkim: "Microsoft Defender -> Email Auth -> DKIM -> Add selector1 & selector2 CNAMEs", checked: false },
+  { id: "zoho", name: "Zoho Mail", inc: "include:zohomail.com", lookups: 1, dkim: "Zoho Mail Admin -> Domains -> Email Configuration -> DKIM -> Add zmail._domainkey TXT", checked: false },
+  { id: "sendgrid", name: "SendGrid", inc: "include:sendgrid.net", lookups: 1, dkim: "SendGrid -> Sender Auth -> Authenticate Your Domain -> Add 3 CNAMEs", checked: false },
+  { id: "mailgun", name: "Mailgun", inc: "include:mailgun.org", lookups: 2, dkim: "Mailgun -> Sending -> Domains -> Add krs._domainkey TXT record", checked: false },
+  { id: "klaviyo", name: "Klaviyo", inc: "include:send.klaviyo.com", lookups: 2, dkim: "Klaviyo -> Settings -> Domains -> Branded Sending Domain (4 CNAMEs)", checked: false },
+  { id: "hubspot", name: "HubSpot", inc: "include:spf.hubspotemail.net", lookups: 2, dkim: "HubSpot -> Settings -> Domains -> Email Sending Domain (2 DKIM CNAMEs)", checked: false },
+  { id: "shopify", name: "Shopify Mail", inc: "include:shops.shopify.com", lookups: 1, dkim: "Shopify Admin -> Settings -> Notifications -> Authenticate domain (4 CNAMEs)", checked: false },
+  { id: "postmark", name: "Postmark", inc: "include:spf.mtasv.net", lookups: 1, dkim: "Postmark -> Sender Signatures -> Add pm._domainkey TXT & Return-Path CNAME", checked: false },
+  { id: "mailchimp", name: "Mailchimp", inc: "include:servers.mcsv.net", lookups: 1, dkim: "Mailchimp -> Website -> Domains -> Add k2 & k3._domainkey CNAMEs", checked: false }
+];
+
+const box = document.getElementById("providerChecks");
+PROVIDERS.forEach(p => {
+  const lbl = document.createElement("label");
+  lbl.className = "chk";
+  lbl.innerHTML = `<input type="checkbox" value="${p.id}" ${p.checked ? "checked" : ""}/> <span>${p.name}</span>`;
+  box.appendChild(lbl);
+});
+
+function rebuild() {
+  const dom = (document.getElementById("domInput").value || "example.com").trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+  const rua = (document.getElementById("ruaInput").value || `dmarc@${dom}`).trim();
+  const pol = document.getElementById("polSelect").value;
+  const allQual = document.getElementById("allSelect").value;
+
+  const active = PROVIDERS.filter(p => document.querySelector(`input[value="${p.id}"]`).checked);
+  const totalLookups = active.reduce((acc, p) => acc + p.lookups, 0);
+  const includes = active.map(p => p.inc).join(" ");
+  const spf = includes ? `v=spf1 ${includes} ${allQual}` : `v=spf1 ${allQual}`;
+  const dmarc = `v=DMARC1; p=${pol}; sp=${pol}; pct=100; adkim=r; aspf=r; rua=mailto:${rua};`;
+
+  document.getElementById("spfOut").textContent = spf;
+  document.getElementById("dmarcOut").textContent = dmarc;
+
+  const status = document.getElementById("lookupStatus");
+  if (totalLookups <= 10) {
+    status.className = "lookup-bar lookup-ok";
+    status.textContent = `Estimated RFC 7208 DNS Lookups: ${totalLookups} / 10 (Safe \u2014 No PermError Risk)`;
+  } else {
+    status.className = "lookup-bar lookup-bad";
+    status.textContent = `WARNING: Estimated ${totalLookups} / 10 DNS Lookups \u2014 Exceeds RFC 7208 limit! Flatten or use subdomains.`;
+  }
+
+  document.getElementById("dkimNotes").textContent = active.length
+    ? active.map((p, i) => `${i + 1}. ${p.name}: ${p.dkim}`).join("\n")
+    : "Select at least one sending provider on the left to view exact DKIM instructions.";
+}
+
+document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", rebuild));
+document.querySelectorAll("input, select").forEach(el => el.addEventListener("change", rebuild));
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const txt = document.getElementById(btn.dataset.copy).textContent;
+    navigator.clipboard.writeText(txt).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = orig, 1400);
+    });
+  });
+});
+rebuild();
+</script>
+  <script src="../assets/conversion-lift.js" data-sp-context="cpa-firms" defer></script>
+</body>
+</html>

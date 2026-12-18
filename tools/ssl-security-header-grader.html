@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSL, OWASP Security Headers &amp; SOC2 Readiness Grader — SitePulse Digital</title>
+  <meta name="description" content="Audit HTTP response headers for HSTS, Content-Security-Policy, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, and Set-Cookie flags plus live Cloudflare DoH CAA, DMARC, and MTA-STS checks." />
+  <link rel="canonical" href="https://sitepulsedigital.com/tools/ssl-security-header-grader.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+    .panel-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 8px;
+    }
+    .field-hint { font-size: 12px; font-weight: 500; color: var(--muted); }
+    textarea.mono-input {
+      width: 100%; padding: 13px 14px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: #fafafa; color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.55; resize: vertical;
+    }
+    textarea.mono-input:focus {
+      outline: none; background: #ffffff; border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.07);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .chip-btn {
+      font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .score-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .grade-circle {
+      width: 66px; height: 66px; border-radius: 50%; border: 3px solid var(--ink);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex-shrink: 0; background: #fafafa;
+    }
+    .grade-circle strong { font-size: 24px; line-height: 1; font-weight: 800; color: var(--ink); }
+    .grade-circle small { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .check-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .check-row {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .check-title { font-weight: 700; font-size: 13.5px; color: var(--ink); }
+    .check-detail { font-size: 12px; color: var(--muted); margin-top: 2px; word-break: break-word; }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .code-out {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; line-height: 1.55; white-space: pre-wrap; color: var(--ink);
+      overflow-x: auto;
+    }
+    .doh-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px;
+    }
+    .doh-card {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    }
+    .doh-card small { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px; }
+    .doh-val { font-size: 12px; color: var(--ink-secondary); margin-top: 6px; word-break: break-all; font-family: ui-monospace, monospace; }
+    .cta-strip {
+      margin-top: 26px; background: #fafafa; border: 1.5px solid var(--ink); border-radius: 14px;
+      padding: 22px 24px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .tool-grid { grid-template-columns: 1fr; }
+      .doh-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .doh-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://sitepulsedigital.com/#free-tools" },
+          { "@type": "ListItem", "position": 3, "name": "SSL & OWASP Security Header Grader", "item": "https://sitepulsedigital.com/tools/ssl-security-header-grader.html" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "SitePulse SSL, OWASP Security Headers & SOC2 Readiness Grader",
+        "url": "https://sitepulsedigital.com/tools/ssl-security-header-grader.html",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free browser-side OWASP HTTP security header grader with live Cloudflare DNS-over-HTTPS CAA, DMARC, SPF, and MTA-STS inspection plus copy-paste Cloudflare, Nginx, Vercel, and Apache security configs."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which HTTP security headers do enterprise SOC2 and vendor questionnaires check first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vendor security reviews prioritize Strict-Transport-Security (HSTS with max-age at least 31536000), Content-Security-Policy (without unsafe-inline or wildcard defaults), X-Content-Type-Options: nosniff, clickjacking protection (X-Frame-Options or CSP frame-ancestors), Referrer-Policy, Permissions-Policy, and Secure/HttpOnly/SameSite cookie flags."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should domains publish a DNS CAA record alongside HTTPS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RFC 8659 Certification Authority Authorization (CAA) DNS records restrict which Certificate Authorities are legally permitted to issue SSL/TLS certificates for your domain, reducing unauthorized certificate issuance risk."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../index.html">
+          <span class="brand-svg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>SitePulse <span class="brand-sub">Digital</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="../index.html#free-tools">All Free Tools</a>
+          <a class="hide-sm" href="ai-crawler-robots-tester.html">AI Path Tester</a>
+          <a class="hide-sm active" href="ssl-security-header-grader.html">SSL Header Grader</a>
+          <a class="hide-sm" href="../compare/dmarc-monitoring-tools.html">DMARC Compare</a>
+          <a class="hide-sm" href="../demo-report.html">Sample Report</a>
+          <a class="btn btn-primary btn-sm" href="https://apify.com/sitepulsedigital/ssl-security-headers-soc2-auditor" target="_blank" rel="noopener">Live SSL API ($0.01)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero" style="padding:44px 0 42px;">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Home</a> <span>/</span> <a href="../index.html#free-tools">Free Tools</a> <span>/</span> <strong>SSL &amp; Security Header Grader</strong></div>
+      <div class="kicker"><span class="kicker-dot"></span>OWASP Top-9 Headers &bull; Live Cloudflare DoH (CAA / DMARC / MTA-STS)</div>
+      <h1>SSL, OWASP Security Headers &amp; SOC2 Readiness Grader</h1>
+      <p class="lead" style="max-width:740px;margin-bottom:0;">
+        Paste raw output from <code>curl -sI https://yourdomain.com</code> to grade all <strong>9 OWASP &amp; SOC2 header controls</strong>,
+        run a live Cloudflare DNS-over-HTTPS security check (<code>CAA</code>, <code>SPF</code>, <code>DMARC</code>, <code>MTA-STS</code>),
+        and copy production configs for Cloudflare, Nginx, Vercel, or Apache.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section style="padding:40px 0 64px;">
+      <div class="wrap">
+        <!-- Live Cloudflare DoH Security DNS Panel -->
+        <div class="panel-box" style="margin-bottom:24px;">
+          <div class="field-label">
+            <span>Part A &bull; Live Domain TLS &amp; Security DNS Lookup (Cloudflare DoH)</span>
+            <span class="pill-status pill-ok" id="dohStatus">LIVE BROWSER DNS</span>
+          </div>
+          <form id="dohForm" class="lw-form" style="margin-bottom:0;">
+            <input id="dohDomain" class="lw-input" type="text" placeholder="Enter domain (e.g. stripe.com or yourcompany.com)" aria-label="Domain for live security DNS check" required />
+            <button type="submit" class="btn btn-primary btn-sm" id="btnDoh">Check CAA, DMARC &amp; MTA-STS</button>
+          </form>
+          <div class="doh-strip" id="dohGrid">
+            <div class="doh-card">
+              <small>CAA (Cert Issuance Lock)</small>
+              <span class="pill-status pill-neutral" id="resCaaPill">READY</span>
+              <div class="doh-val" id="resCaaVal">Enter a domain above to query RFC 8659 CAA records.</div>
+            </div>
+            <div class="doh-card">
+              <small>DMARC Enforcement</small>
+              <span class="pill-status pill-neutral" id="resDmarcPill">READY</span>
+              <div class="doh-val" id="resDmarcVal">Checks _dmarc TXT policy (reject / quarantine / none).</div>
+            </div>
+            <div class="doh-card">
+              <small>SPF Sender Auth</small>
+              <span class="pill-status pill-neutral" id="resSpfPill">READY</span>
+              <div class="doh-val" id="resSpfVal">Checks v=spf1 record presence and enforcement suffix.</div>
+            </div>
+            <div class="doh-card">
+              <small>MTA-STS (SMTP TLS)</small>
+              <span class="pill-status pill-neutral" id="resMtaPill">READY</span>
+              <div class="doh-val" id="resMtaVal">Checks _mta-sts TXT record for encrypted mail transit.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: HTTP Response Header Grader -->
+        <div class="tool-grid">
+          <div class="panel-box">
+            <div class="field-label">
+              <span>Part B &bull; Paste Raw HTTP Response Headers</span>
+              <span class="field-hint">From <code>curl -sI</code> or DevTools</span>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="chip-btn active" data-preset="leaky">Preset: Leaky Default Server (D)</button>
+              <button type="button" class="chip-btn" data-preset="soc2">Preset: Hardened SOC2 SaaS (A+)</button>
+              <button type="button" class="chip-btn" data-preset="ecom">Preset: Typical Storefront (C)</button>
+            </div>
+            <textarea id="headersInput" class="mono-input" rows="13" spellcheck="false" aria-label="HTTP response headers"></textarea>
+            <div class="cta-row" style="margin-top:14px;margin-bottom:0;">
+              <button type="button" class="btn btn-primary" id="btnGrade">Grade Security Headers &rarr;</button>
+            </div>
+
+            <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
+              <div class="field-label">
+                <span>Copy-Paste Hardened Server Config</span>
+                <button type="button" class="chip-btn" id="btnCopyConfig">Copy Snippet</button>
+              </div>
+              <div class="tab-bar" role="tablist">
+                <button type="button" class="chip-btn active" data-target="cloudflare">Cloudflare _headers</button>
+                <button type="button" class="chip-btn" data-target="nginx">Nginx</button>
+                <button type="button" class="chip-btn" data-target="vercel">Vercel vercel.json</button>
+                <button type="button" class="chip-btn" data-target="apache">Apache .htaccess</button>
+              </div>
+              <pre class="code-out" id="configOutput"></pre>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="score-header">
+              <div>
+                <div class="eyebrow" style="margin-bottom:4px;">OWASP &amp; SOC2 Header Scorecard</div>
+                <h2 style="font-size:22px;margin-bottom:4px;" id="gradeHeadline">Security Posture Audit</h2>
+                <p style="font-size:13px;color:var(--muted);" id="gradeSummary">Deterministic grading across 9 browser &amp; transport defenses.</p>
+              </div>
+              <div class="grade-circle">
+                <strong id="gradeLetter">—</strong>
+                <small id="gradeScore">0/100</small>
+              </div>
+            </div>
+            <div class="check-grid" id="checkResults"></div>
+          </div>
+        </div>
+
+        <div class="cta-strip">
+          <div style="max-width:650px;">
+            <span class="badge green" style="margin-bottom:8px;">Full TLS 1.3 + Certificate Expiry + Trust Center API</span>
+            <h3 style="font-size:19px;margin-bottom:4px;">Want live automated TLS 1.3, cert-expiry countdowns, <code>security.txt</code> &amp; SOC2 Trust Center audits?</h3>
+            <p style="font-size:13.5px;color:var(--muted);">
+              Browsers cannot read remote TLS handshakes directly — run our public live Apify API (<code>$0.01/domain</code>) for bulk vendor due diligence or book our 24-hour hardening sprint.
+            </p>
+          </div>
+          <div class="cta-row" style="margin:0;">
+            <a class="btn btn-primary" href="https://apify.com/sitepulsedigital/ssl-security-headers-soc2-auditor" target="_blank" rel="noopener">Run Live SSL API ($0.01) &rarr;</a>
+            <a class="btn btn-secondary" href="mailto:vito@sitepulsedigital.com?subject=24-Hour%20Security%20Headers%20%26%20DNS%20Fix%20(%24299)">24h Express Fix ($299)</a>
+            <a class="btn btn-secondary" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Agency Kit ($49)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" style="padding:56px 0;">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:28px;">
+          <div class="eyebrow">SOC2 &amp; OWASP Reference</div>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-card">
+            <h3>Which HTTP security headers do enterprise SOC2 reviews check first?</h3>
+            <p>Reviewers check <code>Strict-Transport-Security</code> (<code>max-age&gt;=31536000</code>), a strict <code>Content-Security-Policy</code> without <code>unsafe-inline</code>, <code>X-Content-Type-Options: nosniff</code>, clickjacking defense (<code>X-Frame-Options</code> or CSP <code>frame-ancestors</code>), <code>Referrer-Policy</code>, and <code>Secure; HttpOnly; SameSite</code> cookies.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Why should every production domain publish a DNS <code>CAA</code> record?</h3>
+            <p>RFC 8659 <code>CAA</code> records explicitly restrict which Certificate Authorities can issue TLS certificates for your domain (e.g., <code>0 issue "letsencrypt.org"</code>), closing an easy enterprise vendor-audit finding in 30 seconds.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Does stripping <code>Server</code> and <code>X-Powered-By</code> headers matter?</h3>
+            <p>Yes. Publishing exact version strings like <code>nginx/1.18.0</code> or <code>X-Powered-By: Express</code> makes automated CVE fingerprinting trivial and triggers routine low-severity findings on third-party security scorecards.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Can SitePulse monitor SSL cert expiry and header drift automatically?</h3>
+            <p>Yes — our <a href="mailto:vito@sitepulsedigital.com?subject=Automated%20Weekly%20Monitoring%20Retainer%20(%2499%2Fmo)" style="text-decoration:underline;font-weight:600;">$99/mo Automated Monitoring</a> plan runs weekly SHA-256 diff alerts across TLS, OWASP headers, DMARC, RDAP expiry, and AI-crawler policies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="brand" style="font-size:13.5px;font-weight:500;color:var(--muted);">
+          <span class="brand-svg" style="width:22px;height:22px;border-radius:6px;">
+            <svg width="14" height="14" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>&copy; 2026 SitePulse Digital. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="dmarc-checker.html">DMARC Checker</a>
+          <a href="ai-crawler-robots-tester.html">AI Path Tester</a>
+          <a href="wcag-ada-risk-checker.html">WCAG Checker</a>
+          <a href="../compare/dmarc-monitoring-tools.html">DMARC Comparison</a>
+          <a href="https://apify.com/sitepulsedigital/ssl-security-headers-soc2-auditor" target="_blank" rel="noopener">SSL Apify API</a>
+          <a href="../privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        leaky: `HTTP/2 200
+content-type: text/html; charset=utf-8
+server: nginx/1.18.0 (Ubuntu)
+x-powered-by: PHP/8.1.12
+set-cookie: session_id=abc123; Path=/`,
+        soc2: `HTTP/2 200
+content-type: text/html; charset=utf-8
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+content-security-policy: default-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+cross-origin-opener-policy: same-origin
+set-cookie: __Host-sid=xyz789; Path=/; Secure; HttpOnly; SameSite=Lax`,
+        ecom: `HTTP/2 200
+content-type: text/html; charset=utf-8
+strict-transport-security: max-age=86400
+content-security-policy: default-src * 'unsafe-inline' 'unsafe-eval'
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-powered-by: Express
+set-cookie: cart_token=shop99; Path=/; Secure`
+      };
+
+      const CONFIGS = {
+        cloudflare: `/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin`,
+        nginx: `server_tokens off;
+add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+add_header Content-Security-Policy "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "DENY" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+add_header Cross-Origin-Opener-Policy "same-origin" always;`,
+        vercel: `{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; object-src 'none'; frame-ancestors 'none'" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }
+      ]
+    }
+  ]
+}`,
+        apache: `ServerTokens Prod
+ServerSignature Off
+Header always unset X-Powered-By
+Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+Header always set Content-Security-Policy "default-src 'self'; object-src 'none'; frame-ancestors 'none'"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Cross-Origin-Opener-Policy "same-origin"`
+      };
+
+      const inputEl = document.getElementById("headersInput");
+      const resultsEl = document.getElementById("checkResults");
+      const configEl = document.getElementById("configOutput");
+      let activeTarget = "cloudflare";
+
+      function parseHeaders(raw) {
+        const map = {};
+        const cookies = [];
+        for (const line of raw.split(/\r?\n/)) {
+          const idx = line.indexOf(":");
+          if (idx === -1) continue;
+          const k = line.slice(0, idx).trim().toLowerCase();
+          const v = line.slice(idx + 1).trim();
+          if (!k) continue;
+          if (k === "set-cookie") cookies.push(v);
+          else map[k] = map[k] ? map[k] + "; " + v : v;
+        }
+        return { map, cookies };
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function gradeHeaders() {
+        const { map, cookies } = parseHeaders(inputEl.value);
+        const checks = [];
+        let score = 0;
+
+        // 1. HSTS (18 pts)
+        const hsts = map["strict-transport-security"] || "";
+        const ageMatch = hsts.match(/max-age=(\d+)/i);
+        const maxAge = ageMatch ? parseInt(ageMatch[1], 10) : 0;
+        if (maxAge >= 31536000 && /includesubdomains/i.test(hsts)) {
+          score += 18;
+          checks.push({ name: "Strict-Transport-Security (HSTS)", status: "ok", label: "PASS", detail: hsts });
+        } else if (maxAge > 0) {
+          score += 9;
+          checks.push({ name: "Strict-Transport-Security (HSTS)", status: "warn", label: "WEAK", detail: `max-age=${maxAge} (target >= 31536000 + includeSubDomains)` });
+        } else {
+          checks.push({ name: "Strict-Transport-Security (HSTS)", status: "bad", label: "MISSING", detail: "Vulnerable to SSL-stripping downgrade attacks." });
+        }
+
+        // 2. CSP (20 pts)
+        const csp = map["content-security-policy"] || "";
+        const cspUnsafe = /unsafe-inline|unsafe-eval|default-src\s+\*/i.test(csp);
+        if (csp && !cspUnsafe) {
+          score += 20;
+          checks.push({ name: "Content-Security-Policy (CSP)", status: "ok", label: "STRONG", detail: csp });
+        } else if (csp) {
+          score += 9;
+          checks.push({ name: "Content-Security-Policy (CSP)", status: "warn", label: "PERMISSIVE", detail: "Contains unsafe-inline, unsafe-eval, or wildcard default-src *." });
+        } else {
+          checks.push({ name: "Content-Security-Policy (CSP)", status: "bad", label: "MISSING", detail: "No XSS script-injection guard header detected." });
+        }
+
+        // 3. X-Content-Type-Options (10 pts)
+        const xcto = (map["x-content-type-options"] || "").toLowerCase();
+        if (xcto === "nosniff") {
+          score += 10;
+          checks.push({ name: "X-Content-Type-Options", status: "ok", label: "PASS", detail: "nosniff active" });
+        } else {
+          checks.push({ name: "X-Content-Type-Options", status: "bad", label: "MISSING", detail: "Set X-Content-Type-Options: nosniff to block MIME sniffing." });
+        }
+
+        // 4. Clickjacking (10 pts)
+        const xfo = (map["x-frame-options"] || "").toUpperCase();
+        const hasFrameAnc = /frame-ancestors/i.test(csp);
+        if (xfo === "DENY" || xfo === "SAMEORIGIN" || hasFrameAnc) {
+          score += 10;
+          checks.push({ name: "Clickjacking Defense (X-Frame-Options / frame-ancestors)", status: "ok", label: "PASS", detail: xfo || "CSP frame-ancestors enforced" });
+        } else {
+          checks.push({ name: "Clickjacking Defense (X-Frame-Options / frame-ancestors)", status: "bad", label: "MISSING", detail: "Pages can be embedded in malicious third-party iframes." });
+        }
+
+        // 5. Referrer-Policy (10 pts)
+        const refp = (map["referrer-policy"] || "").toLowerCase();
+        if (["no-referrer", "strict-origin", "strict-origin-when-cross-origin", "same-origin"].includes(refp)) {
+          score += 10;
+          checks.push({ name: "Referrer-Policy", status: "ok", label: "PASS", detail: refp });
+        } else if (refp) {
+          score += 5;
+          checks.push({ name: "Referrer-Policy", status: "warn", label: "PARTIAL", detail: `Value '${refp}' may leak URL query tokens.` });
+        } else {
+          checks.push({ name: "Referrer-Policy", status: "bad", label: "MISSING", detail: "Recommend strict-origin-when-cross-origin." });
+        }
+
+        // 6. Permissions-Policy (10 pts)
+        const perm = map["permissions-policy"] || "";
+        if (perm) {
+          score += 10;
+          checks.push({ name: "Permissions-Policy", status: "ok", label: "PASS", detail: perm });
+        } else {
+          checks.push({ name: "Permissions-Policy", status: "warn", label: "MISSING", detail: "Explicitly disable unused camera/microphone/geolocation APIs." });
+        }
+
+        // 7. COOP (8 pts)
+        const coop = (map["cross-origin-opener-policy"] || "").toLowerCase();
+        if (coop.includes("same-origin")) {
+          score += 8;
+          checks.push({ name: "Cross-Origin-Opener-Policy (COOP)", status: "ok", label: "PASS", detail: coop });
+        } else {
+          checks.push({ name: "Cross-Origin-Opener-Policy (COOP)", status: "warn", label: "MISSING", detail: "Isolate browsing context with same-origin." });
+        }
+
+        // 8. Cookie Hardening (8 pts)
+        if (cookies.length === 0) {
+          score += 8;
+          checks.push({ name: "Set-Cookie Flags (Secure / HttpOnly / SameSite)", status: "ok", label: "STATELESS", detail: "No Set-Cookie headers emitted on this response." });
+        } else {
+          const allHard = cookies.every(c => /;\s*secure\b/i.test(c) && /;\s*httponly\b/i.test(c) && /;\s*samesite=/i.test(c));
+          if (allHard) {
+            score += 8;
+            checks.push({ name: "Set-Cookie Flags (Secure / HttpOnly / SameSite)", status: "ok", label: "HARDENED", detail: `${cookies.length} cookie(s) enforce Secure, HttpOnly, and SameSite.` });
+          } else {
+            score += 2;
+            checks.push({ name: "Set-Cookie Flags (Secure / HttpOnly / SameSite)", status: "bad", label: "WEAK COOKIE", detail: "One or more cookies missing Secure, HttpOnly, or SameSite attributes." });
+          }
+        }
+
+        // 9. Server / X-Powered-By Leakage (6 pts)
+        const leakServer = /\d+\.\d+/.test(map["server"] || "");
+        const leakPowered = Boolean(map["x-powered-by"] || map["x-aspnet-version"]);
+        if (!leakServer && !leakPowered) {
+          score += 6;
+          checks.push({ name: "Server / Stack Fingerprint Hygiene", status: "ok", label: "CLEAN", detail: "No server version or X-Powered-By header exposed." });
+        } else {
+          const leaked = [leakServer ? `Server: ${map["server"]}` : "", map["x-powered-by"] ? `X-Powered-By: ${map["x-powered-by"]}` : ""].filter(Boolean).join(" | ");
+          checks.push({ name: "Server / Stack Fingerprint Hygiene", status: "warn", label: "VERSION LEAK", detail: leaked });
+        }
+
+        const letter = score >= 95 ? "A+" : score >= 85 ? "A" : score >= 70 ? "B" : score >= 50 ? "C" : score >= 30 ? "D" : "F";
+        document.getElementById("gradeLetter").textContent = letter;
+        document.getElementById("gradeScore").textContent = `${score}/100`;
+        document.getElementById("gradeHeadline").textContent =
+          score >= 85 ? "SOC2-Ready Security Headers" : score >= 60 ? "Partial Protection — Gaps Detected" : "High Exposure — Remediation Needed";
+        document.getElementById("gradeSummary").textContent =
+          `${checks.filter(c => c.status === "ok").length}/9 controls passing. Copy the hardened config on the left to reach A+.`;
+
+        resultsEl.innerHTML = checks
+          .map(c => {
+            const cls = c.status === "ok" ? "pill-ok" : c.status === "warn" ? "pill-warn" : "pill-bad";
+            return `<div class="check-row"><div><div class="check-title">${escapeHtml(c.name)}</div><div class="check-detail">${escapeHtml(c.detail)}</div></div><span class="pill-status ${cls}">${c.label}</span></div>`;
+          })
+          .join("");
+      }
+
+      async function dohQuery(name, type) {
+        const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, {
+          headers: { accept: "application/dns-json" }
+        });
+        const j = await res.json();
+        return (j.Answer || []).map(a => String(a.data || "").replace(/^"|"$/g, ""));
+      }
+
+      function setDohCard(pillId, valId, label, cls, text) {
+        const p = document.getElementById(pillId);
+        p.textContent = label;
+        p.className = "pill-status " + cls;
+        document.getElementById(valId).textContent = text;
+      }
+
+      document.getElementById("dohForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const raw = document.getElementById("dohDomain").value.trim().toLowerCase();
+        const domain = raw.replace(/^https?:\/\//, "").split("/")[0].replace(/^www\./, "").replace(/[^a-z0-9.-]/g, "");
+        if (!domain || !domain.includes(".")) return;
+        const btn = document.getElementById("btnDoh");
+        btn.disabled = true;
+        btn.textContent = "Querying DoH...";
+        document.getElementById("dohStatus").textContent = "QUERYING " + domain.toUpperCase();
+        try {
+          const [caa, dmarc, txt, mta] = await Promise.all([
+            dohQuery(domain, "CAA"),
+            dohQuery("_dmarc." + domain, "TXT"),
+            dohQuery(domain, "TXT"),
+            dohQuery("_mta-sts." + domain, "TXT")
+          ]);
+          const dmarcRec = dmarc.find(r => r.toLowerCase().includes("v=dmarc1")) || "";
+          const spfRec = txt.find(r => r.toLowerCase().includes("v=spf1")) || "";
+          const mtaRec = mta.find(r => r.toLowerCase().includes("v=stsv1")) || "";
+
+          if (caa.length) setDohCard("resCaaPill", "resCaaVal", "LOCKED", "pill-ok", caa.slice(0, 2).join(" | "));
+          else setDohCard("resCaaPill", "resCaaVal", "MISSING", "pill-warn", "No RFC 8659 CAA record found.");
+
+          const pMatch = dmarcRec.match(/\bp=([a-z]+)/i);
+          const pol = pMatch ? pMatch[1].toLowerCase() : "";
+          if (pol === "reject" || pol === "quarantine") setDohCard("resDmarcPill", "resDmarcVal", pol.toUpperCase(), "pill-ok", dmarcRec);
+          else if (pol === "none") setDohCard("resDmarcPill", "resDmarcVal", "p=none", "pill-warn", dmarcRec);
+          else setDohCard("resDmarcPill", "resDmarcVal", "MISSING", "pill-bad", "No _dmarc TXT record published.");
+
+          if (spfRec) setDohCard("resSpfPill", "resSpfVal", "VALID", "pill-ok", spfRec);
+          else setDohCard("resSpfPill", "resSpfVal", "MISSING", "pill-bad", "No v=spf1 record found.");
+
+          if (mtaRec) setDohCard("resMtaPill", "resMtaVal", "ACTIVE", "pill-ok", mtaRec);
+          else setDohCard("resMtaPill", "resMtaVal", "NOT SET", "pill-neutral", "No _mta-sts TXT record published.");
+
+          document.getElementById("dohStatus").textContent = "LIVE: " + domain.toUpperCase();
+        } catch (err) {
+          document.getElementById("dohStatus").textContent = "RETRY DNS";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Check CAA, DMARC & MTA-STS";
+        }
+      });
+
+      document.querySelectorAll("[data-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          inputEl.value = PRESETS[btn.dataset.preset] || PRESETS.leaky;
+          gradeHeaders();
+        });
+      });
+
+      document.querySelectorAll("[data-target]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-target]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeTarget = btn.dataset.target;
+          configEl.textContent = CONFIGS[activeTarget];
+        });
+      });
+
+      document.getElementById("btnGrade").addEventListener("click", gradeHeaders);
+      document.getElementById("btnCopyConfig").addEventListener("click", () => {
+        navigator.clipboard?.writeText(configEl.textContent);
+        const btn = document.getElementById("btnCopyConfig");
+        btn.textContent = "Copied ✓";
+        setTimeout(() => (btn.textContent = "Copy Snippet"), 1800);
+      });
+
+      inputEl.value = PRESETS.leaky;
+      configEl.textContent = CONFIGS[activeTarget];
+      gradeHeaders();
+    })();
+  </script>
+  <script src="../assets/conversion-lift.js" data-sp-context="fintech-advisory" defer></script>
+</body>
+</html>

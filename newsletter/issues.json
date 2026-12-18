@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "publication": "The SitePulse Data Briefing",
+  "publisher": "SitePulse Digital",
+  "contact": "vito@sitepulsedigital.com",
+  "zero_pii_verified": true,
+  "updated_at_utc": "2026-12-16T03:30:00Z",
+  "metrics": {
+    "total_audited": 1134,
+    "b2b_weak_pct": 68.0,
+    "ecom_gap_pct": 51.0,
+    "wcag_risk_pct": 28.0,
+    "avg_composite_score": 54.5,
+    "avg_dmarc_enforced_pct": 41.2,
+    "avg_ai_geo_ready_pct": 11.3,
+    "avg_wcag_low_risk_pct": 39.5,
+    "verticals_tracked": 8
+  },
+  "pricing_diffs": [
+    {
+      "segment": "B2B CRM & RevOps Platforms",
+      "change_type": "AI Copilot Add-On Gating",
+      "delta_label": "+$25 to +$50 / seat / mo",
+      "direction": "UP",
+      "impact": "Teams bundle AI drafting/enrichment into Pro+ tiers while locking API webhooks behind Enterprise.",
+      "action_playbook": "Audit seat utilization quarterly and offload repetitive enrichment to pay-per-event APIs ($0.004-$0.015/call)."
+    },
+    {
+      "segment": "Email Security & DMARC Vendors",
+      "change_type": "Domain-Cap Tier Jumps",
+      "delta_label": "$199 -> $450/mo above 5 domains",
+      "direction": "UP",
+      "impact": "Multi-brand agencies hit steep per-domain overages when upgrading from p=none monitoring to enforcement.",
+      "action_playbook": "Consolidate multi-domain monitoring onto fixed-tier diffing ($99-$299/mo) with automated SHA-256 DNS alerts."
+    },
+    {
+      "segment": "AI-Search (GEO) & Brand Visibility SaaS",
+      "change_type": "Prompt-Volume Metering",
+      "delta_label": "$99-$499/mo for 50-250 prompts",
+      "direction": "METERING",
+      "impact": "New GEO dashboards charge recurring fees for prompt tracking without fixing /llms.txt, robots.txt, or JSON-LD.",
+      "action_playbook": "Fix underlying RFC 9309 crawler access and /llms.txt structure first before paying recurring prompt-tracking retainers."
+    },
+    {
+      "segment": "Accessibility & WCAG Compliance Tools",
+      "change_type": "Annual-Only Overlay Renewals",
+      "delta_label": "$490-$1,490/yr per domain",
+      "direction": "UP",
+      "impact": "JS overlay widgets auto-renew annually while leaving underlying HTML form labels, contrast, and ARIA bugs untouched.",
+      "action_playbook": "Replace overlay subscriptions with one-time source-code WCAG 2.2 AA remediation + automated weekly regression diffs."
+    }
+  ],
+  "sponsor_tiers": [
+    {
+      "tier_id": "primary_headline",
+      "name": "Primary Issue Sponsor",
+      "price_usd": 499,
+      "billing_unit": "per issue",
+      "slots_per_issue": 1,
+      "est_ctr_pct": 2.8
+    },
+    {
+      "tier_id": "deep_dive_tool",
+      "name": "Tool & API Spotlight",
+      "price_usd": 299,
+      "billing_unit": "per issue",
+      "slots_per_issue": 1,
+      "est_ctr_pct": 1.9
+    },
+    {
+      "tier_id": "classified_link",
+      "name": "Classified Link Slot",
+      "price_usd": 199,
+      "billing_unit": "per issue",
+      "slots_per_issue": 2,
+      "est_ctr_pct": 1.2
+    },
+    {
+      "tier_id": "monthly_takeover",
+      "name": "4-Issue Monthly Takeover",
+      "price_usd": 1499,
+      "billing_unit": "4 consecutive issues (saves $497)",
+      "slots_per_issue": 1,
+      "est_ctr_pct": 3.1
+    }
+  ],
+  "issues": [
+    {
+      "issue_num": 1,
+      "subject": "Issue #1: AI-Search (/llms.txt) & DMARC p=reject Enforcement Benchma + 1,134-Site Movers & SaaS Diffs",
+      "summary": "Zero-PII benchmarks across 1,134 domains (41.2% DMARC enforced, 11.3% AI-GEO /llms.txt ready) + 4 SaaS pricing/packaging diffs.",
+      "created_at_utc": "2026-12-16T03:30:00Z",
+      "total_audited": 1134,
+      "pricing_diffs_count": 4,
+      "html_sha256": "0bc5f91945ac415ad487397f90dc80bfe2e8e53a046939b5ca1ed7ef29ba20dc"
+    }
+  ]
+}

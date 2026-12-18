@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "milestone": "M71",
+  "name": "SitePulse Zero-Cookie Conversion Lift, Live Proof Counters & UTM Attribution Pack",
+  "brand_standard": "Concept B Pure-White Swiss Monochrome (#FFFFFF / #0A0A0A / #E5E7EB / #059669)",
+  "privacy": {
+    "uses_cookies": false,
+    "storage_mechanism": "sessionStorage_only",
+    "third_party_trackers": false,
+    "pii_collected": false,
+    "allowed_utm_keys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term",
+      "ref"
+    ],
+    "attribution_hosts": [
+      "sitepulsedigital.gumroad.com",
+      "apify.com"
+    ]
+  },
+  "benchmark_corpus": {
+    "source": "landing_page/directory/benchmarks.json",
+    "total_domains_analyzed": 1134,
+    "verticals_tracked": 8,
+    "avg_composite_score": 54.5,
+    "avg_dmarc_enforced_pct": 41.2,
+    "avg_ai_geo_ready_pct": 11.3,
+    "avg_wcag_low_risk_pct": 39.5
+  },
+  "vertical_profiles": {
+    "default": {
+      "id": "default",
+      "name": "All 8 B2B & Local Verticals",
+      "sample_size": 1134,
+      "composite_score": 54.5,
+      "dmarc_enforced_pct": 41.2,
+      "dmarc_gap_pct": 58.8,
+      "ai_geo_ready_pct": 11.3,
+      "ai_geo_gap_pct": 88.7,
+      "wcag_low_risk_pct": 39.5,
+      "est_monthly_leak_usd": 4500,
+      "payback_days_299": 2,
+      "top_leak": "Unenforced DMARC, missing /llms.txt AI-search guide & WCAG 2.2 form gaps"
+    },
+    "saas-b2b": {
+      "id": "saas-b2b",
+      "name": "B2B SaaS & AI Platforms",
+      "sample_size": 146,
+      "composite_score": 68,
+      "dmarc_enforced_pct": 54.1,
+      "dmarc_gap_pct": 45.9,
+      "ai_geo_ready_pct": 21.9,
+      "ai_geo_gap_pct": 78.1,
+      "wcag_low_risk_pct": 52.7,
+      "est_monthly_leak_usd": 4200,
+      "payback_days_299": 3,
+      "top_leak": "Missing /llms.txt & incomplete Organization/SoftwareApplication JSON-LD"
+    },
+    "fintech-advisory": {
+      "id": "fintech-advisory",
+      "name": "Wealth Advisory & FinTech",
+      "sample_size": 94,
+      "composite_score": 63,
+      "dmarc_enforced_pct": 61.7,
+      "dmarc_gap_pct": 38.3,
+      "ai_geo_ready_pct": 12.8,
+      "ai_geo_gap_pct": 87.2,
+      "wcag_low_risk_pct": 46.8,
+      "est_monthly_leak_usd": 5800,
+      "payback_days_299": 3,
+      "top_leak": "Strict SPF 10-lookup overflow & missing AI-bot citation structure"
+    },
+    "digital-agencies": {
+      "id": "digital-agencies",
+      "name": "Digital & RevOps Agencies",
+      "sample_size": 112,
+      "composite_score": 61,
+      "dmarc_enforced_pct": 47.3,
+      "dmarc_gap_pct": 52.7,
+      "ai_geo_ready_pct": 18.8,
+      "ai_geo_gap_pct": 81.2,
+      "wcag_low_risk_pct": 49.1,
+      "est_monthly_leak_usd": 3600,
+      "payback_days_299": 4,
+      "top_leak": "DMARC stuck at p=none across client outbound & agency domains"
+    },
+    "ecommerce-brands": {
+      "id": "ecommerce-brands",
+      "name": "DTC Ecommerce & Shopify",
+      "sample_size": 178,
+      "composite_score": 57,
+      "dmarc_enforced_pct": 43.8,
+      "dmarc_gap_pct": 56.2,
+      "ai_geo_ready_pct": 14.6,
+      "ai_geo_gap_pct": 85.4,
+      "wcag_low_risk_pct": 39.3,
+      "est_monthly_leak_usd": 4900,
+      "payback_days_299": 3,
+      "top_leak": "Klaviyo/Shopify DMARC misalignment, missing Product Offer JSON-LD & alt gaps"
+    },
+    "law-firms": {
+      "id": "law-firms",
+      "name": "Law Firms & Legal Practices",
+      "sample_size": 168,
+      "composite_score": 52,
+      "dmarc_enforced_pct": 38.7,
+      "dmarc_gap_pct": 61.3,
+      "ai_geo_ready_pct": 7.7,
+      "ai_geo_gap_pct": 92.3,
+      "wcag_low_risk_pct": 35.1,
+      "est_monthly_leak_usd": 6400,
+      "payback_days_299": 2,
+      "top_leak": "Unenforced DMARC exposing partner BEC spoofing & missing LegalService schema"
+    },
+    "cpa-firms": {
+      "id": "cpa-firms",
+      "name": "CPA, Tax & Accounting Firms",
+      "sample_size": 134,
+      "composite_score": 49,
+      "dmarc_enforced_pct": 35.8,
+      "dmarc_gap_pct": 64.2,
+      "ai_geo_ready_pct": 6.7,
+      "ai_geo_gap_pct": 93.3,
+      "wcag_low_risk_pct": 38.1,
+      "est_monthly_leak_usd": 3900,
+      "payback_days_299": 4,
+      "top_leak": "RFC 7208 SPF >10 lookups across tax portals & missing DMARC reject policy"
+    },
+    "dental-clinics": {
+      "id": "dental-clinics",
+      "name": "Dental & Private Clinics",
+      "sample_size": 194,
+      "composite_score": 46,
+      "dmarc_enforced_pct": 29.4,
+      "dmarc_gap_pct": 70.6,
+      "ai_geo_ready_pct": 5.2,
+      "ai_geo_gap_pct": 94.8,
+      "wcag_low_risk_pct": 31.4,
+      "est_monthly_leak_usd": 4500,
+      "payback_days_299": 3,
+      "top_leak": "Treatment-plan quotes routing to spam, no Dentist schema & unlabeled booking forms"
+    },
+    "healthcare-medspa": {
+      "id": "healthcare-medspa",
+      "name": "Medical Spas & Specialty Clinics",
+      "sample_size": 108,
+      "composite_score": 44,
+      "dmarc_enforced_pct": 26.9,
+      "dmarc_gap_pct": 73.1,
+      "ai_geo_ready_pct": 4.6,
+      "ai_geo_gap_pct": 95.4,
+      "wcag_low_risk_pct": 28.7,
+      "est_monthly_leak_usd": 4100,
+      "payback_days_299": 3,
+      "top_leak": "High ADA Title III contrast/form exposure & zero /llms.txt AI-search visibility"
+    }
+  },
+  "checklist_item_count": 12,
+  "checklist_items": [
+    {
+      "id": "dmarc_enforced",
+      "pillar": "Email Deliverability & DNS Auth",
+      "title": "DMARC enforced at p=quarantine or p=reject (pct=100)",
+      "impact": "Stops quote/invoice spoofing and meets Gmail/Yahoo/M365 bulk sender rules."
+    },
+    {
+      "id": "spf_10_lookup",
+      "pillar": "Email Deliverability & DNS Auth",
+      "title": "SPF record resolves cleanly within RFC 7208 <=10 DNS lookup cap",
+      "impact": "Eliminates silent SPF PermError drops on CRM, billing & booking emails."
+    },
+    {
+      "id": "dkim_2048",
+      "pillar": "Email Deliverability & DNS Auth",
+      "title": "2048-bit DKIM signing active on primary & transactional mailers",
+      "impact": "Preserves cryptographic domain alignment across Google Workspace, M365 & Klaviyo."
+    },
+    {
+      "id": "mta_sts_tls",
+      "pillar": "Email Deliverability & DNS Auth",
+      "title": "MTA-STS policy & TLS-RPT reporting configured with valid HTTPS certs",
+      "impact": "Prevents SMTP downgrade attacks and alerts on TLS delivery failures."
+    },
+    {
+      "id": "llms_txt_live",
+      "pillar": "AI-Search & /llms.txt Readiness",
+      "title": "Canonical /llms.txt published with clean pricing, offers & contact links",
+      "impact": "Lets ChatGPT, Claude & Perplexity cite exact services instead of competitors."
+    },
+    {
+      "id": "ai_robots_policy",
+      "pillar": "AI-Search & /llms.txt Readiness",
+      "title": "RFC 9309 robots.txt allows OAI-SearchBot, PerplexityBot & ClaudeBot",
+      "impact": "Separates AI search indexing from unwanted training scrapes without blocking buyers."
+    },
+    {
+      "id": "jsonld_graph",
+      "pillar": "AI-Search & /llms.txt Readiness",
+      "title": "Valid Organization / LocalBusiness / Service + FAQPage JSON-LD @graph",
+      "impact": "Feeds structured entity facts into Google rich results and LLM answer engines."
+    },
+    {
+      "id": "owasp_headers",
+      "pillar": "Security, Privacy & WCAG 2.2",
+      "title": "HSTS, CSP, X-Content-Type-Options, Referrer-Policy & RFC 9116 security.txt",
+      "impact": "Passes enterprise vendor security reviews and prevents clickjacking/MIME bugs."
+    },
+    {
+      "id": "wcag_alt_forms",
+      "pillar": "Security, Privacy & WCAG 2.2",
+      "title": "WCAG 2.2 AA source-code fixes (image alt text, labeled forms, >=4.5:1 contrast)",
+      "impact": "Reduces ADA Title III exposure without brittle third-party JS overlays."
+    },
+    {
+      "id": "privacy_eu_ai_act",
+      "pillar": "Security, Privacy & WCAG 2.2",
+      "title": "Zero-cookie default analytics & EU AI Act Art. 50 transparency disclosure",
+      "impact": "Satisfies GDPR/PDPO/Consent Mode v2 rules while keeping page loads sub-second."
+    },
+    {
+      "id": "checkout_zero_404",
+      "pillar": "Conversion & Monitoring Guardrails",
+      "title": "All primary booking, checkout & self-audit links verified HTTP 200 (zero 404s)",
+      "impact": "Prevents paid and organic buyer clicks from landing on dead or stale pages."
+    },
+    {
+      "id": "weekly_diff_monitor",
+      "pillar": "Conversion & Monitoring Guardrails",
+      "title": "Automated weekly DNS, SSL, pricing & /llms.txt SHA-256 diff alerts active",
+      "impact": "Catches silent DNS/cert/theme regressions before inbound leads disappear."
+    }
+  ],
+  "wired_pages_count": 27,
+  "wired_pages": [
+    {
+      "path": "compare/ai-geo-llms-tools.html",
+      "context": "saas-b2b",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "compare/dmarc-monitoring-tools.html",
+      "context": "law-firms",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "compare/real-world-finance-business-tools.html",
+      "context": "fintech-advisory",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "compare/stack-partners.html",
+      "context": "digital-agencies",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "compare/wcag-accessibility-tools.html",
+      "context": "healthcare-medspa",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "datasets/index.html",
+      "context": "saas-b2b",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "directory/index.html",
+      "context": "default",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "index.html",
+      "context": "default",
+      "script_src": "assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/agency-roi-calculator.html",
+      "context": "digital-agencies",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/ai-crawler-robots-tester.html",
+      "context": "saas-b2b",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/ai-robots-checker.html",
+      "context": "saas-b2b",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/dmarc-checker.html",
+      "context": "law-firms",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/dmarc-policy-grader.html",
+      "context": "digital-agencies",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/gdpr-eu-ai-act-generator.html",
+      "context": "saas-b2b",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/landed-cost-tariff-margin-calculator.html",
+      "context": "ecommerce-brands",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/llms-txt-generator.html",
+      "context": "saas-b2b",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/meta-og-ai-preview.html",
+      "context": "saas-b2b",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/monitoring-mrr-roi-estimator.html",
+      "context": "digital-agencies",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/revops-unit-economics-calculator.html",
+      "context": "digital-agencies",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/schema-generator.html",
+      "context": "dental-clinics",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/shopify-roas-profit-calculator.html",
+      "context": "ecommerce-brands",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/soc2-readiness-policy-generator.html",
+      "context": "fintech-advisory",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/spf-dkim-builder.html",
+      "context": "cpa-firms",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/ssl-security-header-grader.html",
+      "context": "fintech-advisory",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/verified-trust-badge-generator.html",
+      "context": "fintech-advisory",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "tools/wcag-ada-risk-checker.html",
+      "context": "healthcare-medspa",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    },
+    {
+      "path": "widgets/index.html",
+      "context": "digital-agencies",
+      "script_src": "../assets/conversion-lift.js",
+      "exists": "true"
+    }
+  ],
+  "verified_cta_urls": {
+    "contact_email": "vito@sitepulsedigital.com",
+    "gumroad_kit": "https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit",
+    "apify_store": "https://apify.com/sitepulsedigital"
+  }
+}

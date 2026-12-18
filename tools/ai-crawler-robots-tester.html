@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Crawler robots.txt Path &amp; Policy Tester (RFC 9309) — SitePulse Digital</title>
+  <meta name="description" content="Simulate RFC 9309 longest-match robots.txt rules across 15 AI Search and AI Training crawlers (OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot, Google-Extended) on multiple URL paths and generate hardened policies." />
+  <link rel="canonical" href="https://sitepulsedigital.com/tools/ai-crawler-robots-tester.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .tool-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; align-items: start; }
+    .panel-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 8px;
+    }
+    .field-hint { font-size: 12px; font-weight: 500; color: var(--muted); }
+    textarea.mono-input {
+      width: 100%; padding: 13px 14px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: #fafafa; color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.55; resize: vertical;
+    }
+    textarea.mono-input:focus {
+      outline: none; background: #ffffff; border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.07);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .chip-btn {
+      font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .score-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .score-tile {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .score-tile small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .score-tile strong { display: block; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px; color: var(--ink); }
+    .matrix-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #ffffff; }
+    table.matrix { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.matrix th, table.matrix td {
+      padding: 10px 12px; border-bottom: 1px solid #f3f4f6; text-align: left; white-space: nowrap;
+    }
+    table.matrix th {
+      background: #fafafa; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); border-bottom: 1px solid var(--border);
+    }
+    table.matrix tr:last-child td { border-bottom: none; }
+    .bot-meta { display: flex; flex-direction: column; }
+    .bot-name { font-weight: 700; color: var(--ink); font-family: ui-monospace, SFMono-Regular, monospace; }
+    .bot-vendor { font-size: 11px; color: var(--muted); }
+    .rule-note { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; font-family: ui-monospace, monospace; }
+    .code-out {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; line-height: 1.55; white-space: pre-wrap; color: var(--ink);
+      max-height: 310px; overflow-y: auto;
+    }
+    .cta-strip {
+      margin-top: 24px; background: #fafafa; border: 1.5px solid var(--ink); border-radius: 14px;
+      padding: 22px 24px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .tool-grid { grid-template-columns: 1fr; }
+      .score-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://sitepulsedigital.com/#free-tools" },
+          { "@type": "ListItem", "position": 3, "name": "AI Crawler robots.txt Path & Policy Tester", "item": "https://sitepulsedigital.com/tools/ai-crawler-robots-tester.html" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "SitePulse RFC 9309 AI Crawler robots.txt Path & Policy Tester",
+        "url": "https://sitepulsedigital.com/tools/ai-crawler-robots-tester.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "100% browser-side RFC 9309 longest-match simulator testing 15 AI Search and AI Training crawlers across multiple URL paths with hardened robots.txt policy templates."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between OAI-SearchBot and GPTBot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OAI-SearchBot and ChatGPT-User index and retrieve pages for live ChatGPT Search citations and links back to your site, whereas GPTBot crawls content for foundation model training. Blocking GPTBot while allowing OAI-SearchBot preserves AI search visibility without donating content to model training."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does RFC 9309 longest-match precedence resolve conflicting Allow and Disallow rules?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under RFC 9309, a crawler selects the most specific matching User-agent group first (falling back to * only if no explicit agent block exists), then evaluates every Allow and Disallow rule by matched path length. Longer matches win, and ties favor Allow over Disallow."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../index.html">
+          <span class="brand-svg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>SitePulse <span class="brand-sub">Digital</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="../index.html#free-tools">All Free Tools</a>
+          <a class="hide-sm active" href="ai-crawler-robots-tester.html">AI Path Tester</a>
+          <a class="hide-sm" href="ssl-security-header-grader.html">SSL Header Grader</a>
+          <a class="hide-sm" href="../compare/dmarc-monitoring-tools.html">DMARC Compare</a>
+          <a class="hide-sm" href="../demo-report.html">Sample Report</a>
+          <a class="btn btn-primary btn-sm" href="https://apify.com/sitepulsedigital/robots-sitemap-ai-crawler-policy-auditor" target="_blank" rel="noopener">Bulk API ($0.008)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero" style="padding:44px 0 42px;">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Home</a> <span>/</span> <a href="../index.html#free-tools">Free Tools</a> <span>/</span> <strong>AI Crawler Path &amp; Policy Tester</strong></div>
+      <div class="kicker"><span class="kicker-dot"></span>RFC 9309 Longest-Match Engine &bull; 15 AI Crawlers &bull; 100% Client-Side</div>
+      <h1>AI Crawler <code>robots.txt</code> Path &amp; Policy Tester</h1>
+      <p class="lead" style="max-width:720px;margin-bottom:0;">
+        Simulate exact RFC 9309 wildcard (<code>*</code>) and end-anchor (<code>$</code>) path matching across all
+        <strong>15 major AI Search &amp; AI Training crawlers</strong>. Catch accidental blocks on <code>/pricing</code>,
+        <code>/docs</code>, or <code>/llms.txt</code> before publishing your policy.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section style="padding:44px 0 64px;">
+      <div class="wrap">
+        <div class="tool-grid">
+          <div class="panel-box">
+            <div class="field-label">
+              <span>1. Paste Your <code>robots.txt</code> Policy</span>
+              <span class="field-hint">RFC 9309 specificity + tie-breaks</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="Policy presets">
+              <button type="button" class="chip-btn active" data-preset="search_only">Preset: Allow AI Search, Block Training</button>
+              <button type="button" class="chip-btn" data-preset="open_geo">Preset: Full AI-Search Open</button>
+              <button type="button" class="chip-btn" data-preset="accidental_block">Preset: Accidental Wildcard Block</button>
+              <button type="button" class="chip-btn" data-preset="enterprise_lock">Preset: Strict Enterprise Lock</button>
+            </div>
+            <textarea id="robotsInput" class="mono-input" rows="15" spellcheck="false" aria-label="robots.txt content"></textarea>
+
+            <div class="field-label" style="margin-top:16px;">
+              <span>2. URL Paths to Test (one per line)</span>
+              <span class="field-hint">Max 8 paths displayed in matrix</span>
+            </div>
+            <textarea id="pathsInput" class="mono-input" rows="5" spellcheck="false" aria-label="URL paths to test">/
+/pricing
+/llms.txt
+/blog/guide
+/admin/login</textarea>
+
+            <div class="cta-row" style="margin-top:16px;margin-bottom:0;">
+              <button type="button" class="btn btn-primary" id="btnSimulate">Run RFC 9309 Simulation &rarr;</button>
+              <button type="button" class="btn btn-secondary" id="btnCopyPolicy">Copy Hardened Policy</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="score-strip" aria-live="polite">
+              <div class="score-tile">
+                <small>AI-Search Score</small>
+                <strong id="statScore">—</strong>
+              </div>
+              <div class="score-tile">
+                <small>Search Bots Open</small>
+                <strong id="statSearch">—</strong>
+              </div>
+              <div class="score-tile">
+                <small>Training Blocked</small>
+                <strong id="statTrain">—</strong>
+              </div>
+              <div class="score-tile">
+                <small>Sitemaps Declared</small>
+                <strong id="statSitemaps">—</strong>
+              </div>
+            </div>
+
+            <div class="panel-box" style="margin-bottom:18px;">
+              <div class="field-label">
+                <span>Policy Diagnostics &amp; Warnings</span>
+                <span class="pill-status pill-ok" id="gradeBadge">GRADE A</span>
+              </div>
+              <ul class="checklist" id="diagList" style="margin:8px 0 0;padding-top:10px;"></ul>
+            </div>
+
+            <div class="panel-box">
+              <div class="field-label">
+                <span>Recommended Search-Friendly <code>robots.txt</code> Output</span>
+                <span class="field-hint">Allows AI citations, blocks training scrapers</span>
+              </div>
+              <pre class="code-out" id="generatedPolicy"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:26px;">
+          <div class="field-label" style="margin-bottom:10px;">
+            <span>3. Live 15-Bot &times; Multi-Path Decision Matrix</span>
+            <span class="field-hint">Hover any pill to inspect the winning RFC 9309 rule</span>
+          </div>
+          <div class="matrix-wrap">
+            <table class="matrix" id="matrixTable">
+              <thead id="matrixHead"></thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="cta-strip">
+          <div style="max-width:640px;">
+            <span class="badge green" style="margin-bottom:8px;">Automate Across 100+ Domains</span>
+            <h3 style="font-size:19px;margin-bottom:4px;">Need live <code>robots.txt</code> + <code>/llms.txt</code> + XML Sitemap audits via API or weekly diff alerts?</h3>
+            <p style="font-size:13.5px;color:var(--muted);">
+              Run our zero-proxy Apify Actor (<code>$0.008/domain</code>) for bulk competitor audits, or let SitePulse deploy verified AI-Search policies &amp; <code>/llms.txt</code> in 24 hours.
+            </p>
+          </div>
+          <div class="cta-row" style="margin:0;">
+            <a class="btn btn-primary" href="https://apify.com/sitepulsedigital/robots-sitemap-ai-crawler-policy-auditor" target="_blank" rel="noopener">Run Bulk API ($0.008) &rarr;</a>
+            <a class="btn btn-secondary" href="mailto:vito@sitepulsedigital.com?subject=24-Hour%20AI-Search%20%26%20Deliverability%20Fix%20(%24299)">24h Express Fix ($299)</a>
+            <a class="btn btn-secondary" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Agency Kit ($49)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" style="padding:56px 0;">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:28px;">
+          <div class="eyebrow">RFC 9309 Reference</div>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-card">
+            <h3>What is the difference between OAI-SearchBot and GPTBot?</h3>
+            <p><code>OAI-SearchBot</code> and <code>ChatGPT-User</code> fetch pages for live ChatGPT Search citations and referral links. <code>GPTBot</code> collects training corpora. Allowing Search bots while disallowing Training bots keeps you visible in AI answers without feeding foundation-model training.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Why does an explicit <code>User-agent: GPTBot</code> block ignore <code>User-agent: *</code>?</h3>
+            <p>Per RFC 9309 Section 2.2.1, when a crawler matches a specific <code>User-agent</code> group, it evaluates <em>only</em> that group and ignores the fallback wildcard <code>User-agent: *</code> rules. Forgetting to repeat <code>Disallow: /admin/</code> inside specific bot blocks is a common security oversight.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Does blocking <code>/llms.txt</code> hurt AI recommendations?</h3>
+            <p>Yes. If a blanket <code>Disallow: /</code> rule blocks <code>/llms.txt</code> for <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, or <code>PerplexityBot</code>, AI search engines cannot read your curated services, pricing, or canonical links.</p>
+          </div>
+          <div class="faq-card">
+            <h3>How can I monitor competitor or client policy changes automatically?</h3>
+            <p>Use our <a href="https://apify.com/sitepulsedigital/robots-sitemap-ai-crawler-policy-auditor" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600;">Apify AI Crawler Policy Auditor</a> (returns deterministic SHA-256 policy hashes) or book our <a href="mailto:vito@sitepulsedigital.com?subject=Automated%20Weekly%20Monitoring%20Retainer%20(%2499%2Fmo)" style="text-decoration:underline;font-weight:600;">$99/mo Weekly Diff Monitoring</a> plan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="brand" style="font-size:13.5px;font-weight:500;color:var(--muted);">
+          <span class="brand-svg" style="width:22px;height:22px;border-radius:6px;">
+            <svg width="14" height="14" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>&copy; 2026 SitePulse Digital. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="dmarc-checker.html">DMARC Checker</a>
+          <a href="ssl-security-header-grader.html">SSL Header Grader</a>
+          <a href="llms-txt-generator.html">llms.txt Generator</a>
+          <a href="../compare/dmarc-monitoring-tools.html">DMARC Comparison</a>
+          <a href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Agency Kit ($49)</a>
+          <a href="../privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const AI_BOTS = [
+        { name: "OAI-SearchBot", vendor: "OpenAI", role: "search" },
+        { name: "ChatGPT-User", vendor: "OpenAI", role: "search" },
+        { name: "Claude-SearchBot", vendor: "Anthropic", role: "search" },
+        { name: "Claude-User", vendor: "Anthropic", role: "search" },
+        { name: "PerplexityBot", vendor: "Perplexity", role: "search" },
+        { name: "Perplexity-User", vendor: "Perplexity", role: "search" },
+        { name: "GPTBot", vendor: "OpenAI", role: "training" },
+        { name: "ClaudeBot", vendor: "Anthropic", role: "training" },
+        { name: "Google-Extended", vendor: "Google", role: "training" },
+        { name: "Applebot-Extended", vendor: "Apple", role: "training" },
+        { name: "CCBot", vendor: "Common Crawl", role: "training" },
+        { name: "Meta-ExternalAgent", vendor: "Meta", role: "training" },
+        { name: "Amazonbot", vendor: "Amazon", role: "training" },
+        { name: "Bytespider", vendor: "ByteDance", role: "training" },
+        { name: "Diffbot", vendor: "Diffbot", role: "training" }
+      ];
+
+      const PRESETS = {
+        search_only: `# Recommended B2B / Publisher Policy: Allow AI Search Citations, Block Foundation Training
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /checkout/
+
+# AI Search & Live Citation Bots (Allowed)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin/
+
+# AI Model Training Crawlers (Blocked)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml`,
+        open_geo: `# Maximum AI-Search & GEO Visibility Policy
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://yourdomain.com/sitemap.xml`,
+        accidental_block: `# Common Mistake: Over-broad wildcard Disallow blocking pricing & /llms.txt
+User-agent: *
+Disallow: /admin/
+Disallow: /*.txt$
+Allow: /blog/
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /pricing`,
+        enterprise_lock: `# Strict Enterprise AI Lockdown (Preserves Standard Search)
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: Diffbot
+Disallow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml`
+      };
+
+      const robotsEl = document.getElementById("robotsInput");
+      const pathsEl = document.getElementById("pathsInput");
+      const genEl = document.getElementById("generatedPolicy");
+      const diagEl = document.getElementById("diagList");
+      const headEl = document.getElementById("matrixHead");
+      const bodyEl = document.getElementById("matrixBody");
+
+      function parseRobots(text) {
+        const groups = [];
+        const sitemaps = [];
+        let current = null;
+        let seenRule = false;
+
+        for (const rawLine of text.split(/\r?\n/)) {
+          const line = rawLine.replace(/#.*$/, "").trim();
+          if (!line) continue;
+          const idx = line.indexOf(":");
+          if (idx === -1) continue;
+          const key = line.slice(0, idx).trim().toLowerCase();
+          const val = line.slice(idx + 1).trim();
+
+          if (key === "sitemap" && val) {
+            sitemaps.push(val);
+            continue;
+          }
+          if (key === "user-agent") {
+            if (!current || seenRule) {
+              current = { agents: [], rules: [] };
+              groups.push(current);
+              seenRule = false;
+            }
+            if (val) current.agents.push(val.toLowerCase());
+          } else if ((key === "allow" || key === "disallow") && current) {
+            seenRule = true;
+            if (key === "disallow" && val === "") {
+              current.rules.push({ type: "allow", pattern: "/" });
+            } else if (val) {
+              current.rules.push({ type: key, pattern: val });
+            }
+          }
+        }
+        return { groups, sitemaps };
+      }
+
+      function patternToRegex(pattern) {
+        let endAnchor = false;
+        let pat = pattern;
+        if (pat.endsWith("$")) {
+          endAnchor = true;
+          pat = pat.slice(0, -1);
+        }
+        const escaped = pat.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+        return new RegExp("^" + escaped + (endAnchor ? "$" : ""));
+      }
+
+      function evaluatePath(parsed, botName, path) {
+        const lower = botName.toLowerCase();
+        const specific = [];
+        const wildcard = [];
+
+        for (const g of parsed.groups) {
+          if (g.agents.includes(lower)) specific.push(...g.rules);
+          else if (g.agents.includes("*")) wildcard.push(...g.rules);
+        }
+
+        const rules = specific.length > 0 ? specific : wildcard;
+        if (rules.length === 0) {
+          return { allowed: true, matched: "Default allow (no matching rule)", specificity: 0 };
+        }
+
+        let best = null;
+        for (const rule of rules) {
+          const rx = patternToRegex(rule.pattern);
+          if (!rx.test(path)) continue;
+          const spec = rule.pattern.replace(/\*/g, "").length;
+          if (
+            !best ||
+            spec > best.specificity ||
+            (spec === best.specificity && rule.type === "allow" && best.type === "disallow")
+          ) {
+            best = { type: rule.type, pattern: rule.pattern, specificity: spec };
+          }
+        }
+
+        if (!best) {
+          return { allowed: true, matched: "No rule matched (allow)", specificity: 0 };
+        }
+        return {
+          allowed: best.type === "allow",
+          matched: `${best.type === "allow" ? "Allow" : "Disallow"}: ${best.pattern}`,
+          specificity: best.specificity
+        };
+      }
+
+      function runSimulation() {
+        const parsed = parseRobots(robotsEl.value);
+        const paths = pathsEl.value
+          .split(/\r?\n/)
+          .map(p => p.trim())
+          .filter(Boolean)
+          .map(p => (p.startsWith("/") ? p : "/" + p))
+          .slice(0, 8);
+        if (!paths.length) paths.push("/");
+
+        let searchOpen = 0;
+        let trainBlocked = 0;
+        let llmsBlockedBySearch = 0;
+
+        headEl.innerHTML =
+          `<tr><th>AI Crawler</th><th>Class</th>` +
+          paths.map(p => `<th><code>${escapeHtml(p)}</code></th>`).join("") +
+          `</tr>`;
+
+        const rowsHtml = [];
+        for (const bot of AI_BOTS) {
+          const rootRes = evaluatePath(parsed, bot.name, paths[0]);
+          if (bot.role === "search" && rootRes.allowed) searchOpen++;
+          if (bot.role === "training" && !rootRes.allowed) trainBlocked++;
+          if (bot.role === "search" && paths.includes("/llms.txt")) {
+            const llmsRes = evaluatePath(parsed, bot.name, "/llms.txt");
+            if (!llmsRes.allowed) llmsBlockedBySearch++;
+          }
+
+          const cells = paths
+            .map(path => {
+              const res = evaluatePath(parsed, bot.name, path);
+              const cls = res.allowed ? "pill-ok" : "pill-bad";
+              const label = res.allowed ? "ALLOW" : "BLOCK";
+              return `<td title="${escapeHtml(res.matched)}"><span class="pill-status ${cls}">${label}</span><span class="rule-note">${escapeHtml(res.matched.slice(0, 22))}</span></td>`;
+            })
+            .join("");
+
+          const roleBadge =
+            bot.role === "search"
+              ? `<span class="pill-status pill-ok">AI Search</span>`
+              : `<span class="pill-status pill-neutral">Training</span>`;
+
+          rowsHtml.push(
+            `<tr><td><div class="bot-meta"><span class="bot-name">${bot.name}</span><span class="bot-vendor">${bot.vendor}</span></div></td><td>${roleBadge}</td>${cells}</tr>`
+          );
+        }
+        bodyEl.innerHTML = rowsHtml.join("");
+
+        let score = Math.round((searchOpen / 6) * 75);
+        if (parsed.sitemaps.length > 0) score += 15;
+        if (llmsBlockedBySearch === 0) score += 10;
+        score = Math.min(100, Math.max(0, score));
+        const grade = score >= 90 ? "A" : score >= 75 ? "B" : score >= 55 ? "C" : score >= 35 ? "D" : "F";
+
+        document.getElementById("statScore").textContent = `${score}/100`;
+        document.getElementById("statSearch").textContent = `${searchOpen}/6`;
+        document.getElementById("statTrain").textContent = `${trainBlocked}/9`;
+        document.getElementById("statSitemaps").textContent = String(parsed.sitemaps.length);
+
+        const badge = document.getElementById("gradeBadge");
+        badge.textContent = `GRADE ${grade}`;
+        badge.className = "pill-status " + (score >= 80 ? "pill-ok" : score >= 55 ? "pill-warn" : "pill-bad");
+
+        const notes = [];
+        if (searchOpen === 6) {
+          notes.push("All 6 live AI Search & Citation bots (ChatGPT Search, Claude Search, Perplexity) can index your primary path.");
+        } else {
+          notes.push(`${6 - searchOpen} of 6 AI Search bots are blocked on ${paths[0]} — reducing citation traffic from ChatGPT, Claude & Perplexity.`);
+        }
+        if (llmsBlockedBySearch > 0) {
+          notes.push(`Warning: /llms.txt is blocked for ${llmsBlockedBySearch} AI Search bot(s) — add an explicit Allow: /llms.txt rule.`);
+        } else if (paths.includes("/llms.txt")) {
+          notes.push("/llms.txt is accessible to all 6 AI Search crawlers.");
+        }
+        if (parsed.sitemaps.length === 0) {
+          notes.push("No Sitemap: directive found — declare Sitemap: https://yourdomain.com/sitemap.xml for faster discovery.");
+        } else {
+          notes.push(`${parsed.sitemaps.length} Sitemap directive(s) declared cleanly.`);
+        }
+        if (trainBlocked > 0) {
+          notes.push(`${trainBlocked}/9 AI training crawlers are explicitly blocked from model scraping.`);
+        } else {
+          notes.push("All 9 AI training crawlers are currently allowed (switch to Preset #1 to protect proprietary IP while keeping AI Search open).");
+        }
+        diagEl.innerHTML = notes.map(n => `<li>${escapeHtml(n)}</li>`).join("");
+        genEl.textContent = PRESETS.search_only;
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      document.querySelectorAll(".chip-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          robotsEl.value = PRESETS[btn.dataset.preset] || PRESETS.search_only;
+          runSimulation();
+        });
+      });
+
+      document.getElementById("btnSimulate").addEventListener("click", runSimulation);
+      document.getElementById("btnCopyPolicy").addEventListener("click", () => {
+        navigator.clipboard?.writeText(genEl.textContent);
+        const btn = document.getElementById("btnCopyPolicy");
+        btn.textContent = "Copied Policy ✓";
+        setTimeout(() => (btn.textContent = "Copy Hardened Policy"), 1800);
+      });
+
+      robotsEl.value = PRESETS.search_only;
+      runSimulation();
+    })();
+  </script>
+  <script src="../assets/conversion-lift.js" data-sp-context="saas-b2b" defer></script>
+</body>
+</html>

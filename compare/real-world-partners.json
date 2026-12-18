@@ -1,0 +1,232 @@
+{
+  "categories": {
+    "business": {
+      "label": "Business Software & Ops",
+      "summary": "Workspace docs, growth CRM & small-business cloud accounting."
+    },
+    "finance": {
+      "label": "Finance & Global Treasury",
+      "summary": "Multi-currency FX accounts, corporate cards & multi-asset investing."
+    },
+    "health": {
+      "label": "Health, Biometrics & Nutrition",
+      "summary": "Zero-subscription fitness wearables, macro tracking & clinical supplementation."
+    },
+    "travel": {
+      "label": "Travel & Global Mobility",
+      "summary": "Global travel medical coverage, instant eSIMs & public Wi-Fi security."
+    }
+  },
+  "disclosure": "Editorial & Affiliate Disclosure: This guide is independently maintained by SitePulse Digital. Outbound partner links to Finance, Health, Travel, and Business platforms may earn SitePulse Digital a referral commission or CPA bounty under official partner terms at zero extra cost to you. Rates, pricing benchmarks, and savings formulas reflect transparent published terms and illustrative calculator assumptions rather than guaranteed investment or medical outcomes.",
+  "hub_url": "https://sitepulsedigital.com/compare/real-world-finance-business-tools.html",
+  "milestone": "M50",
+  "partner_count": 12,
+  "partners": [
+    {
+      "best_for": "Personal multi-currency transfers, remote salaries & international invoices",
+      "category": "finance",
+      "commission": "$15–$65+ CPA · Business Tier",
+      "default_url": "https://wise.com/partner/influencers",
+      "env_var": "AFFILIATE_URL_WISE",
+      "id": "wise",
+      "name": "Wise (Personal & Business FX)",
+      "payout_type": "cpa",
+      "pricing_note": "$0/mo account · ~0.4%–0.6% FX spread vs 3.5% banks",
+      "tags": [
+        "finance",
+        "cpa"
+      ],
+      "url": "https://wise.com/partner/influencers",
+      "url_source": "default"
+    },
+    {
+      "best_for": "Cross-border LLCs, Ecommerce stores & APAC/US multi-currency treasury",
+      "category": "finance",
+      "commission": "Up to $200 Qualified Business CPA",
+      "default_url": "https://www.airwallex.com/global/partners/affiliate-programme",
+      "env_var": "AFFILIATE_URL_AIRWALLEX",
+      "id": "airwallex",
+      "name": "Airwallex (Global Business Treasury & FX)",
+      "payout_type": "cpa",
+      "pricing_note": "$0/mo Starter tier · interbank FX + multi-currency cards",
+      "tags": [
+        "finance",
+        "cpa"
+      ],
+      "url": "https://www.airwallex.com/global/partners/affiliate-programme",
+      "url_source": "default"
+    },
+    {
+      "best_for": "Long-term global ETF & multi-currency equity allocation across 150+ markets",
+      "category": "finance",
+      "commission": "Influencer & CPC Publisher CPA",
+      "default_url": "https://www.interactivebrokers.com/en/general/about/affiliate-programs.php",
+      "env_var": "AFFILIATE_URL_IBKR",
+      "id": "ibkr",
+      "name": "Interactive Brokers (Global Multi-Asset Investing)",
+      "payout_type": "cpa",
+      "pricing_note": "$0 monthly platform custody · institutional FX & global ETF access",
+      "tags": [
+        "finance",
+        "cpa"
+      ],
+      "url": "https://www.interactivebrokers.com/en/general/about/affiliate-programs.php",
+      "url_source": "default"
+    },
+    {
+      "best_for": "Endurance athletes & health-conscious operators avoiding hardware subscriptions",
+      "category": "health",
+      "commission": "High-AOV Hardware Affiliate Tier",
+      "default_url": "https://www.garmin.com/en-US/ambassadors-and-affiliates/affiliates/",
+      "env_var": "AFFILIATE_URL_GARMIN",
+      "id": "garmin",
+      "name": "Garmin (Zero-Subscription Biometric Wearables)",
+      "payout_type": "cpa",
+      "pricing_note": "$0/mo Garmin Connect app vs $15–$30/mo subscription bands",
+      "tags": [
+        "health",
+        "cpa"
+      ],
+      "url": "https://www.garmin.com/en-US/ambassadors-and-affiliates/affiliates/",
+      "url_source": "default"
+    },
+    {
+      "best_for": "Evidence-led longevity, sleep & micronutrient optimization routines",
+      "category": "health",
+      "commission": "Tiered Ambassador Commission",
+      "default_url": "https://www.thorne.com/faqs/ambassadors",
+      "env_var": "AFFILIATE_URL_THORNE",
+      "id": "thorne",
+      "name": "Thorne (Clinical Supplements & Wellness Testing)",
+      "payout_type": "hybrid",
+      "pricing_note": "NSF Certified for Sport · subscription refill bundles",
+      "tags": [
+        "health",
+        "cpa",
+        "recurring"
+      ],
+      "url": "https://www.thorne.com/faqs/ambassadors",
+      "url_source": "default"
+    },
+    {
+      "best_for": "Accurate calorie, protein, vitamin & mineral tracking for individuals & coaches",
+      "category": "health",
+      "commission": "Gold & Pro Subscription Partner",
+      "default_url": "https://cronometer.com/blog/partner-with-us/",
+      "env_var": "AFFILIATE_URL_CRONOMETER",
+      "id": "cronometer",
+      "name": "Cronometer (Precision Macro & Micronutrient Tracker)",
+      "payout_type": "recurring",
+      "pricing_note": "Free core tier · ~$59.99/yr Gold · verified lab nutrition database",
+      "tags": [
+        "health",
+        "recurring"
+      ],
+      "url": "https://cronometer.com/blog/partner-with-us/",
+      "url_source": "default"
+    },
+    {
+      "best_for": "Global founders, remote contractors & extended trips across 180+ countries",
+      "category": "travel",
+      "commission": "10% Recurring Renewals",
+      "default_url": "https://safetywing.com/ambassador",
+      "env_var": "AFFILIATE_URL_SAFETYWING",
+      "id": "safetywing",
+      "name": "SafetyWing (Nomad & Remote Team Travel Insurance)",
+      "payout_type": "recurring",
+      "pricing_note": "From ~$56.28 / 4 weeks (Essential) · auto-renews monthly worldwide",
+      "tags": [
+        "travel",
+        "recurring"
+      ],
+      "url": "https://safetywing.com/ambassador",
+      "url_source": "default"
+    },
+    {
+      "best_for": "Zero-swap international data packs upon landing without airport SIM queues",
+      "category": "travel",
+      "commission": "10%+ Per eSIM Order",
+      "default_url": "https://partners.airalo.com/solutions/affiliates",
+      "env_var": "AFFILIATE_URL_AIRALO",
+      "id": "airalo",
+      "name": "Airalo (200+ Country Travel eSIM)",
+      "payout_type": "hybrid",
+      "pricing_note": "From ~$4.50 regional data pack vs $10–$12/day carrier roaming",
+      "tags": [
+        "travel",
+        "cpa"
+      ],
+      "url": "https://partners.airalo.com/solutions/affiliates",
+      "url_source": "default"
+    },
+    {
+      "best_for": "Encrypting airport, hotel & coworking sessions plus geo-independent testing",
+      "category": "travel",
+      "commission": "40%–100% New + 30% Recurring",
+      "default_url": "https://nordvpn.com/affiliate/",
+      "env_var": "AFFILIATE_URL_NORDVPN",
+      "id": "nordvpn",
+      "name": "NordVPN (Travel Public Wi-Fi Security)",
+      "payout_type": "recurring",
+      "pricing_note": "Multi-year plans + high conversion with 30% renewal rev-share",
+      "tags": [
+        "travel",
+        "recurring"
+      ],
+      "url": "https://nordvpn.com/affiliate/",
+      "url_source": "default"
+    },
+    {
+      "best_for": "SOP hubs, client portals & structured Notion database workflows",
+      "category": "business",
+      "commission": "50% Recurring (12 Mos)",
+      "default_url": "https://www.notion.com/affiliates",
+      "env_var": "AFFILIATE_URL_NOTION",
+      "id": "notion",
+      "name": "Notion (Workspace, Docs & AI Knowledge OS)",
+      "payout_type": "recurring",
+      "pricing_note": "Free individual tier · $10–$18/seat/mo Plus & Business plans",
+      "tags": [
+        "business",
+        "recurring"
+      ],
+      "url": "https://www.notion.com/affiliates",
+      "url_source": "default"
+    },
+    {
+      "best_for": "B2B pipeline attribution, deal stages & multi-channel inbound automation",
+      "category": "business",
+      "commission": "30% Recurring (12 Mos · up to $1k)",
+      "default_url": "https://www.hubspot.com/partners/affiliates",
+      "env_var": "AFFILIATE_URL_HUBSPOT",
+      "id": "hubspot",
+      "name": "HubSpot (CRM, Marketing & Sales Platform)",
+      "payout_type": "recurring",
+      "pricing_note": "Free CRM core · paid Starter & Pro hubs ($20–$800+/mo)",
+      "tags": [
+        "business",
+        "recurring"
+      ],
+      "url": "https://www.hubspot.com/partners/affiliates",
+      "url_source": "default"
+    },
+    {
+      "best_for": "Independent consultants, creative studios & service businesses",
+      "category": "business",
+      "commission": "$5–$10 Trial + $55–$200 Paid CPA",
+      "default_url": "https://www.freshbooks.com/affiliate-program",
+      "env_var": "AFFILIATE_URL_FRESHBOOKS",
+      "id": "freshbooks",
+      "name": "FreshBooks (SMB Invoicing & Cloud Accounting)",
+      "payout_type": "cpa",
+      "pricing_note": "From ~$19–$33/mo Lite & Plus · built-in time tracking & retainers",
+      "tags": [
+        "business",
+        "cpa"
+      ],
+      "url": "https://www.freshbooks.com/affiliate-program",
+      "url_source": "default"
+    }
+  ],
+  "title": "Real-World Finance, Health, Travel & Business Software Affiliate Hub (2026)"
+}

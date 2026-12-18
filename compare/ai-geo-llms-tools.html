@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best AI-Search (GEO), /llms.txt &amp; LLM Citation Tools Compared (2026) — SitePulse Digital</title>
+  <meta name="description" content="Independent 2026 comparison of AI-Search (GEO), /llms.txt, and LLM citation tools: SitePulse Digital, Profound, Peec AI, Otterly.AI, Writesonic GEO, Semrush AI Visibility, and Ahrefs Brand Radar — with an interactive annual cost calculator and fixed-price Scope & ROI Estimator." />
+  <link rel="canonical" href="https://sitepulsedigital.com/compare/ai-geo-llms-tools.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .disclosure-box {
+      background: #fafafa; border: 1px solid var(--border); border-left: 3px solid var(--ink);
+      border-radius: 10px; padding: 14px 18px; font-size: 13px; color: var(--ink-secondary);
+      margin-top: 22px; line-height: 1.55;
+    }
+    .disclosure-box strong { color: var(--ink); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip-btn {
+      font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .cmp-wrap {
+      overflow-x: auto; background: #ffffff; border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow-sm);
+    }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.cmp th, table.cmp td {
+      padding: 15px 16px; border-bottom: 1px solid #f3f4f6; text-align: left; vertical-align: top;
+    }
+    table.cmp th {
+      background: #fafafa; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.cmp tr:last-child td { border-bottom: none; }
+    table.cmp tr.highlight-row { background: #fafafa; }
+    .vendor-name { font-weight: 800; color: var(--ink); font-size: 14.5px; display: block; margin-bottom: 2px; }
+    .vendor-sub { font-size: 12px; color: var(--muted); }
+    .price-cell { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; box-shadow: var(--shadow-md);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start;
+    }
+    .toggle-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      background: #fafafa; border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 10px; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    }
+    .toggle-row input { width: 16px; height: 16px; accent-color: #0a0a0a; cursor: pointer; }
+    .select-input {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink);
+      font-size: 13.5px; font-weight: 600; font-family: inherit; margin-bottom: 14px;
+    }
+    .select-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.07); }
+    .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .cost-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .cost-card.best { border: 1.5px solid var(--ink); background: #ffffff; }
+    .cost-card small { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .cost-card strong { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+    .cost-card span { display: block; font-size: 11.5px; color: var(--emerald); font-weight: 600; margin-top: 3px; }
+    .quick-card {
+      background: #ffffff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 22px; box-shadow: var(--shadow-lg);
+    }
+    .check-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 9px 10px; border: 1px solid #f3f4f6; border-radius: 9px;
+      margin-bottom: 8px; background: #fafafa; font-size: 13px; cursor: pointer;
+    }
+    .check-item input { width: 16px; height: 16px; accent-color: #0a0a0a; cursor: pointer; }
+    .check-item label { display: flex; align-items: center; gap: 9px; cursor: pointer; flex: 1; font-weight: 500; }
+    .score-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: #ffffff; margin: 12px 0;
+    }
+    .score-banner strong { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+    .scope-note {
+      font-size: 12.5px; color: var(--ink-secondary); background: #fafafa;
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+      margin-bottom: 14px; line-height: 1.5;
+    }
+    @media (max-width: 960px) {
+      .calc-panel { grid-template-columns: 1fr; }
+      .cost-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Comparison Guides", "item": "https://sitepulsedigital.com/compare/dmarc-monitoring-tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "AI-Search (GEO) & /llms.txt Tools (2026)", "item": "https://sitepulsedigital.com/compare/ai-geo-llms-tools.html" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Best AI-Search (GEO), /llms.txt & LLM Citation Tools (2026)",
+        "itemListOrder": "https://schema.org/ItemListUnordered",
+        "numberOfItems": 7,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital (/llms.txt Generator API, AI Crawler Auditor & 24h Fix)" },
+          { "@type": "ListItem", "position": 2, "name": "Profound (Enterprise Answer Engine Analytics)" },
+          { "@type": "ListItem", "position": 3, "name": "Peec AI (Multi-LLM Brand Citation Tracker)" },
+          { "@type": "ListItem", "position": 4, "name": "Otterly.AI (AI Overview & ChatGPT Search Monitor)" },
+          { "@type": "ListItem", "position": 5, "name": "Writesonic GEO (Content & AI Search Visibility Suite)" },
+          { "@type": "ListItem", "position": 6, "name": "Semrush AI Visibility Toolkit" },
+          { "@type": "ListItem", "position": 7, "name": "Ahrefs Brand Radar" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between AI prompt tracking tools and technical AI-GEO infrastructure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prompt tracking tools like Profound, Peec AI, and Otterly.AI poll ChatGPT, Claude, and Perplexity to report how often your brand is mentioned. Technical AI-GEO infrastructure ensures those AI retrieval bots (OAI-SearchBot, Claude-SearchBot, PerplexityBot) can actually crawl and parse your site via RFC 9309 robots.txt rules, a clean /llms.txt directory, and valid Organization/Product/FAQ JSON-LD schema."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a $200+/month GEO SaaS dashboard before deploying /llms.txt and JSON-LD?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Fixing crawl blocks, deploying /llms.txt, and publishing structured JSON-LD @graph markup are one-time technical upgrades that can be audited via pay-per-event APIs ($0.05/site on Apify) or deployed in a fixed-price $299 24-hour sprint before paying for recurring prompt-tracking dashboards."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../index.html">
+          <span class="brand-svg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>SitePulse <span class="brand-sub">Digital</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="dmarc-monitoring-tools.html">DMARC Compare</a>
+          <a class="hide-sm active" href="ai-geo-llms-tools.html">AI-GEO Compare</a>
+          <a class="hide-sm" href="wcag-accessibility-tools.html">WCAG Compare</a>
+          <a class="hide-sm" href="stack-partners.html">Stack Partners</a>
+          <a class="hide-sm" href="real-world-finance-business-tools.html">Real-World Hub</a>
+          <a class="hide-sm" href="../tools/llms-txt-generator.html">/llms.txt Builder</a>
+          <a class="hide-sm" href="../tools/ai-crawler-robots-tester.html">AI Path Tester</a>
+          <a class="btn btn-primary btn-sm" href="https://apify.com/sitepulsedigital/ai-agent-llms-txt-schema-generator" target="_blank" rel="noopener">/llms.txt API ($0.05)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Home</a> <span>/</span> <a href="dmarc-monitoring-tools.html">Compare</a> <span>/</span> <strong>AI-Search (GEO) &amp; /llms.txt Tools (2026)</strong></div>
+      <div class="hero-grid">
+        <div>
+          <div class="kicker"><span class="kicker-dot"></span>Independent 2026 Buyer's Guide &bull; 7 AI-GEO Platforms</div>
+          <h1>Best AI-Search (GEO), <code>/llms.txt</code> &amp; LLM Citation Tools (2026)</h1>
+          <p class="lead">
+            Compare technical AI crawlability generators against LLM prompt-tracking dashboards across
+            <strong>SitePulse Digital, Profound, Peec AI, Otterly.AI, Writesonic GEO, Semrush AI Visibility, and Ahrefs Brand Radar</strong>
+            — and calculate the true cost of fixing vs. just monitoring.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#comparison-matrix">Jump to 7-Tool Matrix &darr;</a>
+            <a class="btn btn-secondary" href="#cost-calculator">Annual Cost Calculator</a>
+            <a class="btn btn-secondary" href="#scope-builder">Scope &amp; ROI Estimator</a>
+          </div>
+          <div class="disclosure-box" role="note" aria-label="Editorial and affiliate disclosure">
+            <strong>Editorial &amp; Affiliate Disclosure:</strong> This guide is independently researched and maintained by SitePulse Digital. Certain outbound references to third-party SaaS platforms (such as Writesonic, Semrush, or analytics partners) may participate in partner or affiliate referral programs at zero extra cost to you. Public starting prices are compiled from vendor pricing pages; we clearly separate our own Pay-Per-Event Apify APIs, self-hosted Agency Kit, and fixed-price remediation sprints so buyers can compare transparently.
+          </div>
+        </div>
+
+        <div class="quick-card" aria-label="Interactive AI-GEO Readiness Self-Audit">
+          <div class="lw-head">
+            <div class="lw-brand">
+              <span class="brand-svg" style="width:24px;height:24px;border-radius:6px;">
+                <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                  <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Instant AI-GEO Readiness Score</span>
+            </div>
+            <span class="lw-live" id="geoQuickTier">SELF-AUDIT</span>
+          </div>
+
+          <div class="score-banner">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Technical GEO Score</div>
+              <strong id="geoQuickScore">25 / 100</strong>
+            </div>
+            <span class="pill-status pill-bad" id="geoQuickBadge">INVISIBLE TO AI SEARCH</span>
+          </div>
+
+          <div class="check-item">
+            <label><input type="checkbox" class="geo-chk" data-pts="25" id="chkGeoLlms" /> <span>Published clean <code>/llms.txt</code> (200 OK, Markdown)</span></label>
+            <span class="pill-status pill-neutral">+25</span>
+          </div>
+          <div class="check-item">
+            <label><input type="checkbox" class="geo-chk" data-pts="25" id="chkGeoBots" checked /> <span><code>OAI-SearchBot</code>, <code>Claude-SearchBot</code> &amp; <code>PerplexityBot</code> allowed</span></label>
+            <span class="pill-status pill-neutral">+25</span>
+          </div>
+          <div class="check-item">
+            <label><input type="checkbox" class="geo-chk" data-pts="25" id="chkGeoSchema" /> <span>Valid <code>Organization</code> + <code>FAQPage</code> JSON-LD <code>@graph</code></span></label>
+            <span class="pill-status pill-neutral">+25</span>
+          </div>
+          <div class="check-item">
+            <label><input type="checkbox" class="geo-chk" data-pts="25" id="chkGeoFresh" /> <span>Direct-answer pricing/service blocks &amp; clean <code>sitemap.xml</code></span></label>
+            <span class="pill-status pill-neutral">+25</span>
+          </div>
+
+          <div class="lw-cta">
+            <span class="lw-note" id="geoQuickNote">Missing /llms.txt &amp; schema? Fix technical readiness before paying for trackers.</span>
+            <a class="btn btn-secondary btn-sm" href="../tools/llms-txt-generator.html">Build /llms.txt Free &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 7-Tool Matrix -->
+    <section id="comparison-matrix">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Side-by-Side Comparison Matrix</div>
+          <h2>7 AI-Search (GEO) &amp; LLM Visibility Platforms Compared</h2>
+          <p class="sub">Filter by capability — technical <code>/llms.txt</code> &amp; schema generation, agency multi-domain workflows, or recurring AI citation tracking.</p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter AI-GEO platforms">
+          <button type="button" class="chip-btn active" data-filter="all">All 7 Platforms</button>
+          <button type="button" class="chip-btn" data-filter="free">Free / Pay-Per-Use</button>
+          <button type="button" class="chip-btn" data-filter="agency">Agency / Multi-Domain</button>
+          <button type="button" class="chip-btn" data-filter="api">API &amp; MCP Ready</button>
+          <button type="button" class="chip-btn" data-filter="technical">Generates /llms.txt &amp; Schema</button>
+        </div>
+
+        <div class="cmp-wrap">
+          <table class="cmp" id="cmpTable">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Public Pricing</th>
+                <th>Core Focus</th>
+                <th>Technical Fix / API</th>
+                <th>Best Fit</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row" data-tags="free agency api technical">
+                <td>
+                  <span class="vendor-name">SitePulse Digital</span>
+                  <span class="vendor-sub">Apify PPE APIs + Agency Kit + 24h Fix Sprint</span>
+                </td>
+                <td class="price-cell">$0.05/site<br><span class="vendor-sub">$49 Kit &bull; $99/mo Monitor &bull; $299 Fix</span></td>
+                <td>Technical GEO: <code>/llms.txt</code>, RFC 9309 15-bot <code>robots.txt</code>, JSON-LD <code>@graph</code> &amp; citation readiness</td>
+                <td><span class="pill-status pill-ok">Generates Files + MCP API</span></td>
+                <td>Agencies, SaaS &amp; SMBs wanting instant technical deployment without $200+/mo seat fees</td>
+                <td>
+                  <a class="btn btn-primary btn-sm" href="https://apify.com/sitepulsedigital/ai-agent-llms-txt-schema-generator" target="_blank" rel="noopener">Run API &rarr;</a>
+                </td>
+              </tr>
+              <tr data-tags="agency api">
+                <td>
+                  <span class="vendor-name">Profound</span>
+                  <span class="vendor-sub">Enterprise Answer Engine Analytics</span>
+                </td>
+                <td class="price-cell">From $499+/mo<br><span class="vendor-sub">Enterprise annual tiers</span></td>
+                <td>High-volume ChatGPT, Perplexity &amp; Google AI Overview share-of-voice &amp; bot log analytics</td>
+                <td><span class="pill-status pill-warn">Analytics Only</span></td>
+                <td>Enterprise marketing teams with $50k+ SEO budgets needing executive attribution</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://www.tryprofound.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="agency">
+                <td>
+                  <span class="vendor-name">Peec AI</span>
+                  <span class="vendor-sub">Multi-LLM Brand Citation &amp; Prompt Monitor</span>
+                </td>
+                <td class="price-cell">From &euro;89/mo<br><span class="vendor-sub">Scales by tracked prompts</span></td>
+                <td>Daily prompt tracking, source URL citations &amp; competitor rank across ChatGPT, Perplexity &amp; Claude</td>
+                <td><span class="pill-status pill-warn">Monitoring Only</span></td>
+                <td>Growth &amp; SEO teams benchmarking prompt share-of-voice weekly</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://peec.ai/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="free agency">
+                <td>
+                  <span class="vendor-name">Otterly.AI</span>
+                  <span class="vendor-sub">AI Search Monitoring &amp; GEO Audits</span>
+                </td>
+                <td class="price-cell">From $29/mo<br><span class="vendor-sub">Lite tier; $189+/mo Standard</span></td>
+                <td>Automated prompt monitoring across Google AI Overviews, ChatGPT &amp; Perplexity + link citations</td>
+                <td><span class="pill-status pill-neutral">Audit Dashboard</span></td>
+                <td>Solo SEOs and mid-market teams starting affordable brand citation tracking</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://otterly.ai/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="free agency technical">
+                <td>
+                  <span class="vendor-name">Writesonic GEO</span>
+                  <span class="vendor-sub">AI Visibility + Content Optimization Suite</span>
+                </td>
+                <td class="price-cell">From $49/mo<br><span class="vendor-sub">GEO visibility tiers $199+/mo</span></td>
+                <td>Combines AI citation tracking with automated article refreshes &amp; structured content publishing</td>
+                <td><span class="pill-status pill-ok">Content + GEO</span></td>
+                <td>Content-heavy B2B SaaS teams refreshing comparison &amp; editorial blogs for LLM retrieval</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://writesonic.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="agency">
+                <td>
+                  <span class="vendor-name">Semrush AI Visibility Toolkit</span>
+                  <span class="vendor-sub">Traditional SEO + AI Overview Add-On</span>
+                </td>
+                <td class="price-cell">From $99/mo<br><span class="vendor-sub">Add-on to Semrush plan</span></td>
+                <td>Brand sentiment, AI Overview keyword triggers &amp; competitive share-of-voice inside Semrush</td>
+                <td><span class="pill-status pill-warn">Monitoring Add-On</span></td>
+                <td>Existing Semrush agencies consolidating traditional SERP &amp; AI Overview reports</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://www.semrush.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="agency api">
+                <td>
+                  <span class="vendor-name">Ahrefs Brand Radar</span>
+                  <span class="vendor-sub">Enterprise Brand Mention &amp; AI Index</span>
+                </td>
+                <td class="price-cell">From $199/mo<br><span class="vendor-sub">Add-on to Ahrefs plan</span></td>
+                <td>Tracks web-wide brand mentions, entity authority &amp; Google AI Overview citations at scale</td>
+                <td><span class="pill-status pill-ok">API (Enterprise)</span></td>
+                <td>SEO directors analyzing off-site entity authority &amp; backlink-to-citation correlation</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://ahrefs.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Annual Cost Calculator -->
+    <section id="cost-calculator" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Interactive Cost Comparison</div>
+          <h2>Calculate Your Annual AI-Search (GEO) Stack Cost</h2>
+          <p class="sub">Compare recurring per-domain GEO SaaS monitoring fees against Pay-Per-Event API generation, the one-time $49 Agency Kit, and automated weekly diff monitoring.</p>
+        </div>
+
+        <div class="calc-panel">
+          <div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Client / Brand Domains</span>
+                <strong id="lblGeoDomains">15 domains</strong>
+              </div>
+              <input id="rngGeoDomains" type="range" min="1" max="200" value="15" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Technical GEO Audits / Month</span>
+                <strong id="lblGeoFreq">4&times; / month</strong>
+              </div>
+              <input id="rngGeoFreq" type="range" min="1" max="30" value="4" />
+            </div>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="chkGeoApi" checked />
+              <span>Need automated n8n / Apify / MCP <code>/llms.txt</code> &amp; crawler APIs</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="chkGeoFix" />
+              <span>Need done-for-you 24h <code>/llms.txt</code> + Schema + DMARC deployment</span>
+            </label>
+          </div>
+
+          <div>
+            <div class="cost-grid">
+              <div class="cost-card">
+                <small>Typical GEO SaaS ($149/dom/mo)</small>
+                <strong id="outGeoSaas">$26,820/yr</strong>
+                <span style="color:var(--bad);">Monitoring only — no file fixes</span>
+              </div>
+              <div class="cost-card best">
+                <small>SitePulse Apify PPE API ($0.05/site)</small>
+                <strong id="outGeoApi">$36.00/yr</strong>
+                <span id="outGeoSave">Save ~99% vs per-domain SaaS</span>
+              </div>
+              <div class="cost-card">
+                <small>SitePulse Agency Audit Kit (One-Time)</small>
+                <strong>$49</strong>
+                <span>Unlimited client domains forever</span>
+              </div>
+              <div class="cost-card">
+                <small>SitePulse Managed Diff Retainer</small>
+                <strong id="outGeoRetainer">$299/mo</strong>
+                <span id="outGeoRetainerNote">Growth (up to 25 domains)</span>
+              </div>
+            </div>
+
+            <div class="cta-row" style="margin-bottom:0;">
+              <a class="btn btn-primary" id="geoCalcCta" href="https://apify.com/sitepulsedigital/ai-agent-llms-txt-schema-generator" target="_blank" rel="noopener">Run /llms.txt Generator API &rarr;</a>
+              <a class="btn btn-secondary" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Buy $49 Agency Kit</a>
+              <a class="btn btn-secondary" href="https://apify.com/sitepulsedigital" target="_blank" rel="noopener">All Apify APIs</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Scope & ROI Estimator -->
+    <section id="scope-builder">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Interactive Scope &amp; ROI Estimator</div>
+          <h2>Build Your Fixed-Price Fix &amp; Monitoring Scope</h2>
+          <p class="sub">Select a fixed-price remediation sprint (<code>$299</code> / <code>$499</code> / <code>$1,500</code>) and optional weekly diff monitoring (<code>$99/mo</code>+) to calculate payback days and generate an instant zero-call email brief.</p>
+        </div>
+
+        <div class="calc-panel" id="scopeEstimator">
+          <div>
+            <label for="scopePackage" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--ink);">Remediation Package</label>
+            <select id="scopePackage" class="select-input">
+              <option value="express299" selected>$299 — 24h Express Deliverability &amp; AI-Search (/llms.txt) Fix</option>
+              <option value="wcag499">$499 — WCAG 2.2 AA &amp; ADA Source-Code Quick-Fix</option>
+              <option value="sprint1500">$1,500 — 48h Full Deliverability + GEO + Schema + CRO Sprint</option>
+            </select>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="scopeIncludeMrr" checked />
+              <span>Add Automated Weekly Diff Monitoring (<code>$99–$500/mo</code> across 8 checks)</span>
+            </label>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Domains in Scope</span>
+                <strong id="scopeDomainsVal">3 domains</strong>
+              </div>
+              <input id="scopeDomains" type="range" min="1" max="50" value="3" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Monthly Inbound Website Enquiries</span>
+                <strong id="scopeLeadsVal">60 leads/mo</strong>
+              </div>
+              <input id="scopeLeads" type="range" min="10" max="500" step="5" value="60" />
+            </div>
+
+            <div class="slider-row" style="margin-bottom:0;">
+              <div class="slider-head">
+                <span>Average Client Lifetime Value (LTV)</span>
+                <strong id="scopeLtvVal">$1,500 LTV</strong>
+              </div>
+              <input id="scopeLtv" type="range" min="250" max="15000" step="250" value="1500" />
+            </div>
+          </div>
+
+          <div>
+            <div class="cost-grid">
+              <div class="cost-card best">
+                <small>Fixed One-Time Sprint</small>
+                <strong id="scopeOutOneTime">$299</strong>
+                <span id="scopeOutOneTimeNote">24 hours (zero-call)</span>
+              </div>
+              <div class="cost-card">
+                <small>Weekly Diff Monitoring MRR</small>
+                <strong id="scopeOutMrr">$99/mo</strong>
+                <span id="scopeOutMrrNote">Starter Monitoring ($99/mo &middot; up to 5 domains)</span>
+              </div>
+              <div class="cost-card">
+                <small>Est. Monthly Recovered Revenue</small>
+                <strong id="scopeOutRecovered">$1,800/mo</strong>
+                <span>Conservative 25% close rate</span>
+              </div>
+              <div class="cost-card">
+                <small>Est. Payback / Year-1 Net ROI</small>
+                <strong><span id="scopeOutPayback" style="display:inline;font-size:20px;color:var(--ink);">~5 days</span></strong>
+                <span>Year-1 ROI: <b id="scopeOutAnnualRoi">+1,352%</b></span>
+              </div>
+            </div>
+
+            <div class="scope-note">
+              <strong>Included Deliverables:</strong> <span id="scopeOutDeliverables">SPF/DKIM/DMARC p=quarantine/reject + /llms.txt + RFC 9309 AI robots.txt + verified before/after proof</span>
+            </div>
+
+            <div class="cta-row" style="margin-bottom:0;">
+              <a class="btn btn-primary" id="scopeBookCta" href="mailto:vito@sitepulsedigital.com?subject=SitePulse%20Scope%20Request">Book $299 Fix + $99/mo &rarr;</a>
+              <button type="button" class="btn btn-secondary" id="scopeCopyBtn">Copy Scope Brief</button>
+              <a class="btn btn-secondary" href="../demo-report.html">View Sample Report</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decision Framework -->
+    <section class="alt" style="padding:56px 0;">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:28px;">
+          <div class="eyebrow">Buyer Decision Framework</div>
+          <h2>Fix Infrastructure First, Track Citations Second</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card featured">
+            <span class="badge dark">Step 1: Technical Readiness</span>
+            <h3>Deploy <code>/llms.txt</code> &amp; Unblock Bots</h3>
+            <p>Never pay $200/mo to monitor why ChatGPT ignores your domain when <code>robots.txt</code> blocks <code>OAI-SearchBot</code>. Generate clean files with our <a href="../tools/llms-txt-generator.html" style="text-decoration:underline;">Free /llms.txt Builder</a> or book a <strong>$299 24h Express Fix</strong>.</p>
+          </div>
+          <div class="card">
+            <span class="badge green">Step 2: Agency Scale</span>
+            <h3>Bulk Audit via Apify or $49 Kit</h3>
+            <p>SEO agencies auditing 50–500 client or prospect domains use our <strong>Apify PPE API ($0.05/site)</strong> or unlimited <strong>$49 Agency Kit</strong> to spot broken schema &amp; AI blocks automatically.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Step 3: Brand Tracking</span>
+            <h3>Pair With Prompt Trackers</h3>
+            <p>Once your technical foundation scores 90+/100, layer <strong>Otterly.AI</strong>, <strong>Peec AI</strong>, <strong>Writesonic GEO</strong>, or <strong>Profound</strong> to benchmark branded prompt share-of-voice over time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="brand" style="font-size:13.5px;font-weight:500;color:var(--muted);">
+          <span class="brand-svg" style="width:22px;height:22px;border-radius:6px;">
+            <svg width="14" height="14" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>&copy; 2026 SitePulse Digital. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="dmarc-monitoring-tools.html">DMARC Compare</a>
+          <a href="ai-geo-llms-tools.html">AI-GEO Compare</a>
+          <a href="wcag-accessibility-tools.html">WCAG Compare</a>
+          <a href="stack-partners.html">Stack Partners</a>
+          <a href="real-world-finance-business-tools.html">Real-World Hub</a>
+          <a href="../tools/llms-txt-generator.html">/llms.txt Builder</a>
+          <a href="../tools/ai-crawler-robots-tester.html">AI Path Tester</a>
+          <a href="../demo-report.html">Sample Report</a>
+          <a href="../privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/scope-estimator.js"></script>
+  <script>
+    (function () {
+      // Hero Instant AI-GEO Self-Audit
+      function updateGeoQuick() {
+        let score = 0;
+        document.querySelectorAll(".geo-chk").forEach(cb => {
+          if (cb.checked) score += parseInt(cb.dataset.pts || "0", 10);
+        });
+        document.getElementById("geoQuickScore").textContent = `${score} / 100`;
+        const badge = document.getElementById("geoQuickBadge");
+        const note = document.getElementById("geoQuickNote");
+        if (score >= 90) {
+          badge.textContent = "AI-CITATION READY";
+          badge.className = "pill-status pill-ok";
+          note.textContent = "Strong technical GEO foundation — keep it guarded with weekly diff alerts.";
+        } else if (score >= 50) {
+          badge.textContent = "PARTIAL AI VISIBILITY";
+          badge.className = "pill-status pill-warn";
+          note.textContent = "Key gaps remain — deploy missing /llms.txt or JSON-LD before buying tracker seats.";
+        } else {
+          badge.textContent = "INVISIBLE TO AI SEARCH";
+          badge.className = "pill-status pill-bad";
+          note.textContent = "Missing /llms.txt & schema — fix technical readiness first ($0 DIY or $299 24h fix).";
+        }
+      }
+      document.querySelectorAll(".geo-chk").forEach(cb => cb.addEventListener("change", updateGeoQuick));
+      updateGeoQuick();
+
+      // Matrix Filter Chips
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.dataset.filter;
+          document.querySelectorAll("#cmpTable tbody tr").forEach(tr => {
+            const tags = (tr.dataset.tags || "").split(/\s+/);
+            tr.style.display = f === "all" || tags.includes(f) ? "" : "none";
+          });
+        });
+      });
+
+      // Annual Cost Calculator
+      const rngDom = document.getElementById("rngGeoDomains");
+      const rngFreq = document.getElementById("rngGeoFreq");
+      const chkApi = document.getElementById("chkGeoApi");
+      const chkFix = document.getElementById("chkGeoFix");
+
+      function updateCalc() {
+        const domains = parseInt(rngDom.value, 10) || 1;
+        const freq = parseInt(rngFreq.value, 10) || 4;
+        document.getElementById("lblGeoDomains").textContent = `${domains} domain${domains > 1 ? "s" : ""}`;
+        document.getElementById("lblGeoFreq").textContent = `${freq}\u00d7 / month`;
+
+        const saasAnnual = domains * 149 * 12;
+        const apiAnnual = domains * freq * 12 * 0.05;
+        const savingsPct = Math.max(0, Math.min(99, Math.round((1 - apiAnnual / Math.max(1, saasAnnual)) * 100)));
+
+        document.getElementById("outGeoSaas").textContent = `$${saasAnnual.toLocaleString()}/yr`;
+        document.getElementById("outGeoApi").textContent = `$${apiAnnual.toFixed(2)}/yr`;
+        document.getElementById("outGeoSave").textContent = `Save ~${savingsPct}% vs per-domain SaaS`;
+
+        const tierPrice = domains <= 5 ? "$99/mo" : domains <= 25 ? "$299/mo" : "$500/mo";
+        const tierLabel = domains <= 5 ? "Starter (up to 5 domains)" : domains <= 25 ? "Growth (up to 25 domains)" : "Agency White-Label (100+ domains)";
+        document.getElementById("outGeoRetainer").textContent = tierPrice;
+        document.getElementById("outGeoRetainerNote").textContent = tierLabel;
+
+        const cta = document.getElementById("geoCalcCta");
+        if (chkFix.checked) {
+          cta.textContent = "Book 24h GEO + /llms.txt Fix ($299) \u2192";
+          cta.href = "mailto:vito@sitepulsedigital.com?subject=" + encodeURIComponent(`24-Hour AI-Search GEO & /llms.txt Fix for ${domains} domain(s) ($299)`);
+          cta.removeAttribute("target");
+        } else if (chkApi.checked) {
+          cta.textContent = "Run /llms.txt Generator API ($0.05) \u2192";
+          cta.href = "https://apify.com/sitepulsedigital/ai-agent-llms-txt-schema-generator";
+          cta.setAttribute("target", "_blank");
+        } else {
+          cta.textContent = "Buy Unlimited Agency Kit ($49) \u2192";
+          cta.href = "https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit";
+          cta.setAttribute("target", "_blank");
+        }
+      }
+
+      [rngDom, rngFreq, chkApi, chkFix].forEach(el => el.addEventListener("input", updateCalc));
+      updateCalc();
+    })();
+  </script>
+  <script src="../assets/conversion-lift.js" data-sp-context="saas-b2b" defer></script>
+</body>
+</html>

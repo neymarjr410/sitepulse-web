@@ -1,0 +1,11 @@
+quarter,vertical_id,vertical_name,category,sample_size,composite_score,p25_score,median_score,p75_score,p90_score,dmarc_enforced_pct,spf_within_10_pct,dkim_aligned_pct,mta_sts_pct,caa_present_pct,avg_leaks_per_domain,est_monthly_leak_usd,top_leak_driver
+2026Q4,saas-b2b,B2B SaaS & AI Platforms,B2B & SaaS,212,69.2,58,70,79,88,52.4,71.2,79.7,18.4,46.2,2.32,4200,Missing /llms.txt & incomplete SoftwareApplication JSON-LD
+2026Q4,fintech-advisory,FinTech & Wealth Advisory,B2B & SaaS,148,68.1,60,70,79,84,66.9,66.9,81.1,24.3,52.7,2.4,5800,SPF RFC 7208 >10 lookup overflow & missing FinancialService schema
+2026Q4,digital-agencies,Digital & RevOps Agencies,Ecommerce & Agencies,154,60.9,50,60,70,81,48.1,68.8,74.0,11.7,33.1,3.02,3600,DMARC stuck at p=none across agency outbound domains
+2026Q4,ecommerce-brands,DTC Ecommerce & Shopify,Ecommerce & Agencies,236,58.1,49,58,67,76,41.5,64.0,72.5,9.3,29.7,3.47,4900,Klaviyo/Shopify DMARC misalignment & Product Offer JSON-LD gaps
+2026Q4,law-firms,Law Firms & Legal Practices,Healthcare & Legal,214,52.0,41,52,62,71,36.9,62.1,68.7,7.9,24.8,3.92,6400,Unenforced DMARC exposing BEC spoofing & missing LegalService schema
+2026Q4,real-estate-brokerages,Real Estate Brokerages & Property Mgmt,Local Services,118,47.2,38,48,55,66,34.7,56.8,61.9,5.9,19.5,4.25,5200,Wire-fraud DMARC exposure & unaligned CRM/AppFolio SPF chains
+2026Q4,cpa-firms,"CPA, Tax & Accounting Firms",B2B & SaaS,176,46.2,36,45,55,68,34.1,58.0,64.8,6.8,21.6,4.34,3900,Tax portal SPF >10 lookups & unenforced DMARC p=none
+2026Q4,dental-clinics,Dental & Private Clinics,Healthcare & Legal,218,42.9,36,42,50,58,27.1,55.5,58.3,4.6,17.4,4.68,4500,Treatment quotes routing to spam & unlabeled booking forms
+2026Q4,healthcare-medspa,Medical Spas & Specialty Clinics,Healthcare & Legal,134,40.7,31,39,50,60,29.9,53.0,56.0,3.7,14.9,4.84,4100,ADA Title III contrast/form gaps & zero /llms.txt AI visibility
+2026Q4,home-contractors,"Home Contractors, HVAC & Roofing",Local Services,114,38.5,26,40,47,56,21.1,50.9,52.6,2.6,13.2,5.15,4700,High-ticket estimate emails landing in spam & missing LocalBusiness JSON-LD

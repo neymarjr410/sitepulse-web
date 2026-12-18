@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "kit_name": "SitePulse Embeddable SEO Micro-Widget Kit",
+  "version": "1.0.0",
+  "license": "MIT",
+  "design_system": "Pure-White Concept B (#FFFFFF / #0A0A0A / #E5E7EB / #059669)",
+  "script_url": "https://sitepulsedigital.com/widgets/sitepulse-widgets.js",
+  "script_sha256": "4e239bb7ea7212ddb2a669597303ae6253cbb12e91a249975d88f5897234e374",
+  "script_bytes": 31917,
+  "pulse_apps_count": 13,
+  "pulse_apps_slugs": [
+    "snapledger-hk",
+    "paysplit-pro",
+    "focuspulse-timer",
+    "subguard-tracker",
+    "fx-tax-hk",
+    "habitvault-daily",
+    "rentyield-pro",
+    "invoicesnap-hk",
+    "macrocal-snap",
+    "studyflash-srs",
+    "netpay-hk-sg-au",
+    "tripbudget-fx",
+    "splitbill-asia"
+  ],
+  "zero_cookies": true,
+  "zero_external_images": true,
+  "shadow_dom_isolated": true,
+  "widgets": [
+    {
+      "id": "dmarc-badge",
+      "custom_element": "sitepulse-dmarc-badge",
+      "title": "Live DMARC & SPF Trust Badge",
+      "description": "Queries Cloudflare DoH directly in the visitor browser and renders a live A+ to F email deliverability grade pill or executive card.",
+      "attributes": [
+        "domain",
+        "variant (card|pill)"
+      ],
+      "backlink_url": "https://sitepulsedigital.com/tools/dmarc-checker.html",
+      "sample_embed": "<sitepulse-dmarc-badge domain=\"sitepulsedigital.com\" variant=\"card\"></sitepulse-dmarc-badge>\n<script async src=\"https://sitepulsedigital.com/widgets/sitepulse-widgets.js\"></script>"
+    },
+    {
+      "id": "ai-geo-checker",
+      "custom_element": "sitepulse-ai-geo-checker",
+      "title": "Live AI-GEO & /llms.txt Quick Checker",
+      "description": "Interactive browser Cloudflare DoH deliverability grader plus instant copy-paste /llms.txt and OAI-SearchBot/PerplexityBot/ClaudeBot directives.",
+      "attributes": [
+        "domain"
+      ],
+      "backlink_url": "https://sitepulsedigital.com/tools/llms-txt-generator.html",
+      "sample_embed": "<sitepulse-ai-geo-checker domain=\"sitepulsedigital.com\"></sitepulse-ai-geo-checker>\n<script async src=\"https://sitepulsedigital.com/widgets/sitepulse-widgets.js\"></script>"
+    },
+    {
+      "id": "pulse-apps-showcase",
+      "custom_element": "sitepulse-pulse-apps",
+      "title": "Pulse Apps 13-App Bilingual Utility Showcase",
+      "description": "Category-filterable EN/繁體中文 showcase ribbon routing visitors into our free offline iOS PWA, Android APK, Web & Windows 11 apps.",
+      "attributes": [
+        "category",
+        "limit",
+        "lang (en|zh)"
+      ],
+      "backlink_url": "https://neymarjr410.github.io/pulse-apps/",
+      "sample_embed": "<sitepulse-pulse-apps category=\"all\" limit=\"6\" lang=\"en\"></sitepulse-pulse-apps>\n<script async src=\"https://sitepulsedigital.com/widgets/sitepulse-widgets.js\"></script>"
+    }
+  ]
+}

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Google SERP, AI Overview, LinkedIn &amp; X Meta / OG Previewer — SitePulse Digital</title>
+  <meta name="description" content="Preview Google Search snippets (desktop & mobile), AI Overview citations, LinkedIn cards, and X cards side-by-side. Parse existing <head> HTML, check title/meta pixel widths, and copy clean Open Graph & Twitter tags." />
+  <link rel="canonical" href="https://sitepulsedigital.com/tools/meta-og-ai-preview.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .tool-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 22px; align-items: start; }
+    .panel-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .panel-sticky { position: sticky; top: 84px; }
+    .field { margin-bottom: 12px; }
+    .field-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px;
+    }
+    .field-meta { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .ctrl-input, .ctrl-select, .ctrl-textarea {
+      width: 100%; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: #ffffff; color: var(--ink); font-size: 13.5px; font-family: inherit;
+    }
+    .ctrl-textarea { min-height: 70px; resize: vertical; line-height: 1.5; }
+    .ctrl-input:focus, .ctrl-select:focus, .ctrl-textarea:focus { outline: none; border-color: var(--ink); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+    .chip-btn {
+      font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    .meter-track { width: 100%; height: 5px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+    .meter-fill { height: 100%; width: 50%; background: var(--emerald); transition: width 0.15s ease; }
+
+    .preview-stage {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; margin-bottom: 16px;
+    }
+    .serp-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 20px; max-width: 600px;
+    }
+    .serp-card.mobile { max-width: 360px; }
+    .serp-site { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 12px; color: var(--ink-secondary); }
+    .serp-title { font-size: 19px; font-weight: 600; color: #1a0dab; line-height: 1.3; margin-bottom: 5px; }
+    .serp-desc { font-size: 13.5px; color: #4d5156; line-height: 1.5; }
+
+    .ai-card {
+      background: #ffffff; border: 1.5px solid var(--emerald-border); border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .ai-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--emerald);
+      background: var(--emerald-bg); border: 1px solid var(--emerald-border);
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .ai-answer { font-size: 14px; color: var(--ink); line-height: 1.6; margin-bottom: 12px; }
+    .ai-cite {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px;
+      border-radius: 8px; background: #fafafa; border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 600; color: var(--ink);
+    }
+
+    .social-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      max-width: 520px;
+    }
+    .social-art {
+      background: linear-gradient(135deg, #fafafa 0%, #f3f4f6 100%);
+      border-bottom: 1px solid var(--border); padding: 20px;
+      min-height: 150px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .social-body { padding: 14px 16px; }
+    .social-domain { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .social-title { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.35; }
+    .social-desc { font-size: 13px; color: var(--ink-secondary); line-height: 1.45; }
+
+    .audit-list { list-style: none; display: grid; gap: 7px; margin: 14px 0; }
+    .audit-list li {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 11px; border-radius: 8px; background: #fafafa; border: 1px solid var(--border);
+      font-size: 12.5px; color: var(--ink-secondary);
+    }
+    .code-out {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; line-height: 1.5; color: var(--ink); white-space: pre-wrap;
+      word-break: break-word; max-height: 280px; overflow-y: auto;
+    }
+    .hidden { display: none !important; }
+    .toast-ok { font-size: 12.5px; font-weight: 600; color: var(--emerald); min-height: 18px; margin-top: 6px; }
+    .cta-strip {
+      margin-top: 26px; background: #fafafa; border: 1.5px solid var(--ink); border-radius: 14px;
+      padding: 22px 24px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .tool-grid, .row-2 { grid-template-columns: 1fr; }
+      .panel-sticky { position: static; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://sitepulsedigital.com/#free-tools" },
+          { "@type": "ListItem", "position": 3, "name": "Meta, Open Graph & AI Overview Previewer", "item": "https://sitepulsedigital.com/tools/meta-og-ai-preview.html" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "SitePulse Google SERP, AI Overview & Open Graph Card Previewer",
+        "url": "https://sitepulsedigital.com/tools/meta-og-ai-preview.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free client-side metadata editor and live previewer for Google SERP (desktop & mobile), AI Overview citations, LinkedIn shares, and X/Twitter cards with HTML <head> parser and tag generator."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What title and meta description lengths avoid Google SERP truncation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep HTML <title> tags between 30 and 60 characters (~580px) and <meta name='description'> between 110 and 155 characters so key value propositions stay visible on both desktop and mobile SERPs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Open Graph image dimensions work cleanly across LinkedIn and X?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 1200x630 PNG (1.91:1 aspect ratio) hosted on HTTPS with an explicit og:image:alt description renders reliably across LinkedIn, Slack, iMessage, and X summary_large_image cards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do metadata and direct-answer copy improve AI Overview and LLM citations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pairing a clean canonical URL, non-blocking robots directives, descriptive og:title, and a concise 40-to-60-word factual summary helps ChatGPT Search, Perplexity, and Google AI Overviews attribute your page accurately."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../index.html">
+          <span class="brand-svg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>SitePulse <span class="brand-sub">Digital</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="schema-generator.html">Schema Builder</a>
+          <a class="hide-sm" href="llms-txt-generator.html">llms.txt Builder</a>
+          <a class="hide-sm" href="dmarc-policy-grader.html">Batch DMARC</a>
+          <a class="hide-sm active" href="meta-og-ai-preview.html">Meta &amp; OG Preview</a>
+          <a class="hide-sm" href="../compare/ai-geo-llms-tools.html">AI-GEO Compare</a>
+          <a class="btn btn-primary btn-sm" href="https://apify.com/sitepulsedigital/ai-search-llm-citation-checker" target="_blank" rel="noopener">Citation API ($0.015)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero" style="padding:44px 0 36px;">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Home</a> <span>/</span> <a href="../index.html#free-tools">Free Tools</a> <span>/</span> <strong>Meta, OG &amp; AI Overview Previewer</strong></div>
+      <div class="kicker"><span class="kicker-dot"></span>4-Surface Snippet Simulator &bull; Zero-Server Tag Generator</div>
+      <h1 style="max-width:820px;">Google SERP, AI Overview, LinkedIn &amp; X Meta / OG Card Previewer</h1>
+      <p class="lead" style="max-width:700px;">
+        Inspect how your page renders across Google Search (Desktop &amp; Mobile), ChatGPT / Google AI Overview citations, LinkedIn, and X — import existing <code>&lt;head&gt;</code> HTML and export validated tags in 1 click.
+      </p>
+      <div class="preset-row" style="margin-top:16px;margin-bottom:0;">
+        <span style="font-size:12.5px;color:var(--muted);">Load template:</span>
+        <button type="button" class="chip-btn active" data-meta-preset="saas">B2B SaaS Platform</button>
+        <button type="button" class="chip-btn" data-meta-preset="clinic">Dental Clinic Local Page</button>
+        <button type="button" class="chip-btn" data-meta-preset="ecom">DTC Ecommerce Product</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding:36px 0 64px;">
+    <div class="wrap">
+      <div class="tool-grid">
+        <section class="panel-box" aria-label="Metadata Input Editor">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+            <h2 style="font-size:18px;margin-bottom:0;">1. Edit Metadata &amp; AI Lead</h2>
+            <span class="pill-status pill-ok" id="ogScoreBadge">OG Ready</span>
+          </div>
+
+          <div class="field" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:10px;padding:12px;">
+            <div class="field-head">
+              <span>Optional: Import Existing <code>&lt;head&gt;</code> HTML</span>
+              <span class="field-meta" id="parseHeadStatus">Local DOMParser</span>
+            </div>
+            <textarea class="ctrl-textarea" id="rawHeadInput" rows="2" placeholder="Paste <title>, <meta ...>, and <link rel='canonical'> tags here to populate fields..."></textarea>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnParseHead" style="margin-top:8px;">Parse &amp; Load Existing Tags</button>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="fTitle">HTML &lt;title&gt; &amp; og:title</label>
+              <span class="field-meta" id="titleMeter">0 / 60 chars</span>
+            </div>
+            <input class="ctrl-input" id="fTitle" type="text" value="SitePulse Digital — Automated DMARC, /llms.txt &amp; Website Audits" />
+            <div class="meter-track"><div class="meter-fill" id="titleMeterBar"></div></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="fDesc">Meta Description &amp; og:description</label>
+              <span class="field-meta" id="descMeter">0 / 155 chars</span>
+            </div>
+            <textarea class="ctrl-textarea" id="fDesc">Audit DMARC enforcement, RFC 9309 AI crawler policies, OWASP headers, and WCAG 2.2 AA readiness in seconds. Zero-call 48-hour fixes &amp; Pay-Per-Event APIs.</textarea>
+            <div class="meter-track"><div class="meter-fill" id="descMeterBar"></div></div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <div class="field-head"><label for="fUrl">Canonical Page URL</label></div>
+              <input class="ctrl-input" id="fUrl" type="url" value="https://sitepulsedigital.com/tools/meta-og-ai-preview.html" />
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="fSiteName">Brand / og:site_name</label></div>
+              <input class="ctrl-input" id="fSiteName" type="text" value="SitePulse Digital" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <div class="field-head"><label for="fImageUrl">og:image URL (1200&times;630 HTTPS)</label></div>
+              <input class="ctrl-input" id="fImageUrl" type="url" value="https://sitepulsedigital.com/assets/logo.png" />
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="fImageAlt">og:image:alt Text</label></div>
+              <input class="ctrl-input" id="fImageAlt" type="text" value="SitePulse Digital Swiss Monochrome Audit Scorecard Preview" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <div class="field-head"><label for="fTwitterCard">twitter:card Type</label></div>
+              <select class="ctrl-select" id="fTwitterCard">
+                <option value="summary_large_image" selected>summary_large_image (1.91:1)</option>
+                <option value="summary">summary (Compact Square)</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="fRobots">Robots Index Policy</label></div>
+              <select class="ctrl-select" id="fRobots">
+                <option value="index, follow" selected>index, follow (Recommended)</option>
+                <option value="noindex, follow">noindex, follow</option>
+                <option value="index, follow, noai">index, follow, noai (Restrict AI Training)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="fTwitterHandle">Author / Brand @handle (optional)</label></div>
+            <input class="ctrl-input" id="fTwitterHandle" type="text" value="@sitepulsedigital" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="fDirectAnswer">AI Overview / LLM Direct-Answer Summary (40&ndash;60 words)</label>
+              <span class="field-meta" id="aiScoreBadge">GEO Ready</span>
+            </div>
+            <textarea class="ctrl-textarea" id="fDirectAnswer">SitePulse Digital audits domain deliverability (MX, SPF RFC 7208, DMARC), AI search crawlability (/llms.txt and robots.txt), OWASP security headers, and WCAG 2.2 AA compliance using zero-proxy checks and pure-white client reports.</textarea>
+          </div>
+
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;">
+            <input type="checkbox" id="chkIncludeWebPageLd" checked style="width:auto;accent-color:#0a0a0a;" />
+            Include <code>WebPage</code> JSON-LD block in generated <code>&lt;head&gt;</code> output
+          </label>
+        </section>
+
+        <section class="panel-box panel-sticky" aria-label="4-Surface Live Preview and Tag Output">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+            <h2 style="font-size:18px;margin-bottom:0;">2. Live Preview &amp; Export</h2>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="chip-btn active" id="btnSerpDesktop">Desktop</button>
+              <button type="button" class="chip-btn" id="btnSerpMobile">Mobile</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;" role="tablist">
+            <button type="button" class="chip-btn active" data-preview-tab="google">Google SERP</button>
+            <button type="button" class="chip-btn" data-preview-tab="ai">AI Overview Citation</button>
+            <button type="button" class="chip-btn" data-preview-tab="linkedin">LinkedIn Card</button>
+            <button type="button" class="chip-btn" data-preview-tab="x">X / Twitter Card</button>
+          </div>
+
+          <div class="preview-stage">
+            <div id="previewGoogle" class="serp-card"></div>
+            <div id="previewAi" class="ai-card hidden"></div>
+            <div id="previewLinkedin" class="social-card hidden"></div>
+            <div id="previewX" class="social-card hidden"></div>
+          </div>
+
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">Metadata &amp; GEO Readiness Checklist</h3>
+          <ul class="audit-list" id="auditChecklist"></ul>
+
+          <div class="field-head" style="margin-top:12px;">
+            <span>Ready-to-Paste <code>&lt;head&gt;</code> HTML</span>
+          </div>
+          <pre class="code-out" id="generatedHeadCode"></pre>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnCopyHeadTags">Copy &lt;head&gt; Tags</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadHeadTags">Download meta-tags.html</button>
+          </div>
+          <div class="toast-ok" id="metaCopyToast"></div>
+        </section>
+      </div>
+
+      <div class="cta-strip">
+        <div style="max-width:650px;">
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:4px;">Want Automated LLM Citation Audits Across Your Whole Site?</h3>
+          <p style="font-size:14px;color:var(--muted);">Inspect AI crawler permissions, <code>/llms.txt</code>, E-E-A-T freshness, and JSON-LD entities via Apify API (<code>$0.015/domain</code>) or our 48-hour done-for-you GEO sprint.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://apify.com/sitepulsedigital/ai-search-llm-citation-checker" target="_blank" rel="noopener">Run Citation API ($0.015)</a>
+          <a class="btn btn-secondary" href="https://apify.com/sitepulsedigital/ai-agent-llms-txt-schema-generator" target="_blank" rel="noopener">/llms.txt API ($0.05)</a>
+          <a class="btn btn-secondary" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Agency Kit ($49)</a>
+          <a class="btn btn-secondary" href="mailto:vito@sitepulsedigital.com?subject=48-Hour%20AI-Search%20GEO%20%26%20Metadata%20Fix">Book 48h Fix ($1,500)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="brand" style="font-size:13.5px;font-weight:500;color:var(--muted);">
+          <span class="brand-svg" style="width:22px;height:22px;border-radius:6px;">
+            <svg width="14" height="14" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>&copy; 2026 SitePulse Digital. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="dmarc-policy-grader.html">Batch DMARC Grader</a>
+          <a href="schema-generator.html">Schema Builder</a>
+          <a href="llms-txt-generator.html">llms.txt Builder</a>
+          <a href="../compare/ai-geo-llms-tools.html">AI-GEO Compare</a>
+          <a href="../directory/index.html">2026 Benchmarks</a>
+          <a href="../privacy.html">Privacy</a>
+          <a href="mailto:vito@sitepulsedigital.com">vito@sitepulsedigital.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        saas: {
+          title: "SitePulse Digital — Automated DMARC, /llms.txt & Website Audits",
+          desc: "Audit DMARC enforcement, RFC 9309 AI crawler policies, OWASP headers, and WCAG 2.2 AA readiness in seconds. Zero-call 48-hour fixes & Pay-Per-Event APIs.",
+          url: "https://sitepulsedigital.com/tools/meta-og-ai-preview.html",
+          siteName: "SitePulse Digital",
+          imageUrl: "https://sitepulsedigital.com/assets/logo.png",
+          imageAlt: "SitePulse Digital Swiss Monochrome Audit Scorecard Preview",
+          twitterCard: "summary_large_image",
+          twitterHandle: "@sitepulsedigital",
+          robots: "index, follow",
+          directAnswer: "SitePulse Digital audits domain deliverability (MX, SPF RFC 7208, DMARC), AI search crawlability (/llms.txt and robots.txt), OWASP security headers, and WCAG 2.2 AA compliance using zero-proxy checks and pure-white client reports."
+        },
+        clinic: {
+          title: "Central Harbour Dental — Implants & Invisalign in Hong Kong",
+          desc: "Private dental specialists in Central Hong Kong offering gentle same-day emergency dentistry, dental implants, and Invisalign. Book directly online or via WhatsApp.",
+          url: "https://centralharbourdental.hk/services/implants",
+          siteName: "Central Harbour Dental",
+          imageUrl: "https://centralharbourdental.hk/assets/og-clinic-1200x630.png",
+          imageAlt: "Central Harbour Dental private treatment suite in Central Hong Kong",
+          twitterCard: "summary_large_image",
+          twitterHandle: "@harbourdentalhk",
+          robots: "index, follow",
+          directAnswer: "Central Harbour Dental provides titanium and zirconia dental implants, clear aligners, and same-day emergency dental care in Central Hong Kong with transparent treatment pricing and direct insurance receipts."
+        },
+        ecom: {
+          title: "Merino Everyday Runner — Breathable Wool Sneakers | Demo Store",
+          desc: "Machine-washable ZQ merino wool running shoes with free 30-day returns and carbon-neutral shipping. In stock across US, UK, SG & HK sizes.",
+          url: "https://merinorunner.shop/products/everyday-runner",
+          siteName: "Merino Runner",
+          imageUrl: "https://merinorunner.shop/cdn/og-everyday-runner.png",
+          imageAlt: "Merino Everyday Runner lightweight wool sneaker profile",
+          twitterCard: "summary_large_image",
+          twitterHandle: "@merinorunner",
+          robots: "index, follow",
+          directAnswer: "The Merino Everyday Runner is a lightweight ZQ-certified merino wool daily trainer priced at USD $128 with machine-washable knit uppers, natural sugarcane cushioning, and free 30-day exchanges."
+        }
+      };
+
+      let activeTab = "google";
+      let serpMobile = false;
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function trunc(str, max) {
+        const s = String(str || "").trim();
+        return s.length <= max ? s : s.slice(0, max - 1).trimEnd() + "…";
+      }
+
+      function parseUrlParts(rawUrl) {
+        try {
+          const u = new URL(rawUrl);
+          const crumbs = u.pathname.split("/").filter(Boolean);
+          return {
+            origin: u.origin,
+            host: u.hostname,
+            breadcrumb: crumbs.length ? `${u.hostname} › ${crumbs.join(" › ")}` : u.hostname,
+            validHttps: u.protocol === "https:"
+          };
+        } catch {
+          return { origin: "https://example.com", host: "example.com", breadcrumb: "example.com", validHttps: false };
+        }
+      }
+
+      function renderVectorArt(siteName, host, imageUrl, imageAlt, compact) {
+        const hasImg = /^https:\/\//i.test(imageUrl);
+        return `
+          <div class="social-art" style="min-height:${compact ? "94px" : "150px"};">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#0a0a0a;">
+                <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                ${esc(siteName)}
+              </span>
+              <span class="pill-status ${hasImg ? "pill-ok" : "pill-warn"}">${hasImg ? "og:image HTTPS 1200×630" : "Missing HTTPS og:image"}</span>
+            </div>
+            <div style="margin-top:12px;">
+              <div style="font-size:11.5px;font-family:ui-monospace,monospace;color:#6b7280;word-break:break-all;">${esc(imageUrl || "https://yourdomain.com/og-cover.png")}</div>
+              <div style="font-size:11.5px;color:#374151;margin-top:4px;">Alt: ${esc(imageAlt || "Add descriptive og:image:alt text")}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAll() {
+        const title = document.getElementById("fTitle").value.trim();
+        const desc = document.getElementById("fDesc").value.trim();
+        const url = document.getElementById("fUrl").value.trim();
+        const siteName = document.getElementById("fSiteName").value.trim() || "Brand";
+        const imageUrl = document.getElementById("fImageUrl").value.trim();
+        const imageAlt = document.getElementById("fImageAlt").value.trim();
+        const twitterCard = document.getElementById("fTwitterCard").value;
+        const twitterHandle = document.getElementById("fTwitterHandle").value.trim();
+        const robots = document.getElementById("fRobots").value;
+        const directAnswer = document.getElementById("fDirectAnswer").value.trim();
+        const includeLd = document.getElementById("chkIncludeWebPageLd").checked;
+        const uParts = parseUrlParts(url);
+
+        // Length meters
+        const tLen = title.length;
+        const dLen = desc.length;
+        const tMeter = document.getElementById("titleMeter");
+        const dMeter = document.getElementById("descMeter");
+        tMeter.textContent = `${tLen} / 60 chars (${tLen >= 30 && tLen <= 60 ? "Optimal" : tLen > 60 ? "May truncate" : "Short"})`;
+        dMeter.textContent = `${dLen} / 155 chars (${dLen >= 110 && dLen <= 155 ? "Optimal" : dLen > 155 ? "May truncate" : "Short"})`;
+        document.getElementById("titleMeterBar").style.width = `${Math.min(100, Math.round((tLen / 65) * 100))}%`;
+        document.getElementById("titleMeterBar").style.background = tLen >= 30 && tLen <= 60 ? "#059669" : "#b45309";
+        document.getElementById("descMeterBar").style.width = `${Math.min(100, Math.round((dLen / 165) * 100))}%`;
+        document.getElementById("descMeterBar").style.background = dLen >= 110 && dLen <= 155 ? "#059669" : "#b45309";
+
+        // 4 preview surfaces
+        const serpMaxTitle = serpMobile ? 52 : 60;
+        const serpMaxDesc = serpMobile ? 120 : 155;
+        const serpEl = document.getElementById("previewGoogle");
+        serpEl.className = `serp-card ${serpMobile ? "mobile" : ""}${activeTab === "google" ? "" : " hidden"}`;
+        serpEl.innerHTML = `
+          <div class="serp-site">
+            <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#fafafa" stroke="#e5e7eb" stroke-width="3"/>
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <div style="font-weight:700;color:#0a0a0a;">${esc(siteName)}</div>
+              <div style="font-size:11.5px;color:#6b7280;">${esc(uParts.breadcrumb)}</div>
+            </div>
+          </div>
+          <div class="serp-title">${esc(trunc(title || "Add a clear page title", serpMaxTitle))}</div>
+          <div class="serp-desc">${esc(trunc(desc || "Add a concise 110-155 character meta description.", serpMaxDesc))}</div>
+        `;
+
+        const aiEl = document.getElementById("previewAi");
+        aiEl.className = `ai-card${activeTab === "ai" ? "" : " hidden"}`;
+        aiEl.innerHTML = `
+          <div class="ai-pill">AI Overview / LLM Search Citation Preview</div>
+          <div class="ai-answer">${esc(directAnswer || desc || "Write a 40-60 word factual direct answer to maximize AI Overview & ChatGPT citations.")}</div>
+          <div class="ai-cite">
+            <span style="width:8px;height:8px;border-radius:50%;background:#059669;"></span>
+            <span>${esc(siteName)} &bull; ${esc(uParts.host)}</span>
+          </div>
+        `;
+
+        const liEl = document.getElementById("previewLinkedin");
+        liEl.className = `social-card${activeTab === "linkedin" ? "" : " hidden"}`;
+        liEl.innerHTML = `
+          ${renderVectorArt(siteName, uParts.host, imageUrl, imageAlt, false)}
+          <div class="social-body">
+            <div class="social-domain">${esc(uParts.host)}</div>
+            <div class="social-title">${esc(trunc(title, 80))}</div>
+            <div class="social-desc">${esc(trunc(desc, 130))}</div>
+          </div>
+        `;
+
+        const xEl = document.getElementById("previewX");
+        xEl.className = `social-card${activeTab === "x" ? "" : " hidden"}`;
+        xEl.innerHTML = `
+          ${renderVectorArt(siteName, uParts.host, imageUrl, imageAlt, twitterCard === "summary")}
+          <div class="social-body">
+            <div class="social-domain">${esc(uParts.host)} &bull; ${esc(twitterCard)}</div>
+            <div class="social-title">${esc(trunc(title, 70))}</div>
+            <div class="social-desc">${esc(trunc(desc, 125))}</div>
+          </div>
+        `;
+
+        // Readiness checklist
+        const wordCount = directAnswer ? directAnswer.split(/\s+/).filter(Boolean).length : 0;
+        const checks = [
+          { label: "Title Length (30–60 chars)", ok: tLen >= 30 && tLen <= 60, note: `${tLen} chars` },
+          { label: "Meta Description (110–155 chars)", ok: dLen >= 110 && dLen <= 155, note: `${dLen} chars` },
+          { label: "HTTPS Canonical URL", ok: uParts.validHttps, note: uParts.validHttps ? "HTTPS OK" : "Use https://" },
+          { label: "Open Graph Image + Alt Text", ok: /^https:\/\//i.test(imageUrl) && imageAlt.length >= 10, note: /^https:\/\//i.test(imageUrl) ? "HTTPS + Alt" : "Needs HTTPS URL & alt" },
+          { label: "AI Direct-Answer Summary (20–75 words)", ok: wordCount >= 20 && wordCount <= 75, note: `${wordCount} words` },
+          { label: "Indexable Robots Directive", ok: !robots.includes("noindex"), note: robots }
+        ];
+        const passCount = checks.filter((c) => c.ok).length;
+        const ogBadge = document.getElementById("ogScoreBadge");
+        ogBadge.textContent = `${passCount}/${checks.length} Passed`;
+        ogBadge.className = `pill-status ${passCount >= 5 ? "pill-ok" : "pill-warn"}`;
+
+        const aiBadge = document.getElementById("aiScoreBadge");
+        aiBadge.textContent = wordCount >= 20 && !robots.includes("noai") ? "AI-Search Ready" : "Needs Direct Answer";
+
+        document.getElementById("auditChecklist").innerHTML = checks.map((c) => `
+          <li>
+            <span>${esc(c.label)}</span>
+            <span class="pill-status ${c.ok ? "pill-ok" : "pill-warn"}">${esc(c.note)}</span>
+          </li>
+        `).join("");
+
+        // Generate <head> snippet
+        const lines = [
+          `<title>${esc(title)}</title>`,
+          `<meta name="description" content="${esc(desc)}" />`,
+          `<meta name="robots" content="${esc(robots)}" />`,
+          `<link rel="canonical" hre` + `f="${esc(url)}" />`,
+          ``,
+          `<!-- Open Graph / LinkedIn -->`,
+          `<meta property="og:type" content="website" />`,
+          `<meta property="og:site_name" content="${esc(siteName)}" />`,
+          `<meta property="og:title" content="${esc(title)}" />`,
+          `<meta property="og:description" content="${esc(desc)}" />`,
+          `<meta property="og:url" content="${esc(url)}" />`,
+          `<meta property="og:image" content="${esc(imageUrl)}" />`,
+          `<meta property="og:image:alt" content="${esc(imageAlt)}" />`,
+          `<meta property="og:image:width" content="1200" />`,
+          `<meta property="og:image:height" content="630" />`,
+          ``,
+          `<!-- X / Twitter Card -->`,
+          `<meta name="twitter:card" content="${esc(twitterCard)}" />`,
+          `<meta name="twitter:title" content="${esc(title)}" />`,
+          `<meta name="twitter:description" content="${esc(desc)}" />`,
+          `<meta name="twitter:image" content="${esc(imageUrl)}" />`,
+          `<meta name="twitter:image:alt" content="${esc(imageAlt)}" />`
+        ];
+        if (twitterHandle) {
+          lines.push(`<meta name="twitter:site" content="${esc(twitterHandle)}" />`);
+        }
+        if (includeLd) {
+          const ldObj = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: title,
+            description: directAnswer || desc,
+            url,
+            publisher: { "@type": "Organization", name: siteName, url: uParts.origin }
+          };
+          lines.push("", `<scr` + `ipt type="application/ld+json">`, JSON.stringify(ldObj, null, 2), `</scr` + `ipt>`);
+        }
+        document.getElementById("generatedHeadCode").textContent = lines.join("\n") + "\n";
+      }
+
+      function parseExistingHead() {
+        const raw = document.getElementById("rawHeadInput").value;
+        if (!raw.trim()) {
+          document.getElementById("parseHeadStatus").textContent = "Paste HTML tags above first.";
+          return;
+        }
+        const doc = new DOMParser().parseFromString(`<html><he` + `ad>${raw}</he` + `ad><body>  <script src="../assets/conversion-lift.js" data-sp-context="saas-b2b" defer></script>
+</body></html>`, "text/html");
+        const getMeta = (attr, val) => {
+          const el = doc.querySelector(`meta[${attr}="${val}"]`);
+          return el ? (el.getAttribute("content") || "").trim() : "";
+        };
+
+        let loaded = 0;
+        const titleEl = doc.querySelector("title");
+        const parsedTitle = (titleEl && titleEl.textContent.trim()) || getMeta("property", "og:title");
+        if (parsedTitle) { document.getElementById("fTitle").value = parsedTitle; loaded++; }
+
+        const parsedDesc = getMeta("name", "description") || getMeta("property", "og:description");
+        if (parsedDesc) { document.getElementById("fDesc").value = parsedDesc; loaded++; }
+
+        const canonEl = doc.querySelector('link[rel="canonical"]');
+        const parsedUrl = (canonEl && (canonEl.getAttribute("href") || "").trim()) || getMeta("property", "og:url");
+        if (parsedUrl) { document.getElementById("fUrl").value = parsedUrl; loaded++; }
+
+        const parsedSite = getMeta("property", "og:site_name");
+        if (parsedSite) { document.getElementById("fSiteName").value = parsedSite; loaded++; }
+
+        const parsedImg = getMeta("property", "og:image") || getMeta("name", "twitter:image");
+        if (parsedImg) { document.getElementById("fImageUrl").value = parsedImg; loaded++; }
+
+        const parsedAlt = getMeta("property", "og:image:alt") || getMeta("name", "twitter:image:alt");
+        if (parsedAlt) { document.getElementById("fImageAlt").value = parsedAlt; loaded++; }
+
+        const parsedCard = getMeta("name", "twitter:card");
+        if (parsedCard === "summary" || parsedCard === "summary_large_image") {
+          document.getElementById("fTwitterCard").value = parsedCard;
+          loaded++;
+        }
+
+        const parsedHandle = getMeta("name", "twitter:site");
+        if (parsedHandle) { document.getElementById("fTwitterHandle").value = parsedHandle; loaded++; }
+
+        document.getElementById("parseHeadStatus").textContent = loaded ? `Loaded ${loaded} tag field(s)` : "No standard meta/title tags found";
+        renderAll();
+      }
+
+      document.querySelectorAll("[data-meta-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-meta-preset]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const p = PRESETS[btn.dataset.metaPreset];
+          if (!p) return;
+          document.getElementById("fTitle").value = p.title;
+          document.getElementById("fDesc").value = p.desc;
+          document.getElementById("fUrl").value = p.url;
+          document.getElementById("fSiteName").value = p.siteName;
+          document.getElementById("fImageUrl").value = p.imageUrl;
+          document.getElementById("fImageAlt").value = p.imageAlt;
+          document.getElementById("fTwitterCard").value = p.twitterCard;
+          document.getElementById("fTwitterHandle").value = p.twitterHandle;
+          document.getElementById("fRobots").value = p.robots;
+          document.getElementById("fDirectAnswer").value = p.directAnswer;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("[data-preview-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-preview-tab]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeTab = btn.dataset.previewTab;
+          renderAll();
+        });
+      });
+
+      document.getElementById("btnSerpDesktop").addEventListener("click", () => {
+        serpMobile = false;
+        document.getElementById("btnSerpDesktop").classList.add("active");
+        document.getElementById("btnSerpMobile").classList.remove("active");
+        renderAll();
+      });
+      document.getElementById("btnSerpMobile").addEventListener("click", () => {
+        serpMobile = true;
+        document.getElementById("btnSerpMobile").classList.add("active");
+        document.getElementById("btnSerpDesktop").classList.remove("active");
+        renderAll();
+      });
+
+      document.getElementById("btnParseHead").addEventListener("click", parseExistingHead);
+
+      ["fTitle", "fDesc", "fUrl", "fSiteName", "fImageUrl", "fImageAlt", "fTwitterCard", "fRobots", "fTwitterHandle", "fDirectAnswer", "chkIncludeWebPageLd"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", renderAll);
+        el.addEventListener("change", renderAll);
+      });
+
+      document.getElementById("btnCopyHeadTags").addEventListener("click", async () => {
+        await navigator.clipboard.writeText(document.getElementById("generatedHeadCode").textContent);
+        document.getElementById("metaCopyToast").textContent = "Copied <head> metadata & JSON-LD snippet.";
+        setTimeout(() => { document.getElementById("metaCopyToast").textContent = ""; }, 2400);
+      });
+
+      document.getElementById("btnDownloadHeadTags").addEventListener("click", () => {
+        const blob = new Blob([document.getElementById("generatedHeadCode").textContent], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "meta-tags.html";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

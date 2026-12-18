@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Live DMARC, SPF, DKIM, BIMI &amp; MX Deliverability Checker — SitePulse AI</title>
+  <meta name="description" content="Instant free email deliverability audit. Check live MX, SPF 10-lookup limits, DMARC enforcement, 8 DKIM selectors, BIMI, and MTA-STS records in seconds with copy-paste fixes." />
+  <link rel="canonical" href="https://sitepulsedigital.com/tools/dmarc-checker.html" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "SitePulse Free Live DMARC, SPF & DKIM Deliverability Checker",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free real-time DNS email authentication checker for MX, SPF, DMARC, DKIM, BIMI, and MTA-STS with copy-paste remediation records."
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does a missing DMARC record send business emails to spam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gmail, Yahoo, and Microsoft 365 require authenticated SPF, DKIM, and DMARC records to verify sender identity. Domains without DMARC face lower inbox placement and brand spoofing risk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the SPF 10-DNS-lookup limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RFC 7208 caps SPF evaluation at 10 DNS lookups across include, a, mx, ptr, exists, and redirect mechanisms. Exceeding 10 lookups causes a PermError and breaks SPF authentication."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+  <style>
+    :root {
+      --bg: #070d1a; --surface: #0f172a; --surface-2: #162033; --border: #24324a;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #10b981; --warn: #f59e0b; --bad: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+    .logo { font-size: 17px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; align-items: center; flex-wrap: wrap; }
+    .hero { padding: 48px 0 28px; text-align: center; }
+    .pill { display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ok); background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-size: clamp(26px, 4.2vw, 40px); font-weight: 900; margin-bottom: 10px; line-height: 1.15; }
+    .lead { color: var(--muted); max-width: 660px; margin: 0 auto 24px; font-size: 15.5px; }
+    .search-box { display: flex; gap: 10px; max-width: 640px; margin: 0 auto; flex-wrap: wrap; }
+    .search-box input {
+      flex: 1; min-width: 240px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 15px;
+    }
+    .btn {
+      padding: 13px 22px; border-radius: 10px; border: none; background: var(--accent); color: #082f49;
+      font-weight: 800; font-size: 14.5px; cursor: pointer; display: inline-block;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .samples { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+    .samples button { background: none; border: none; color: var(--accent); cursor: pointer; text-decoration: underline; margin: 0 5px; font-size: 12.5px; }
+    .hidden { display: none !important; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-top: 20px; }
+    .res-hero { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 18px; }
+    .grade-badge { width: 76px; height: 76px; border-radius: 50%; border: 4px solid var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .grade-badge strong { font-size: 26px; line-height: 1; }
+    .grade-badge small { font-size: 11px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .check-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .check-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; font-size: 14px; }
+    .tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .tag.ok { background: rgba(16,185,129,0.16); color: #34d399; }
+    .tag.warn { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .tag.bad { background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .code-box {
+      background: #060b16; border: 1px solid #1e293b; border-radius: 8px; padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #cbd5e1;
+      overflow-x: auto; word-break: break-all; margin-top: 6px; white-space: pre-wrap;
+    }
+    .cta-banner {
+      margin-top: 22px; background: linear-gradient(135deg, #0f172a, #172554); border: 1px solid #38bdf855;
+      border-radius: 14px; padding: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 36px 0 28px; border-top: 1px solid var(--border); margin-top: 40px; }
+  </style>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/brand-light.css" />
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="../index.html"><img src="../assets/logo.png" alt="SitePulse Digital" class="brand-mark" />SitePulse Digital</a>
+      <div class="nav-links">
+        <a href="dmarc-checker.html"><strong>DMARC Checker</strong></a>
+        <a href="llms-txt-generator.html">llms.txt Generator</a>
+        <a href="ai-robots-checker.html">AI Robots Checker</a>
+        <a href="schema-generator.html">Schema Generator</a>
+        <a href="../index.html#pricing">48-Hour Fix Sprint</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="pill">100% Free &bull; Live Cloudflare DNS-over-HTTPS</div>
+      <h1>Instant DMARC, SPF, DKIM &amp; Email Deliverability Checker</h1>
+      <p class="lead">Check whether your business domain's quotes, invoices, and outreach emails pass Gmail, Outlook &amp; Yahoo authentication rules — plus get exact copy-paste DNS fixes.</p>
+      <form id="checkForm" class="search-box">
+        <input id="domainInput" type="text" placeholder="Enter domain or email (e.g., stripe.com or yourcompany.com)" required />
+        <button class="btn" type="submit" id="btnRun">Audit Domain</button>
+      </form>
+      <div class="samples">
+        Try live examples:
+        <button type="button" data-sample="stripe.com">stripe.com</button>
+        <button type="button" data-sample="shopify.com">shopify.com</button>
+        <button type="button" data-sample="example.com">example.com</button>
+      </div>
+    </header>
+
+    <section id="loading" class="card hidden" style="text-align:center;">
+      <p style="color:var(--accent);font-weight:700;">Querying live MX, SPF, DMARC, 8 DKIM selectors, BIMI &amp; MTA-STS...</p>
+    </section>
+
+    <section id="resultCard" class="card hidden">
+      <div class="res-hero">
+        <div>
+          <h2 id="resDomain" style="font-size:24px;margin-bottom:4px;">example.com</h2>
+          <p id="resSummary" style="color:var(--muted);font-size:14px;"></p>
+        </div>
+        <div id="gradeRing" class="grade-badge">
+          <strong id="resGrade">A</strong>
+          <small id="resScore">95/100</small>
+        </div>
+      </div>
+
+      <div class="grid-2" id="checksGrid"></div>
+
+      <div style="margin-top:20px;">
+        <h3 style="font-size:16px;margin-bottom:8px;">Copy-Paste Recommended DNS Fix Pack</h3>
+        <div id="fixCode" class="code-box"></div>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <h3 style="font-size:17px;margin-bottom:4px;">Want Full DMARC + AI-Search (/llms.txt &amp; Schema) Fixed in 48 Hours?</h3>
+          <p style="font-size:13.5px;color:var(--muted);">Or audit 1,000+ prospect domains at once using our Apify MCP Actor &amp; SitePulse Chrome Extension.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="mailto:vito@sitepulsedigital.com?subject=Fix%20My%20DMARC%20%26%20AI-Search%20Setup">Book 48-Hr Fix (USD $1,500)</a>
+          <a class="btn btn-outline" href="llms-txt-generator.html">Generate /llms.txt Free &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:28px;">
+      <h2 style="font-size:20px;margin-bottom:10px;">Why Email Authentication Matters in 2026</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:10px;">
+        Major inbox providers (Google Workspace, Gmail, Outlook/Microsoft 365, Yahoo) strictly enforce <strong>SPF</strong>, <strong>DKIM</strong>, and <strong>DMARC</strong> alignment. Without a valid <code>_dmarc</code> TXT policy, client proposals, patient booking reminders, and invoices silently land in Spam — and attackers can forge emails pretending to be your company.
+      </p>
+      <p style="font-size:14px;color:var(--muted);">
+        This tool runs 100% client-side in your browser using public DNS-over-HTTPS queries. No domains or results are logged on any server.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 <a href="../index.html">SitePulse Digital</a> &bull; <a href="llms-txt-generator.html">Free /llms.txt Generator</a> &bull; <a href="../privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script>
+    const DKIM_SELECTORS = ["google", "selector1", "selector2", "default", "k1", "s1", "s2", "pm"];
+
+    function cleanDomain(raw) {
+      let s = (raw || "").trim().toLowerCase();
+      if (s.includes("@") && !s.includes("://")) s = s.split("@")[1];
+      s = s.replace(/^https?:\/\//, "").split("/")[0].split(":")[0].replace(/^\.+|\.+$/g, "");
+      if (s.startsWith("www.")) s = s.slice(4);
+      return s;
+    }
+
+    async function doh(name, type) {
+      try {
+        const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, {
+          headers: { Accept: "application/dns-json" }
+        });
+        if (!res.ok) return [];
+        const j = await res.json();
+        return (j.Answer || []).map((a) => String(a.data || "").replace(/^"|"$/g, ""));
+      } catch {
+        return [];
+      }
+    }
+
+    function detectProvider(mx) {
+      if (!mx.length) return "None";
+      if (mx.every((r) => r.trim() === "0 ." || r.trim() === ".")) return "Null MX (No Mail)";
+      const j = mx.join(" ").toLowerCase();
+      if (j.includes("google.com") || j.includes("googlemail.com")) return "Google Workspace";
+      if (j.includes("outlook.com")) return "Microsoft 365";
+      if (j.includes("zoho.")) return "Zoho Mail";
+      if (j.includes("proton")) return "Proton Mail";
+      if (j.includes("mimecast.")) return "Mimecast";
+      if (j.includes("pphosted.com")) return "Proofpoint";
+      return "Custom MX";
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    async function runCheck(rawInput) {
+      const domain = cleanDomain(rawInput);
+      if (!domain || !domain.includes(".")) {
+        alert("Please enter a valid domain name such as example.com");
+        return;
+      }
+      document.getElementById("domainInput").value = domain;
+      document.getElementById("loading").classList.remove("hidden");
+      document.getElementById("resultCard").classList.add("hidden");
+
+      const [mx, txt, dmarcAns, bimiAns, mtaAns, ...dkimAns] = await Promise.all([
+        doh(domain, "MX"),
+        doh(domain, "TXT"),
+        doh(`_dmarc.${domain}`, "TXT"),
+        doh(`default._bimi.${domain}`, "TXT"),
+        doh(`_mta-sts.${domain}`, "TXT"),
+        ...DKIM_SELECTORS.map((sel) => doh(`${sel}._domainkey.${domain}`, "TXT"))
+      ]);
+
+      const provider = detectProvider(mx);
+      const hasRealMx = mx.length > 0 && provider !== "Null MX (No Mail)";
+      const spfRec = txt.find((r) => r.toLowerCase().startsWith("v=spf1")) || "";
+      const spfLookups = (spfRec.match(/\b(?:include:|a:|mx:|ptr:|exists:|redirect=)/gi) || []).length;
+      const spfRisk = spfLookups > 10;
+
+      const dmarcRec = dmarcAns.find((r) => r.toLowerCase().startsWith("v=dmarc1")) || "";
+      const polMatch = dmarcRec.match(/\bp=([a-zA-Z]+)/i);
+      const dmarcPolicy = polMatch ? polMatch[1].toLowerCase() : "MISSING";
+
+      const dkimFound = DKIM_SELECTORS.filter((_, i) =>
+        dkimAns[i].some((a) => a.toLowerCase().includes("dkim1") || a.toLowerCase().includes("p="))
+      );
+      const hasBimi = bimiAns.some((r) => r.toLowerCase().includes("v=bimi1"));
+      const hasMta = mtaAns.some((r) => r.toLowerCase().includes("v=stsv1"));
+
+      let score = 0;
+      if (hasRealMx) score += 20;
+      if (spfRec) score += spfRisk ? 10 : 20;
+      if (dmarcRec) score += dmarcPolicy === "reject" ? 30 : dmarcPolicy === "quarantine" ? 25 : 15;
+      if (dkimFound.length) score += 15;
+      if (hasMta) score += 8;
+      if (hasBimi) score += 7;
+
+      const grade = score >= 95 ? "A+" : score >= 85 ? "A" : score >= 70 ? "B" : score >= 55 ? "C" : score >= 35 ? "D" : "F";
+      const col = score >= 80 ? "#10b981" : score >= 55 ? "#f59e0b" : "#ef4444";
+
+      document.getElementById("resDomain").textContent = domain;
+      document.getElementById("resSummary").textContent =
+        `Mail Host: ${provider} • DMARC Policy: ${dmarcPolicy.toUpperCase()} • Inbox Safe: ${hasRealMx && spfRec && dmarcRec && !spfRisk ? "YES" : "AT RISK"}`;
+      document.getElementById("resGrade").textContent = grade;
+      document.getElementById("resGrade").style.color = col;
+      document.getElementById("resScore").textContent = `${score}/100`;
+      document.getElementById("gradeRing").style.borderColor = col;
+
+      const checks = [
+        {
+          title: "MX Mail Servers",
+          status: hasRealMx ? "ok" : "bad",
+          badge: hasRealMx ? provider : "NO ACTIVE MX",
+          body: mx.length ? mx.join("\n") : "No MX records published."
+        },
+        {
+          title: "SPF Record (Sender Policy)",
+          status: spfRec ? (spfRisk ? "warn" : "ok") : "bad",
+          badge: spfRec ? (spfRisk ? `RISK (${spfLookups}/10 lookups)` : `PASS (${spfLookups}/10)`) : "MISSING",
+          body: spfRec || `No v=spf1 TXT record found on ${domain}.`
+        },
+        {
+          title: "DMARC Policy (_dmarc)",
+          status: dmarcPolicy === "reject" || dmarcPolicy === "quarantine" ? "ok" : dmarcPolicy === "none" ? "warn" : "bad",
+          badge: dmarcPolicy.toUpperCase(),
+          body: dmarcRec || `No _dmarc.${domain} TXT record found. High spam & spoofing risk.`
+        },
+        {
+          title: "DKIM Selectors Probed",
+          status: dkimFound.length ? "ok" : "warn",
+          badge: dkimFound.length ? `${dkimFound.length} FOUND` : "NOT STANDARD",
+          body: dkimFound.length ? `Active selectors: ${dkimFound.join(", ")}` : `None of [${DKIM_SELECTORS.join(", ")}] detected.`
+        },
+        {
+          title: "MTA-STS Transport Security",
+          status: hasMta ? "ok" : "warn",
+          badge: hasMta ? "ACTIVE" : "NOT SET",
+          body: hasMta ? mtaAns[0] : "Optional enterprise TLS enforcement for inbound mail."
+        },
+        {
+          title: "BIMI Brand Logo Trust",
+          status: hasBimi ? "ok" : "warn",
+          badge: hasBimi ? "ACTIVE" : "NOT SET",
+          body: hasBimi ? bimiAns[0] : "Displays verified brand logo in Gmail/Apple Mail (requires DMARC quarantine/reject)."
+        }
+      ];
+
+      document.getElementById("checksGrid").innerHTML = checks.map((c) => `
+        <div class="check-item">
+          <div class="check-head"><span>${esc(c.title)}</span><span class="tag ${c.status}">${esc(c.badge)}</span></div>
+          <div class="code-box">${esc(c.body)}</div>
+        </div>
+      `).join("");
+
+      const spfInc = provider === "Google Workspace" ? "include:_spf.google.com " : provider === "Microsoft 365" ? "include:spf.protection.outlook.com " : "";
+      const fixLines = [];
+      if (!spfRec) fixLines.push(`; Add SPF TXT record on root (@)\n@       TXT  "v=spf1 ${spfInc}~all"`);
+      if (!dmarcRec) fixLines.push(`; Add DMARC TXT record (Phase 1 safe monitoring, upgrade to p=quarantine after 14 days)\n_dmarc  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@${domain}; pct=100;"`);
+      else if (dmarcPolicy === "none") fixLines.push(`; Upgrade DMARC from monitoring-only (p=none) to active protection\n_dmarc  TXT  "v=DMARC1; p=quarantine; rua=mailto:dmarc@${domain}; pct=100;"`);
+      if (!fixLines.length) fixLines.push(`# ${domain} already has core SPF and enforced DMARC records active!`);
+      document.getElementById("fixCode").textContent = fixLines.join("\n\n");
+
+      document.getElementById("loading").classList.add("hidden");
+      document.getElementById("resultCard").classList.remove("hidden");
+    }
+
+    document.getElementById("checkForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runCheck(document.getElementById("domainInput").value);
+    });
+    document.querySelectorAll("[data-sample]").forEach((btn) => {
+      btn.addEventListener("click", () => runCheck(btn.dataset.sample));
+    });
+  </script>
+  <script src="../assets/conversion-lift.js" data-sp-context="law-firms" defer></script>
+</body>
+</html>

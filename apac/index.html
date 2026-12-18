@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>港星台繁體中文與雙語數位資產系列 (HK / SG / TW Editions) — SitePulse Digital</title>
+  <meta name="description" content="專為香港、新加坡及台灣打造的繁英雙語家庭財富複利 (MPF/CPF/0050)、物業按揭壓力測試與企業 AI-GEO/PDPO 合規審計工具包 ($19–$59)。100% 離線 HTML 試算與 UTF-8 BOM Excel 範本。" />
+  <link rel="canonical" href="https://sitepulsedigital.com/apac/index.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://sitepulsedigital.com/apac/index.html" />
+  <link rel="alternate" hreflang="en" href="https://sitepulsedigital.com/apac/index.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Cpath d='M16 34h8l4-12 6 20 4-8h10' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='20' r='4' fill='%23059669'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    body {
+      font-family: "Noto Sans CJK HK", "Noto Sans CJK TC", "PingFang HK", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .apac-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .apac-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .apac-field label {
+      display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); margin-bottom: 5px;
+    }
+    .apac-field input, .apac-field select {
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: #ffffff; color: var(--ink); font-size: 14px; font-family: inherit;
+    }
+    .apac-tab-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .chip-btn {
+      font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; font-family: inherit; transition: all 0.14s ease;
+    }
+    .chip-btn.active, .chip-btn:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .fx-note { font-size: 12.5px; font-weight: 600; color: var(--emerald); margin-top: 2px; }
+    .toast-ok { min-height: 20px; font-size: 12.5px; font-weight: 700; color: var(--emerald); margin-top: 10px; }
+    @media (max-width: 780px) {
+      .apac-grid-2, .apac-form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "SitePulse Digital",
+        "url": "https://sitepulsedigital.com/",
+        "email": "vito@sitepulsedigital.com"
+      },
+      {
+        "@type": "WebPage",
+        "name": "港星台繁體中文與雙語數位資產系列 | APAC Bilingual Digital Editions",
+        "url": "https://sitepulsedigital.com/apac/index.html",
+        "inLanguage": ["zh-Hant", "en"]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "APAC Bilingual Wealth & Property Stress-Test Calculator",
+        "url": "https://sitepulsedigital.com/apac/index.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": ["zh-Hant", "en"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Excel 開啟繁體中文 CSV 會出現亂碼嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不會。所有 APAC 雙語版本內的 CSV 資料庫均內建 UTF-8 BOM (EF BB BF) 標頭，於香港、台灣及新加坡的 Windows Excel、Mac Numbers 與 Notion 匯入皆保持零亂碼。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "離線試算器與 A4 PDF 支援哪些市場幣別？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "全面支援港元 HKD（MPF TVC 與香港印花稅模型）、新加坡元 SGD（CPF OA/SA/SRS 與 BSD/ABSD 模型）、新台幣 TWD（勞退自提 6% 與 0050 ETF 模型）及美元 USD。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "企業技術合規工具包可否用於服務香港或新加坡中小企客戶？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。M49-SKU3 包含繁英雙語客戶體檢評分器、AI-GEO / DMARC / WCAG / PDPO-PDPA 查核表與可編輯開發信範本，代理商與顧問可白牌交付客戶使用。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="wrap">
+      <nav aria-label="Primary Navigation">
+        <a href="../index.html" class="brand">
+          <span class="brand-svg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M10 34h10l5-15 8 24 6-11h15" stroke="#0a0a0a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="50" cy="18" r="4.5" fill="#059669"/>
+            </svg>
+          </span>
+          <span>SitePulse Digital</span>
+          <span class="brand-sub">APAC 雙語版</span>
+        </a>
+        <div class="nav-links">
+          <a href="#calculator" class="active">雙語試算器</a>
+          <a href="#editions" class="hide-sm">香港 · 星洲 · 台灣套裝</a>
+          <a href="../datasets/index.html" class="hide-sm">Research Datasets</a>
+          <a href="../directory/index.html" class="hide-sm">Directory</a>
+          <a href="#estimator" class="btn btn-primary btn-sm">企業服務報價 &rarr;</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumb">
+        <a href="../index.html">SitePulse Home</a>
+        <span>/</span>
+        <span>APAC Traditional Chinese &amp; Bilingual Editions (HK · SG · TW)</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <span class="kicker"><span class="kicker-dot"></span> M49 BILINGUAL EDITION &bull; HK · SG · TW</span>
+          <h1>港星台雙語財富複利、物業壓測與企業合規套件</h1>
+          <p class="lead">
+            專為香港（MPF TVC · HK$）、新加坡（CPF SRS · S$）及台灣（勞退 6% · NT$）打造。結合 <strong>ISO A4 繁英向量指南 PDF</strong>、<strong>100% 離線 HTML 試算工具</strong>與<strong>UTF-8 BOM Excel 資料庫</strong>，零雲端追蹤、零亂碼。
+          </p>
+          <div class="cta-row">
+            <a href="#calculator" class="btn btn-primary">立即免費使用雙語試算器 &rarr;</a>
+            <a href="#editions" class="btn btn-secondary">瀏覽全套商業套件 ($19–$59)</a>
+          </div>
+          <div class="trust-strip">
+            <span><span class="trust-check">&#10003;</span> UTF-8 BOM 繁體中文 Excel 零亂碼</span>
+            <span><span class="trust-check">&#10003;</span> HKD / SGD / TWD / USD 一鍵切換</span>
+            <span><span class="trust-check">&#10003;</span> Zero-PII 離線安全運行</span>
+          </div>
+        </div>
+
+        <div class="live-widget">
+          <div class="lw-head">
+            <span class="lw-brand">
+              <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect width="64" height="64" rx="14" fill="#0a0a0a"/>
+                <path d="M16 34h8l4-12 6 20 4-8h10" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="48" cy="20" r="4" fill="#059669"/>
+              </svg>
+              雙語資產套件即時概覽 / Kit Telemetry
+            </span>
+            <span class="lw-live">VERIFIED M49</span>
+          </div>
+          <div class="lw-rows">
+            <div class="lw-row"><span><strong>M49-SKU1</strong> 家庭財富與 MPF/CPF/0050 系統</span><span class="pill-status pill-ok">US$19</span></div>
+            <div class="lw-row"><span><strong>M49-SKU2</strong> 港星台物業淨回報與加息壓測</span><span class="pill-status pill-ok">US$29</span></div>
+            <div class="lw-row"><span><strong>M49-SKU3</strong> 中小企 AI-GEO/PDPO/WCAG 體檢包</span><span class="pill-status pill-ok">US$39</span></div>
+            <div class="lw-row"><span><strong>M49-MASTER</strong> 完整三合一商業大全套 (省 $28)</span><span class="pill-status pill-ok">US$59</span></div>
+          </div>
+          <div class="lw-cta">
+            <span class="lw-note">內附 4 份 CJK ISO A4 PDF + 6 款離線計算機</span>
+            <a href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">前往官方商店 &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="metrics-band">
+    <div class="wrap">
+      <div class="metrics-grid">
+        <div class="metric"><strong>3 地市場深度本地化</strong><span>HK 強積金 / SG 公積金 / TW 勞退實戰模型</span></div>
+        <div class="metric"><strong>4 種計價幣別切換</strong><span>HKD · SGD · TWD · USD 即時轉換</span></div>
+        <div class="metric"><strong>100% 離線 HTML 工具</strong><span>無需訂閱軟體、零個人財務資料外傳</span></div>
+        <div class="metric"><strong>UTF-8 BOM + A4 PDF</strong><span>Windows / Mac Excel 開啟即用零亂碼</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="calculator" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">FREE INTERACTIVE CALCULATOR &bull; ZERO DATA UPLOADED</div>
+        <h2>免費互動雙語財富複利 &amp; 物業按揭壓力測試計算機</h2>
+        <p class="sub">選擇所在地區幣別，即時測算考慮通脹後的退休被動現金流，或評估加息 +200bps 後的物業每月淨現金流變化。</p>
+      </div>
+
+      <div class="roi-box" style="grid-template-columns: 1fr;">
+        <div class="apac-tab-row">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="tabBtnWealth" class="chip-btn active">財富複利與退休試算 (MPF / CPF / 0050)</button>
+            <button type="button" id="tabBtnProperty" class="chip-btn">房產淨回報與 +200bps 加息壓測</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label for="apacCurrency" style="font-size:13px;font-weight:700;color:var(--ink);">計價幣別 Currency:</label>
+            <select id="apacCurrency" style="padding:8px 12px;border-radius:9px;border:1px solid var(--border-strong);font-weight:600;background:#fff;">
+              <option value="HKD" selected>香港 HKD (HK$)</option>
+              <option value="SGD">新加坡 SGD (S$)</option>
+              <option value="TWD">台灣 TWD (NT$)</option>
+              <option value="USD">美元 USD (US$)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="panelWealth">
+          <div class="apac-grid-2">
+            <div class="apac-form-grid">
+              <div class="apac-field">
+                <label for="wInit">初始本金 / Initial Capital</label>
+                <input id="wInit" data-apac-input type="number" min="0" step="1000" value="300000" />
+              </div>
+              <div class="apac-field">
+                <label for="wMonthly">每月投入 / Monthly Contribution</label>
+                <input id="wMonthly" data-apac-input type="number" min="0" step="500" value="15000" />
+              </div>
+              <div class="apac-field">
+                <label for="wReturn">預期年化回報 (%) / Annual Return</label>
+                <input id="wReturn" data-apac-input type="number" min="0" max="25" step="0.2" value="7.2" />
+              </div>
+              <div class="apac-field">
+                <label for="wInflation">預期年通脹 (%) / Inflation</label>
+                <input id="wInflation" data-apac-input type="number" min="0" max="12" step="0.1" value="2.5" />
+              </div>
+              <div class="apac-field" style="grid-column: 1 / -1;">
+                <label for="wYears">投資年期 / Investment Horizon (Years)</label>
+                <input id="wYears" data-apac-input type="number" min="1" max="50" step="1" value="20" />
+              </div>
+            </div>
+            <div class="roi-result">
+              <small style="font-size:12px;font-weight:700;color:var(--muted);">通脹調整後實質總資產 / Inflation-Adjusted Real Value</small>
+              <div class="roi-big" id="outWReal">-</div>
+              <div class="roi-annual" id="outWContext">-</div>
+              <div class="roi-mini">
+                <div class="roi-stat"><small>名目總資產 Nominal FV</small><strong id="outWNominal">-</strong></div>
+                <div class="roi-stat"><small>累積投入本金 Principal</small><strong id="outWPrincipal">-</strong></div>
+                <div class="roi-stat" style="grid-column:1 / -1;"><small>4% 永續提領每月被動收入 / Est. Monthly Cashflow (4% Rule)</small><strong id="outWPassive">-</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panelProperty" style="display:none;">
+          <div class="apac-grid-2">
+            <div class="apac-form-grid">
+              <div class="apac-field">
+                <label for="pPrice">物業樓價 / Property Price</label>
+                <input id="pPrice" data-apac-input type="number" min="10000" step="10000" value="6800000" />
+              </div>
+              <div class="apac-field">
+                <label for="pLtv">按揭成數 / LTV Ratio (%)</label>
+                <input id="pLtv" data-apac-input type="number" min="0" max="90" step="5" value="70" />
+              </div>
+              <div class="apac-field">
+                <label for="pRate">按揭利率 (%) / Interest Rate</label>
+                <input id="pRate" data-apac-input type="number" min="0" max="15" step="0.1" value="3.625" />
+              </div>
+              <div class="apac-field">
+                <label for="pTenure">年期 / Tenure (Years)</label>
+                <input id="pTenure" data-apac-input type="number" min="5" max="40" step="1" value="30" />
+              </div>
+              <div class="apac-field">
+                <label for="pRent">每月租金 / Monthly Rent</label>
+                <input id="pRent" data-apac-input type="number" min="0" step="500" value="23500" />
+              </div>
+              <div class="apac-field">
+                <label for="pOpex">每月雜費 / Monthly OpEx</label>
+                <input id="pOpex" data-apac-input type="number" min="0" step="100" value="3200" />
+              </div>
+              <div class="apac-field" style="grid-column:1 / -1;">
+                <label for="pStamp">印花稅及交易費 (%) / Stamp Duty &amp; Legal (%)</label>
+                <input id="pStamp" data-apac-input type="number" min="0" max="40" step="0.25" value="3.75" />
+              </div>
+            </div>
+            <div class="roi-result">
+              <small style="font-size:12px;font-weight:700;color:var(--muted);">扣除雜費淨回報率 / Net Rental Yield (Cap Rate)</small>
+              <div class="roi-big" id="outPNet">-</div>
+              <div class="roi-annual">毛回報 Gross Yield: <span id="outPGross">-</span></div>
+              <div class="roi-mini">
+                <div class="roi-stat"><small>現行每月供款 Mortgage</small><strong id="outPPmt">-</strong></div>
+                <div class="roi-stat"><small>+2% 壓測月供 Stress (+200bps)</small><strong id="outPStress">-</strong></div>
+                <div class="roi-stat"><small>首期連印花稅 Cash Req.</small><strong id="outPCash">-</strong></div>
+                <div class="roi-stat"><small>每月淨現金流 Net Cashflow</small><strong id="outPCf">-</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a id="apacCalcMailto" href="mailto:vito@sitepulsedigital.com?subject=APAC%20Bilingual%20Suite" class="btn btn-primary">電郵獲取完整離線 Excel &amp; PDF 工具包 &rarr;</a>
+          <button type="button" id="apacCopySummaryBtn" class="btn btn-secondary">複製雙語試算摘要 / Copy Summary</button>
+        </div>
+        <div id="apacCopyToast" class="toast-ok" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="editions">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow">COMMERCIAL BILINGUAL EDITIONS &bull; INSTANT DIGITAL DELIVERY</div>
+        <h2>亞太繁中英雙語數位工具包定價階梯</h2>
+        <p class="sub">每個獨立套件皆包含 CJK ISO A4 向量手冊 PDF、UTF-8 BOM Excel 範本與離線試算器。一次購入三合一商業大全套立即節省 US$28。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge green">M49-SKU1 &bull; 個人理財與投資</span>
+          <h3>雙語財富複利與退休系統</h3>
+          <div class="price-row" data-usd-price="19">
+            <span class="price">US$19</span>
+            <span class="price-note" data-fx-approx>約 HK$148 HKD</span>
+          </div>
+          <p>港 MPF TVC、星 CPF SRS、台勞退自提 6% 與全球核心 ETF 多幣別複利實戰工具。</p>
+          <ul class="checklist">
+            <li>ISO A4 繁中雙語操作指南 PDF</li>
+            <li>離線 MPF/CPF/0050 複利 HTML 計算機</li>
+            <li>2 份 UTF-8 BOM 現金流與 ETF 股息 CSV</li>
+            <li>2026 三地退休減稅行動檢核清單</li>
+          </ul>
+          <div class="card-foot">
+            <a class="btn btn-secondary" style="width:100%;" href="mailto:vito@sitepulsedigital.com?subject=Order%20M49-SKU1%20Wealth%20OS%20($19)">訂購 SKU 1 ($19) &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge green">M49-SKU2 &bull; 物業收租與按揭</span>
+          <h3>房產回報與按揭壓測套裝</h3>
+          <div class="price-row" data-usd-price="29">
+            <span class="price">US$29</span>
+            <span class="price-note" data-fx-approx>約 HK$226 HKD</span>
+          </div>
+          <p>專為跨區買樓收租業主設計，快速拆穿名目毛回報迷思並模擬加息 +200bps 供款。</p>
+          <ul class="checklist">
+            <li>港星台房產回報與稅務估算 A4 PDF</li>
+            <li>離線淨回報/LTV/+2% 壓力測試計算機</li>
+            <li>9 區樓盤比較表 &amp; 隱形成本 CSV</li>
+            <li>繁中英收樓驗樓與交吉 SOP 核對表</li>
+          </ul>
+          <div class="card-foot">
+            <a class="btn btn-secondary" style="width:100%;" href="mailto:vito@sitepulsedigital.com?subject=Order%20M49-SKU2%20Property%20Pro%20($29)">訂購 SKU 2 ($29) &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge green">M49-SKU3 &bull; 企業體檢與代理商</span>
+          <h3>亞太企業合規與 AI 審計包</h3>
+          <div class="price-row" data-usd-price="39">
+            <span class="price">US$39</span>
+            <span class="price-note" data-fx-approx>約 HK$303 HKD</span>
+          </div>
+          <p>助力數位代理商與顧問交付 HK$12,500 / S$2,200 / NT$48,000 企業網站技術修復方案。</p>
+          <ul class="checklist">
+            <li>ISO A4 企業技術體檢與交付指南 PDF</li>
+            <li>白牌 100 分制評分與報價產生器 HTML</li>
+            <li>12 項 AI-GEO/DMARC/WCAG/PDPO 檢核 CSV</li>
+            <li>繁英雙語開發信與 LocalBusiness JSON-LD</li>
+          </ul>
+          <div class="card-foot">
+            <a class="btn btn-secondary" style="width:100%;" href="mailto:vito@sitepulsedigital.com?subject=Order%20M49-SKU3%20SMB%20Audit%20Kit%20($39)">訂購 SKU 3 ($39) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card featured" style="margin-top:22px;">
+        <div class="apac-grid-2" style="align-items:center;">
+          <div>
+            <span class="badge dark">M49-MASTER &bull; 最超值全能版 (節省 US$28 / 32% OFF)</span>
+            <h3 style="font-size:22px;">港星台雙語數位資產全能大全套 (三合一商業授權版)</h3>
+            <p style="margin-top:8px;">完整收納 <strong>M49-SKU1 + M49-SKU2 + M49-SKU3</strong> 共 23 份已通過 SHA-256 校驗的雙語檔案，同時涵蓋個人資產增值、房地產投資分析與 B2B 顧問變現三大高利潤引擎。</p>
+          </div>
+          <div style="text-align:right;">
+            <div class="price-row" data-usd-price="59" style="justify-content:flex-end;">
+              <span class="price">US$59</span>
+              <span class="price-note" style="text-decoration:line-through;">原價 US$87</span>
+              <span class="price-note" data-fx-approx>約 HK$459 HKD</span>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px;">
+              <a class="btn btn-primary" href="mailto:vito@sitepulsedigital.com?subject=Order%20M49-MASTER%203-Pack%20Bundle%20($59)">即時獲取三合一全能套件 ($59) &rarr;</a>
+              <a class="btn btn-secondary" href="https://sitepulsedigital.gumroad.com" target="_blank" rel="noopener">Gumroad 商店頁</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="estimator" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">TURNKEY B2B TECHNICAL FIXES &bull; ZERO-MEETING DELIVERY</div>
+        <h2>企業專屬：24–48 小時網站 AI-GEO、DMARC 與無障礙修復報價計算</h2>
+        <p class="sub">若您的公司或客戶網站需要由 SitePulse Digital 團隊在 24–48 小時內直接代為修復電郵防偽、AI 搜尋結構化資料或 WCAG 2.2 合規項目，可於下方即時估算修復週期與 ROI。</p>
+      </div>
+
+      <div id="scopeEstimator" class="roi-box">
+        <div>
+          <div class="apac-field" style="margin-bottom:14px;">
+            <label for="scopePackage">選擇技術修復方案 / Select Scope Tier</label>
+            <select id="scopePackage">
+              <option value="express299">24h Express DMARC + /llms.txt + AI-Search Fix ($299)</option>
+              <option value="wcag499">48h WCAG 2.2 AA &amp; ADA Source Code Quick-Fix ($499)</option>
+              <option value="sprint1500" selected>48h Full Deliverability + GEO + Schema + CRO Sprint ($1,500)</option>
+            </select>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>網域數量 Domains in Scope</span><strong id="scopeDomainsVal">1 domain</strong></div>
+            <input id="scopeDomains" type="range" min="1" max="30" value="1" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>每月自然查詢/商機 Monthly Inbound Leads</span><strong id="scopeLeadsVal">40 leads/mo</strong></div>
+            <input id="scopeLeads" type="range" min="5" max="300" step="5" value="40" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>平均單一客戶終身價值 Avg Client LTV</span><strong id="scopeLtvVal">$1,500 LTV</strong></div>
+            <input id="scopeLtv" type="range" min="300" max="10000" step="100" value="1500" />
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer;">
+            <input id="scopeIncludeMrr" type="checkbox" checked />
+            加配每週 8 項技術監測與警號追蹤 ($99–$500/mo Weekly Monitoring)
+          </label>
+        </div>
+
+        <div class="roi-result">
+          <div class="roi-mini">
+            <div class="roi-stat"><small>一次性修復費用 One-Time</small><strong id="scopeOutOneTime">$1,500</strong></div>
+            <div class="roi-stat"><small>持續監測月費 Monitoring</small><strong id="scopeOutMrr">$99/mo</strong></div>
+            <div class="roi-stat"><small>預估每月挽回商機價值</small><strong id="scopeOutRecovered">$1,600/mo</strong></div>
+            <div class="roi-stat"><small>預計回本週期 Payback</small><strong id="scopeOutPayback">~28 days</strong></div>
+          </div>
+          <p id="scopeOutDeliverables" style="font-size:12.5px;color:var(--muted);margin-bottom:14px;"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a id="scopeBookCta" href="mailto:vito@sitepulsedigital.com" class="btn btn-primary btn-sm">預約固定收費修復 &rarr;</a>
+            <button type="button" id="scopeCopyBtn" class="btn btn-secondary btn-sm">Copy Scope Brief</button>
+          </div>
+          <span id="scopeOutOneTimeNote" style="display:none;"></span>
+          <span id="scopeOutMrrNote" style="display:none;"></span>
+          <span id="scopeOutAnnualRoi" style="display:none;"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow">FREQUENTLY ASKED QUESTIONS</div>
+        <h2>常見問題 / Bilingual FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-card">
+          <h3>Excel 開啟繁體中文 CSV 會出現亂碼嗎？</h3>
+          <p>不會。所有 APAC 雙語版本內的 CSV 資料庫均內建 UTF-8 BOM (EF BB BF) 標頭，於香港、台灣及新加坡的 Windows Excel、Mac Numbers 與 Notion 匯入皆保持零亂碼。</p>
+        </div>
+        <div class="faq-card">
+          <h3>離線試算器與 A4 PDF 支援哪些市場與幣別？</h3>
+          <p>全面支援港元 HKD（MPF TVC 與香港印花稅模型）、新加坡元 SGD（CPF OA/SA/SRS 與 BSD/ABSD）、新台幣 TWD（勞退自提 6% 與 0050 ETF）及美元 USD。</p>
+        </div>
+        <div class="faq-card">
+          <h3>企業技術合規工具包可否用於服務商業客戶？</h3>
+          <p>可以。M49-SKU3 包含繁英雙語評分器、AI-GEO / DMARC / WCAG / PDPO 查核表與可編輯開發信範本，代理商與顧問可白牌交付港星台客戶使用。</p>
+        </div>
+        <div class="faq-card">
+          <h3>付款或索取發票後如何接收檔案？</h3>
+          <p>我們支援 Gumroad 即時自動下載或電郵發票結算。確認後將獲得包含 SHA-256 校驗清單的完整數位壓縮包，支援永久本機保存。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <strong>SitePulse Digital</strong> &bull; APAC 繁中/英文雙語數位資產系列 (HK / SG / TW) &bull;
+        <a href="mailto:vito@sitepulsedigital.com">vito@sitepulsedigital.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../datasets/index.html">Datasets</a>
+        <a href="../directory/index.html">2026 Directory</a>
+        <a href="../newsletter/index.html">Data Newsletter</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/apac-wealth-calc.js"></script>
+  <script src="../assets/scope-estimator.js"></script>
+</body>
+</html>

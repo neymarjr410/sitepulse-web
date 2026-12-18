@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<title>Stack Tower &mdash; Play Free Online | Pulse Arcade</title>
+<meta name="description" content="Precision block-stacking Canvas game with falling sliced physics pieces and harmonic chimes." />
+<meta name="theme-color" content="#FFFFFF" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="canonical" href="https://sitepulsedigital.com/games/stack-tower/" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<style>
+:root { --bg:#ffffff; --panel:#fafafa; --ink:#0a0a0a; --muted:#52525b; --border:#e5e7eb; --green:#059669; --gold:#d97706; }
+* { box-sizing:border-box; user-select:none; -webkit-user-select:none; }
+html,body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif; }
+.topbar { border-bottom:1px solid var(--border); background:#fff; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.brand { font-weight:700; text-decoration:none; color:var(--ink); display:flex; align-items:center; gap:8px; font-size:15px; }
+.wrap { max-width:560px; margin:0 auto; padding:16px 14px 36px; }
+.hud { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+.hud-box { border:1px solid var(--border); border-radius:12px; padding:10px; background:var(--panel); text-align:center; }
+.hud-lbl { font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700; }
+.hud-val { font-size:22px; font-weight:800; letter-spacing:-0.02em; }
+.arena { border:1.5px solid var(--ink); border-radius:16px; padding:14px; background:#fff; position:relative; box-shadow:0 8px 24px rgba(10,10,10,0.06); }
+.controls { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.btn { min-height:42px; padding:8px 14px; border-radius:10px; border:1px solid var(--border); background:#fff; color:var(--ink); font-weight:600; font-size:13px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+.btn-dark { background:var(--ink); color:#fff; border-color:var(--ink); }
+.ad-banner { margin-top:16px; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:var(--panel); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:12.5px; }
+.meta { font-size:12px; color:var(--muted); text-align:center; margin-top:12px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">&larr; Pulse Arcade &middot; Stack Tower</a>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button type="button" class="btn" id="soundToggle" onclick="window.__toggleMute && window.__toggleMute()">Sound: ON</button>
+    <a class="btn btn-dark" href="../index.html">All Games</a>
+  </div>
+</header>
+<main class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
+    <div>
+      <span style="font-size:11px;font-weight:700;color:var(--green);letter-spacing:.06em;text-transform:uppercase;">Timing &middot; Click / Tap / Spacebar</span>
+      <h1 style="margin:2px 0 4px;font-size:24px;letter-spacing:-0.02em;">Stack Tower</h1>
+    </div>
+  </div>
+  
+<div class="hud">
+  <div class="hud-box"><div class="hud-lbl">Height</div><div class="hud-val" id="sScore">0</div></div>
+  <div class="hud-box"><div class="hud-lbl">Best</div><div class="hud-val" id="sBest">0</div></div>
+  <div class="hud-box"><div class="hud-lbl">Perfect</div><div class="hud-val" id="sPerf">0</div></div>
+</div>
+<div class="arena" style="text-align:center;">
+  <canvas id="sCanv" width="400" height="440" style="width:100%;max-width:400px;height:auto;border-radius:12px;background:#fafafa;cursor:pointer;touch-action:manipulation;"></canvas>
+  <div class="controls">
+    <button type="button" class="btn btn-dark" onclick="sReset()">New Tower</button>
+    <span style="font-size:12.5px;color:var(--muted);">Tap canvas or press Space to drop each slab</span>
+  </div>
+</div>
+
+  <div class="ad-banner">
+    <div><strong>Built by SitePulse Arcade</strong><div style="color:var(--muted);">Grab the source kit or play all 4 offline-ready browser/mobile games.</div></div>
+    <div style="display:flex;gap:8px;">
+      <a class="btn btn-dark" href="https://github.com/neymarjr410/pulse-arcade/releases/tag/latest-itch-zips" target="_blank" rel="noopener noreferrer">Download ZIP</a>
+      <a class="btn" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener noreferrer">Pro Kit</a>
+    </div>
+  </div>
+  <p class="meta">Precision block-stacking Canvas game with falling sliced physics pieces and harmonic chimes.</p>
+</main>
+<script src="./monetization_sdk.js"></script>
+<script>
+(function() {
+  let muted = localStorage.getItem("pulse_arcade_muted") === "1";
+  const btn = document.getElementById("soundToggle");
+  function upd() { if (btn) btn.textContent = muted ? "Sound: OFF" : "Sound: ON"; }
+  upd();
+  window.__toggleMute = function() {
+    muted = !muted;
+    localStorage.setItem("pulse_arcade_muted", muted ? "1" : "0");
+    upd();
+  };
+  let actx = null;
+  window.__sfx = function(freq, dur, type) {
+    if (muted) return;
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq || 520;
+      o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(0.08, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + (dur || 0.11));
+      o.start(); o.stop(actx.currentTime + (dur || 0.11));
+    } catch(e) {}
+  };
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+})();
+
+const S_KEY = "pulse_stack_best_v1";
+const cv = document.getElementById("sCanv"), ctx = cv.getContext("2d");
+let best = parseInt(localStorage.getItem(S_KEY)||"0",10);
+let st = { run:true, stack:[], cur:null, falling:[], perf:0, dir:1 };
+const BLOCK_H = 24;
+window.sReset = function() {
+  st = { run:true, stack:[{x:100,w:200,c:"#0a0a0a"}], cur:{x:10,w:200,vx:3.4}, falling:[], perf:0 };
+  window.__pulseSDK && window.__pulseSDK.gameplayStart();
+};
+function sDrop() {
+  if (!st.run) { sReset(); return; }
+  const top = st.stack[st.stack.length-1], cur = st.cur;
+  const diff = cur.x - top.x;
+  let nx = cur.x, nw = cur.w;
+  if (Math.abs(diff) <= 5) {
+    nx = top.x; st.perf++;
+    window.__sfx(480 + st.perf*35, 0.12);
+  } else {
+    nw = cur.w - Math.abs(diff);
+    if (nw <= 4) {
+      st.run = false; window.__sfx(150, 0.25, "sawtooth");
+      st.falling.push({x:cur.x, y:440 - (st.stack.length+1)*BLOCK_H, w:cur.w, vy:2});
+      window.__pulseSDK && window.__pulseSDK.gameplayStop();
+      return;
+    }
+    if (diff > 0) {
+      nx = cur.x;
+      st.falling.push({x:top.x + top.w, y:440 - (st.stack.length+1)*BLOCK_H, w:diff, vy:2});
+    } else {
+      nx = top.x;
+      st.falling.push({x:cur.x, y:440 - (st.stack.length+1)*BLOCK_H, w:-diff, vy:2});
+    }
+    st.perf = 0; window.__sfx(360, 0.08, "triangle");
+  }
+  const palette = ["#0a0a0a","#059669","#1f2937","#047857"];
+  st.stack.push({x:nx, w:nw, c:palette[st.stack.length % palette.length]});
+  const h = st.stack.length - 1;
+  if (h > best) { best = h; localStorage.setItem(S_KEY, String(best)); }
+  const spd = Math.min(8.2, 3.4 + h * 0.16);
+  st.cur = { x: st.stack.length % 2 ? 0 : 400 - nw, w: nw, vx: (st.stack.length % 2 ? 1 : -1) * spd };
+}
+cv.addEventListener("pointerdown", e => { e.preventDefault(); sDrop(); });
+document.addEventListener("keydown", e => { if (e.code === "Space" || e.key === "ArrowDown") { e.preventDefault(); sDrop(); } });
+function sDraw() {
+  ctx.clearRect(0,0,400,440);
+  const camY = Math.max(0, (st.stack.length - 10) * BLOCK_H);
+  if (st.run && st.cur) {
+    st.cur.x += st.cur.vx;
+    if (st.cur.x <= 0) { st.cur.x = 0; st.cur.vx = Math.abs(st.cur.vx); }
+    if (st.cur.x + st.cur.w >= 400) { st.cur.x = 400 - st.cur.w; st.cur.vx = -Math.abs(st.cur.vx); }
+  }
+  st.stack.forEach((b, idx) => {
+    const y = 440 - (idx + 1)*BLOCK_H + camY;
+    ctx.fillStyle = b.c; ctx.fillRect(b.x, y, b.w, BLOCK_H - 2);
+  });
+  if (st.run && st.cur) {
+    const y = 440 - (st.stack.length + 1)*BLOCK_H + camY;
+    ctx.fillStyle = "#d97706"; ctx.fillRect(st.cur.x, y, st.cur.w, BLOCK_H - 2);
+  }
+  for (let i=st.falling.length-1;i>=0;i--) {
+    const f = st.falling[i]; f.y += f.vy; f.vy += 0.35;
+    ctx.fillStyle="#9ca3af"; ctx.fillRect(f.x, f.y + camY, f.w, BLOCK_H - 2);
+    if (f.y + camY > 480) st.falling.splice(i,1);
+  }
+  if (!st.run) {
+    ctx.fillStyle="rgba(255,255,255,0.88)"; ctx.fillRect(60,180,280,76);
+    ctx.strokeStyle="#0a0a0a"; ctx.strokeRect(60,180,280,76);
+    ctx.fillStyle="#0a0a0a"; ctx.font="bold 17px sans-serif"; ctx.textAlign="center";
+    ctx.fillText(`Tower Height: ${st.stack.length-1} — Tap to Retry`, 200, 224);
+  }
+  document.getElementById("sScore").textContent = Math.max(0, st.stack.length - 1);
+  document.getElementById("sBest").textContent = best;
+  document.getElementById("sPerf").textContent = st.perf;
+  requestAnimationFrame(sDraw);
+}
+sReset();
+requestAnimationFrame(sDraw);
+
+</script>
+</body></html>

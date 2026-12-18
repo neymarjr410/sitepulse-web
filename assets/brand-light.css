@@ -1,0 +1,127 @@
+/* SitePulse Digital — Concept B Pure-White Swiss Editorial Design System */
+:root {
+  --bg: #ffffff !important;
+  --surface: #ffffff !important;
+  --surface-2: #fafafa !important;
+  --surface-3: #f3f4f6 !important;
+  --border: #e5e7eb !important;
+  --border-strong: #d1d5db !important;
+  --text: #0a0a0a !important;
+  --muted: #6b7280 !important;
+  --accent: #0a0a0a !important;
+  --accent-dark: #ffffff !important;
+  --ok: #059669 !important;
+  --warn: #d97706 !important;
+  --bad: #dc2626 !important;
+}
+
+body {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+nav {
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.logo {
+  color: #0a0a0a !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  object-fit: cover;
+}
+
+.nav-links a { color: #4b5563 !important; font-weight: 500 !important; }
+.nav-links a:hover, .nav-links a.active { color: #0a0a0a !important; font-weight: 700 !important; }
+a { color: #0a0a0a !important; }
+
+h1, h2, h3 { color: #0a0a0a !important; letter-spacing: -0.025em !important; }
+.pill, .eyebrow {
+  color: #059669 !important;
+  background: #ecfdf5 !important;
+  border: 1px solid #a7f3d0 !important;
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.panel, .card {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 4px 18px rgba(10, 10, 10, 0.05), 0 1px 2px rgba(10, 10, 10, 0.03) !important;
+}
+
+.check-item, .stat-card, .bot-card, .metric-card, .preview-card, .faq-item {
+  background: #fafafa !important;
+  border: 1px solid #e5e7eb !important;
+  color: #0a0a0a !important;
+}
+
+input, textarea, select {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+  border: 1px solid #d1d5db !important;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  border-color: #0a0a0a !important;
+  box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.08) !important;
+}
+
+.btn, button.btn, button.primary {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  border: 1px solid #0a0a0a !important;
+  font-weight: 600 !important;
+}
+.btn:hover, button.btn:hover { background: #1f2937 !important; }
+
+.btn-outline, .btn-secondary, .preset-btn, .tab {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+  border: 1px solid #d1d5db !important;
+}
+.btn-outline:hover, .btn-secondary:hover, .preset-btn:hover, .tab:hover {
+  border-color: #0a0a0a !important;
+  background: #fafafa !important;
+}
+.tab.active {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  border-color: #0a0a0a !important;
+}
+
+code {
+  background: #f3f4f6 !important;
+  color: #111827 !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+.code-box, pre {
+  background: #f9fafb !important;
+  border: 1px solid #e5e7eb !important;
+  color: #111827 !important;
+}
+
+.tag.ok, .badge.ok, .pill-ok { background: #ecfdf5 !important; color: #047857 !important; border: 1px solid #a7f3d0 !important; }
+.tag.warn, .badge.warn, .pill-warn { background: #fffbeb !important; color: #b45309 !important; border: 1px solid #fde68a !important; }
+.tag.bad, .badge.bad, .pill-bad { background: #fef2f2 !important; color: #b91c1c !important; border: 1px solid #fecaca !important; }
+
+.cta-banner {
+  background: #fafafa !important;
+  border: 1.5px solid #0a0a0a !important;
+  color: #0a0a0a !important;
+}
+.cta-banner p { color: #4b5563 !important; }
+
+.samples button { color: #0a0a0a !important; font-weight: 600 !important; }
+footer { border-top: 1px solid #e5e7eb !important; color: #6b7280 !important; }

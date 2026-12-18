@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best WCAG 2.2 AA &amp; ADA Accessibility Audit Tools Compared (2026) — SitePulse Digital</title>
+  <meta name="description" content="Independent 2026 comparison of WCAG 2.2 AA and ADA Title III accessibility tools: SitePulse Digital, Deque axe DevTools, WAVE by WebAIM, Siteimprove, Silktide, EqualWeb, and JS overlay widgets — with an interactive Overlay vs Code-Fix calculator and Scope & ROI Estimator." />
+  <link rel="canonical" href="https://sitepulsedigital.com/compare/wcag-accessibility-tools.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .disclosure-box {
+      background: #fafafa; border: 1px solid var(--border); border-left: 3px solid var(--ink);
+      border-radius: 10px; padding: 14px 18px; font-size: 13px; color: var(--ink-secondary);
+      margin-top: 22px; line-height: 1.55;
+    }
+    .disclosure-box strong { color: var(--ink); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip-btn {
+      font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .cmp-wrap {
+      overflow-x: auto; background: #ffffff; border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow-sm);
+    }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.cmp th, table.cmp td {
+      padding: 15px 16px; border-bottom: 1px solid #f3f4f6; text-align: left; vertical-align: top;
+    }
+    table.cmp th {
+      background: #fafafa; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.cmp tr:last-child td { border-bottom: none; }
+    table.cmp tr.highlight-row { background: #fafafa; }
+    .vendor-name { font-weight: 800; color: var(--ink); font-size: 14.5px; display: block; margin-bottom: 2px; }
+    .vendor-sub { font-size: 12px; color: var(--muted); }
+    .price-cell { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .calc-panel {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; box-shadow: var(--shadow-md);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start;
+    }
+    .toggle-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      background: #fafafa; border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 10px; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    }
+    .toggle-row input { width: 16px; height: 16px; accent-color: #0a0a0a; cursor: pointer; }
+    .select-input {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink);
+      font-size: 13.5px; font-weight: 600; font-family: inherit; margin-bottom: 14px;
+    }
+    .select-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.07); }
+    .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .cost-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .cost-card.best { border: 1.5px solid var(--ink); background: #ffffff; }
+    .cost-card small { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .cost-card strong { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+    .cost-card span { display: block; font-size: 11.5px; color: var(--emerald); font-weight: 600; margin-top: 3px; }
+    .quick-card {
+      background: #ffffff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 22px; box-shadow: var(--shadow-lg);
+    }
+    .check-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 9px 10px; border: 1px solid #f3f4f6; border-radius: 9px;
+      margin-bottom: 8px; background: #fafafa; font-size: 13px; cursor: pointer;
+    }
+    .check-item input { width: 16px; height: 16px; accent-color: #0a0a0a; cursor: pointer; }
+    .check-item label { display: flex; align-items: center; gap: 9px; cursor: pointer; flex: 1; font-weight: 500; }
+    .score-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: #ffffff; margin: 12px 0;
+    }
+    .score-banner strong { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+    .scope-note {
+      font-size: 12.5px; color: var(--ink-secondary); background: #fafafa;
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+      margin-bottom: 14px; line-height: 1.5;
+    }
+    @media (max-width: 960px) {
+      .calc-panel { grid-template-columns: 1fr; }
+      .cost-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Comparison Guides", "item": "https://sitepulsedigital.com/compare/dmarc-monitoring-tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "WCAG 2.2 AA & ADA Accessibility Tools (2026)", "item": "https://sitepulsedigital.com/compare/wcag-accessibility-tools.html" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Best WCAG 2.2 AA & ADA Accessibility Audit Tools (2026)",
+        "itemListOrder": "https://schema.org/ItemListUnordered",
+        "numberOfItems": 7,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital (WCAG 2.2 AA Code Fixes, Bulk Apify API & Weekly Diff Monitor)" },
+          { "@type": "ListItem", "position": 2, "name": "Deque axe DevTools" },
+          { "@type": "ListItem", "position": 3, "name": "WAVE by WebAIM" },
+          { "@type": "ListItem", "position": 4, "name": "Siteimprove Accessibility" },
+          { "@type": "ListItem", "position": 5, "name": "Silktide" },
+          { "@type": "ListItem", "position": 6, "name": "EqualWeb" },
+          { "@type": "ListItem", "position": 7, "name": "JS Accessibility Overlays (accessiBe / UserWay)" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do JavaScript accessibility overlay widgets make a website compliant with WCAG 2.2 AA or ADA Title III?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Accessibility advocacy groups and regulators consistently note that single-line JavaScript overlay widgets cannot reliably remediate underlying HTML semantics, unlabeled form inputs, keyboard focus traps, or inaccessible checkout flows. Fixing the underlying HTML, CSS, and ARIA source code is both more durable and avoids perpetual per-domain overlay subscription fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does a WCAG 2.2 AA code remediation cost compared to an enterprise monitoring platform?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enterprise governance platforms such as Siteimprove or Silktide typically start at $3,000 to $15,000+ per year and only report violations without fixing code. For SMB and ecommerce websites, a targeted $499 HTML/CSS/ARIA source-code Quick-Fix paired with $99/month automated diff monitoring fixes root causes at a fraction of enterprise SaaS spend."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../index.html">
+          <span class="brand-svg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>SitePulse <span class="brand-sub">Digital</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="dmarc-monitoring-tools.html">DMARC Compare</a>
+          <a class="hide-sm" href="ai-geo-llms-tools.html">AI-GEO Compare</a>
+          <a class="hide-sm active" href="wcag-accessibility-tools.html">WCAG Compare</a>
+          <a class="hide-sm" href="stack-partners.html">Stack Partners</a>
+          <a class="hide-sm" href="real-world-finance-business-tools.html">Real-World Hub</a>
+          <a class="hide-sm" href="../tools/wcag-ada-risk-checker.html">Free WCAG Checker</a>
+          <a class="hide-sm" href="../demo-report.html">Sample Report</a>
+          <a class="btn btn-primary btn-sm" href="#scope-builder">Book $499 Code Fix</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Home</a> <span>/</span> <a href="dmarc-monitoring-tools.html">Compare</a> <span>/</span> <strong>WCAG 2.2 AA &amp; ADA Tools (2026)</strong></div>
+      <div class="hero-grid">
+        <div>
+          <div class="kicker"><span class="kicker-dot"></span>Independent 2026 Buyer's Guide &bull; Code Fixes vs Overlays</div>
+          <h1>Best WCAG 2.2 AA &amp; ADA Accessibility Audit Tools (2026)</h1>
+          <p class="lead">
+            Compare genuine HTML/ARIA audit &amp; remediation tools against recurring JavaScript overlay widgets across
+            <strong>SitePulse Digital, Deque axe DevTools, WAVE, Siteimprove, Silktide, EqualWeb, and JS Overlays</strong>
+            — before locking into annual widget rent that leaves source code broken.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#comparison-matrix">Jump to 7-Tool Matrix &darr;</a>
+            <a class="btn btn-secondary" href="#cost-calculator">Overlay vs Code-Fix Cost</a>
+            <a class="btn btn-secondary" href="../tools/wcag-ada-risk-checker.html">Run Free HTML Checker</a>
+          </div>
+          <div class="disclosure-box" role="note" aria-label="Editorial and affiliate disclosure">
+            <strong>Editorial &amp; Affiliate Disclosure:</strong> This guide is independently maintained by SitePulse Digital for engineering and business teams (not legal advice). Some outbound links to third-party accessibility software may participate in partner or affiliate referral programs at no additional cost to you. Public pricing reflects published vendor ranges; we explicitly distinguish SitePulse Digital's source-code remediation sprints, Apify Cloud APIs, and weekly monitoring retainers.
+          </div>
+        </div>
+
+        <div class="quick-card" aria-label="Interactive WCAG and ADA Exposure Estimator">
+          <div class="lw-head">
+            <div class="lw-brand">
+              <span class="brand-svg" style="width:24px;height:24px;border-radius:6px;">
+                <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                  <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Instant WCAG 2.2 / ADA Risk Check</span>
+            </div>
+            <span class="lw-live">ZERO OVERLAYS</span>
+          </div>
+
+          <div class="score-banner">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Detected Exposure Signals</div>
+              <strong id="wcagQuickLevel">HIGH RISK (3/4)</strong>
+            </div>
+            <span class="pill-status pill-bad" id="wcagQuickBadge">REMEDIATE SOURCE HTML</span>
+          </div>
+
+          <div class="check-item">
+            <label><input type="checkbox" class="wcag-risk" id="chkRiskOverlay" checked /> <span>Currently relying on a 1-line JS accessibility overlay widget</span></label>
+            <span class="pill-status pill-bad">High</span>
+          </div>
+          <div class="check-item">
+            <label><input type="checkbox" class="wcag-risk" id="chkRiskAlt" checked /> <span>Unlabeled checkout/lead form inputs or missing image <code>alt</code> text</span></label>
+            <span class="pill-status pill-bad">High</span>
+          </div>
+          <div class="check-item">
+            <label><input type="checkbox" class="wcag-risk" id="chkRiskZoom" checked /> <span>Low color contrast (&lt; 4.5:1) or disabled mobile pinch-zoom</span></label>
+            <span class="pill-status pill-warn">Med</span>
+          </div>
+          <div class="check-item">
+            <label><input type="checkbox" class="wcag-risk" id="chkRiskAi" /> <span>AI chatbot live on site without EU AI Act Art. 50 disclosure</span></label>
+            <span class="pill-status pill-warn">EU</span>
+          </div>
+
+          <div class="lw-cta">
+            <span class="lw-note" id="wcagQuickNote">3 common ADA Title III / EAA triggers active — fix the HTML directly.</span>
+            <a class="btn btn-secondary btn-sm" href="../tools/wcag-ada-risk-checker.html">Scan Page HTML &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 7-Tool Matrix -->
+    <section id="comparison-matrix">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Side-by-Side Comparison Matrix</div>
+          <h2>7 WCAG 2.2 AA &amp; ADA Accessibility Platforms Compared</h2>
+          <p class="sub">Separate genuine source-code scanners &amp; remediation engineers from enterprise monitoring dashboards and JavaScript overlay widgets.</p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter WCAG accessibility platforms">
+          <button type="button" class="chip-btn active" data-filter="all">All 7 Platforms</button>
+          <button type="button" class="chip-btn" data-filter="code">True Code / Audit (No Overlay)</button>
+          <button type="button" class="chip-btn" data-filter="free">Free Tier / Pay-Per-Use</button>
+          <button type="button" class="chip-btn" data-filter="ci">Agency / CI-CD API</button>
+          <button type="button" class="chip-btn" data-filter="overlay">Overlay / Hybrid</button>
+        </div>
+
+        <div class="cmp-wrap">
+          <table class="cmp" id="cmpTable">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Public Pricing</th>
+                <th>Remediation Approach</th>
+                <th>CI/CD &amp; Bulk API</th>
+                <th>Best Fit</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row" data-tags="code free ci">
+                <td>
+                  <span class="vendor-name">SitePulse Digital</span>
+                  <span class="vendor-sub">True HTML/ARIA Fixes + Bulk Apify API + Diff Monitor</span>
+                </td>
+                <td class="price-cell">$0.015/page<br><span class="vendor-sub">$499 Code Fix &bull; $99/mo Monitor</span></td>
+                <td><span class="pill-status pill-ok">True Source-Code PR</span><br><span class="vendor-sub">WCAG 2.2 AA + ADA + EU AI Act Art. 50</span></td>
+                <td><span class="pill-status pill-ok">Apify API + GitHub Action</span></td>
+                <td>SMBs, ecommerce stores &amp; agencies replacing fragile overlays with permanent HTML fixes</td>
+                <td>
+                  <a class="btn btn-primary btn-sm" href="#scope-builder">Estimate Fix &rarr;</a>
+                </td>
+              </tr>
+              <tr data-tags="code free ci">
+                <td>
+                  <span class="vendor-name">Deque axe DevTools</span>
+                  <span class="vendor-sub">Industry-Standard Developer Testing Engine</span>
+                </td>
+                <td class="price-cell">$0 – $45+/mo<br><span class="vendor-sub">Free OSS axe-core; Pro &amp; Enterprise</span></td>
+                <td><span class="pill-status pill-ok">Developer Audit Engine</span><br><span class="vendor-sub">Guided manual + automated CI checks</span></td>
+                <td><span class="pill-status pill-ok">Playwright / CI SDK</span></td>
+                <td>In-house frontend engineering teams integrating accessibility gates into unit/E2E tests</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://www.deque.com/axe/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="code free ci">
+                <td>
+                  <span class="vendor-name">WAVE by WebAIM</span>
+                  <span class="vendor-sub">Visual Single-Page Evaluator &amp; Credit API</span>
+                </td>
+                <td class="price-cell">$0 ext / $0.025+<br><span class="vendor-sub">Per API credit for bulk scans</span></td>
+                <td><span class="pill-status pill-ok">Visual Diagnostic</span><br><span class="vendor-sub">Overlays error icons inside browser</span></td>
+                <td><span class="pill-status pill-neutral">Credit REST API</span></td>
+                <td>Designers &amp; editors visually inspecting contrast, headings &amp; ARIA labels page by page</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="code ci">
+                <td>
+                  <span class="vendor-name">Siteimprove Accessibility</span>
+                  <span class="vendor-sub">Enterprise Digital Governance Suite</span>
+                </td>
+                <td class="price-cell">Custom<br><span class="vendor-sub">Typically $4,000–$15,000+/yr</span></td>
+                <td><span class="pill-status pill-ok">Enterprise Governance</span><br><span class="vendor-sub">Multi-site crawls, PDF checks &amp; roles</span></td>
+                <td><span class="pill-status pill-ok">Enterprise API</span></td>
+                <td>Universities, public-sector portals &amp; global enterprises needing compliance dashboards</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://www.siteimprove.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="code ci">
+                <td>
+                  <span class="vendor-name">Silktide</span>
+                  <span class="vendor-sub">Automated Multi-Page QA &amp; Screen-Reader Sim</span>
+                </td>
+                <td class="price-cell">Custom<br><span class="vendor-sub">Typically $3,000+/yr</span></td>
+                <td><span class="pill-status pill-ok">Automated Monitoring</span><br><span class="vendor-sub">Prioritized issue queues &amp; QA scoring</span></td>
+                <td><span class="pill-status pill-ok">Webhook / API</span></td>
+                <td>Mid-market digital teams wanting visual executive dashboards across large CMS sites</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://silktide.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="overlay">
+                <td>
+                  <span class="vendor-name">EqualWeb</span>
+                  <span class="vendor-sub">Accessibility Widget + Optional Managed Audits</span>
+                </td>
+                <td class="price-cell">From $490/yr<br><span class="vendor-sub">Per domain; managed tiers higher</span></td>
+                <td><span class="pill-status pill-warn">Hybrid Widget / Managed</span><br><span class="vendor-sub">Widget layer unless managed tier bought</span></td>
+                <td><span class="pill-status pill-neutral">Script Tag</span></td>
+                <td>Teams evaluating managed human audits alongside UI customization toolbars</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="https://www.equalweb.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                </td>
+              </tr>
+              <tr data-tags="overlay">
+                <td>
+                  <span class="vendor-name">JS Overlays (accessiBe / UserWay)</span>
+                  <span class="vendor-sub">Automated Third-Party JavaScript Toolbars</span>
+                </td>
+                <td class="price-cell">$490–$1,490/yr<br><span class="vendor-sub">Recurring per domain forever</span></td>
+                <td><span class="pill-status pill-bad">Runtime Overlay Only</span><br><span class="vendor-sub">Does not repair underlying source HTML</span></td>
+                <td><span class="pill-status pill-neutral">Script Tag Only</span></td>
+                <td>Not recommended as a standalone ADA shield — underlying HTML errors remain when script lags</td>
+                <td>
+                  <a class="btn btn-secondary btn-sm" href="../tools/wcag-ada-risk-checker.html">Audit Real HTML</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Annual Cost & Overlay Trap Calculator -->
+    <section id="cost-calculator" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">3-Year Cost &amp; Overlay Trap Calculator</div>
+          <h2>Source-Code Fix vs. Recurring Overlay &amp; Enterprise Fees</h2>
+          <p class="sub">Slide your site count and monthly audited pages to compare 3-year recurring overlay/enterprise SaaS rent against permanent HTML code remediation and automated diff monitoring.</p>
+        </div>
+
+        <div class="calc-panel">
+          <div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Websites / Client Domains</span>
+                <strong id="lblWcagDomains">5 domains</strong>
+              </div>
+              <input id="rngWcagDomains" type="range" min="1" max="100" value="5" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Key Templates / Pages Audited per Month</span>
+                <strong id="lblWcagPages">40 pages/mo</strong>
+              </div>
+              <input id="rngWcagPages" type="range" min="5" max="500" step="5" value="40" />
+            </div>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="chkWcagEnt" />
+              <span>Compare against Enterprise Governance SaaS (<code>$4,000/yr</code>) instead of JS Overlays (<code>$490/dom/yr</code>)</span>
+            </label>
+          </div>
+
+          <div>
+            <div class="cost-grid">
+              <div class="cost-card">
+                <small id="lblWcagCompTitle">3-Year JS Overlay Rent ($490/dom/yr)</small>
+                <strong id="outWcagComp">$7,350</strong>
+                <span style="color:var(--bad);">Source HTML stays broken if you cancel</span>
+              </div>
+              <div class="cost-card best">
+                <small>SitePulse True Code Quick-Fix (One-Time)</small>
+                <strong id="outWcagFix">$2,495</strong>
+                <span id="outWcagSave">Permanent HTML/ARIA fixes you own 100%</span>
+              </div>
+              <div class="cost-card">
+                <small>SitePulse Bulk WCAG API ($0.015/page)</small>
+                <strong id="outWcagApi">$7.20/yr</strong>
+                <span>Automated CI/CD &amp; agency bulk checks</span>
+              </div>
+              <div class="cost-card">
+                <small>SitePulse Weekly Diff Monitoring</small>
+                <strong id="outWcagMrr">$99/mo</strong>
+                <span id="outWcagMrrNote">Starter (up to 5 domains, 8 monitors)</span>
+              </div>
+            </div>
+
+            <div class="cta-row" style="margin-bottom:0;">
+              <a class="btn btn-primary" href="#scope-builder">Build Fixed-Price Scope &rarr;</a>
+              <a class="btn btn-secondary" href="https://apify.com/sitepulsedigital" target="_blank" rel="noopener">Explore Apify APIs</a>
+              <a class="btn btn-secondary" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Buy $49 Agency Kit</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Scope & ROI Estimator -->
+    <section id="scope-builder">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Interactive Scope &amp; ROI Estimator</div>
+          <h2>Build Your Fixed-Price Remediation &amp; Monitoring Scope</h2>
+          <p class="sub">Pick a fixed-price remediation sprint (<code>$299</code> / <code>$499</code> / <code>$1,500</code>) and optional weekly diff monitoring (<code>$99/mo</code>+) to estimate recovered revenue, payback period, and generate a ready-to-send email brief.</p>
+        </div>
+
+        <div class="calc-panel" id="scopeEstimator">
+          <div>
+            <label for="scopePackage" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--ink);">Remediation Package</label>
+            <select id="scopePackage" class="select-input">
+              <option value="express299">$299 — 24h Express Deliverability &amp; AI-Search (/llms.txt) Fix</option>
+              <option value="wcag499" selected>$499 — WCAG 2.2 AA &amp; ADA Source-Code Quick-Fix</option>
+              <option value="sprint1500">$1,500 — 48h Full Deliverability + GEO + Schema + CRO Sprint</option>
+            </select>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="scopeIncludeMrr" checked />
+              <span>Add Automated Weekly Diff Monitoring (<code>$99–$500/mo</code> across 8 checks)</span>
+            </label>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Domains in Scope</span>
+                <strong id="scopeDomainsVal">2 domains</strong>
+              </div>
+              <input id="scopeDomains" type="range" min="1" max="50" value="2" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Monthly Inbound Website Enquiries</span>
+                <strong id="scopeLeadsVal">80 leads/mo</strong>
+              </div>
+              <input id="scopeLeads" type="range" min="10" max="500" step="5" value="80" />
+            </div>
+
+            <div class="slider-row" style="margin-bottom:0;">
+              <div class="slider-head">
+                <span>Average Client Lifetime Value (LTV)</span>
+                <strong id="scopeLtvVal">$1,500 LTV</strong>
+              </div>
+              <input id="scopeLtv" type="range" min="250" max="15000" step="250" value="1500" />
+            </div>
+          </div>
+
+          <div>
+            <div class="cost-grid">
+              <div class="cost-card best">
+                <small>Fixed One-Time Sprint</small>
+                <strong id="scopeOutOneTime">$499</strong>
+                <span id="scopeOutOneTimeNote">48 hours (source-code PR)</span>
+              </div>
+              <div class="cost-card">
+                <small>Weekly Diff Monitoring MRR</small>
+                <strong id="scopeOutMrr">$99/mo</strong>
+                <span id="scopeOutMrrNote">Starter Monitoring ($99/mo &middot; up to 5 domains)</span>
+              </div>
+              <div class="cost-card">
+                <small>Est. Monthly Recovered Revenue</small>
+                <strong id="scopeOutRecovered">$1,800/mo</strong>
+                <span>Conservative 25% close rate</span>
+              </div>
+              <div class="cost-card">
+                <small>Est. Payback / Year-1 Net ROI</small>
+                <strong><span id="scopeOutPayback" style="display:inline;font-size:20px;color:var(--ink);">~8 days</span></strong>
+                <span>Year-1 ROI: <b id="scopeOutAnnualRoi">+1,180%</b></span>
+              </div>
+            </div>
+
+            <div class="scope-note">
+              <strong>Included Deliverables:</strong> <span id="scopeOutDeliverables">True HTML/CSS/ARIA remediation (alt text, labels, contrast, keyboard focus, EU AI Act Art. 50) — zero JS overlay</span>
+            </div>
+
+            <div class="cta-row" style="margin-bottom:0;">
+              <a class="btn btn-primary" id="scopeBookCta" href="mailto:vito@sitepulsedigital.com?subject=SitePulse%20WCAG%20Scope%20Request">Book $499 Fix + $99/mo &rarr;</a>
+              <button type="button" class="btn btn-secondary" id="scopeCopyBtn">Copy Scope Brief</button>
+              <a class="btn btn-secondary" href="../demo-report.html">View Sample Report</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="alt" style="padding:56px 0;">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:28px;">
+          <div class="eyebrow">Accessibility Engineering FAQ</div>
+          <h2>Common Questions Before Buying a WCAG Tool</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-card">
+            <h3>Why fix HTML source code instead of installing a $49/month overlay widget?</h3>
+            <p>Screen readers and assistive keyboards interact with the underlying DOM immediately on page load. Overlays attempt to patch markup at runtime with JavaScript, frequently break mobile checkout menus, and leave you permanently renting a widget without fixing a single line of HTML.</p>
+          </div>
+          <div class="faq-card">
+            <h3>How does automated CI/CD monitoring prevent accessibility regressions after a code fix?</h3>
+            <p>Once your core templates pass WCAG 2.2 AA, running automated checks in GitHub Actions (such as SitePulse Domain Guard or Deque axe-core) plus weekly live-URL diff alerts catches newly uploaded un-captioned images or unlabeled marketing forms before customers or auditors hit them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="brand" style="font-size:13.5px;font-weight:500;color:var(--muted);">
+          <span class="brand-svg" style="width:22px;height:22px;border-radius:6px;">
+            <svg width="14" height="14" viewBox="0 0 64 64" fill="none">
+              <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>&copy; 2026 SitePulse Digital. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="dmarc-monitoring-tools.html">DMARC Compare</a>
+          <a href="ai-geo-llms-tools.html">AI-GEO Compare</a>
+          <a href="wcag-accessibility-tools.html">WCAG Compare</a>
+          <a href="stack-partners.html">Stack Partners</a>
+          <a href="real-world-finance-business-tools.html">Real-World Hub</a>
+          <a href="../tools/wcag-ada-risk-checker.html">WCAG Risk Checker</a>
+          <a href="../tools/ssl-security-header-grader.html">SSL Grader</a>
+          <a href="../demo-report.html">Sample Report</a>
+          <a href="../privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/scope-estimator.js"></script>
+  <script>
+    (function () {
+      // Hero WCAG/ADA Risk Snapshot
+      function updateWcagQuick() {
+        const boxes = Array.from(document.querySelectorAll(".wcag-risk"));
+        const count = boxes.filter(b => b.checked).length;
+        const level = document.getElementById("wcagQuickLevel");
+        const badge = document.getElementById("wcagQuickBadge");
+        const note = document.getElementById("wcagQuickNote");
+        if (count >= 3) {
+          level.textContent = `HIGH RISK (${count}/4)`;
+          badge.textContent = "REMEDIATE SOURCE HTML";
+          badge.className = "pill-status pill-bad";
+          note.textContent = `${count} common ADA Title III / EAA triggers active — fix the HTML directly.`;
+        } else if (count >= 1) {
+          level.textContent = `MODERATE RISK (${count}/4)`;
+          badge.textContent = "CODE AUDIT RECOMMENDED";
+          badge.className = "pill-status pill-warn";
+          note.textContent = `${count} exposure flag(s) selected — run our free HTML scanner or $499 Code Quick-Fix.`;
+        } else {
+          level.textContent = "LOW EXPOSURE (0/4)";
+          badge.textContent = "GUARD WITH DIFF ALERTS";
+          badge.className = "pill-status pill-ok";
+          note.textContent = "Strong baseline — prevent future regressions with weekly automated diff monitoring.";
+        }
+      }
+      document.querySelectorAll(".wcag-risk").forEach(cb => cb.addEventListener("change", updateWcagQuick));
+      updateWcagQuick();
+
+      // Matrix Filter Chips
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.dataset.filter;
+          document.querySelectorAll("#cmpTable tbody tr").forEach(tr => {
+            const tags = (tr.dataset.tags || "").split(/\s+/);
+            tr.style.display = f === "all" || tags.includes(f) ? "" : "none";
+          });
+        });
+      });
+
+      // 3-Year Cost & Overlay Trap Calculator
+      const rngDom = document.getElementById("rngWcagDomains");
+      const rngPages = document.getElementById("rngWcagPages");
+      const chkEnt = document.getElementById("chkWcagEnt");
+
+      function updateCalc() {
+        const domains = parseInt(rngDom.value, 10) || 1;
+        const pages = parseInt(rngPages.value, 10) || 20;
+        const useEnt = Boolean(chkEnt.checked);
+
+        document.getElementById("lblWcagDomains").textContent = `${domains} domain${domains > 1 ? "s" : ""}`;
+        document.getElementById("lblWcagPages").textContent = `${pages} pages/mo`;
+
+        const threeYrComp = useEnt ? Math.max(4000, domains * 1200) * 3 : domains * 490 * 3;
+        const oneTimeFix = domains * 499;
+        const apiAnnual = pages * 12 * 0.015;
+
+        document.getElementById("lblWcagCompTitle").textContent = useEnt
+          ? "3-Year Enterprise Governance SaaS"
+          : "3-Year JS Overlay Rent ($490/dom/yr)";
+        document.getElementById("outWcagComp").textContent = `$${threeYrComp.toLocaleString()}`;
+        document.getElementById("outWcagFix").textContent = `$${oneTimeFix.toLocaleString()}`;
+        const saved = Math.max(0, threeYrComp - oneTimeFix);
+        document.getElementById("outWcagSave").textContent = saved > 0
+          ? `Save ~$${saved.toLocaleString()} over 3 yrs & own clean HTML`
+          : "Permanent HTML/ARIA fixes you own 100%";
+        document.getElementById("outWcagApi").textContent = `$${apiAnnual.toFixed(2)}/yr`;
+
+        const tierPrice = domains <= 5 ? "$99/mo" : domains <= 25 ? "$299/mo" : "$500/mo";
+        const tierLabel = domains <= 5 ? "Starter (up to 5 domains, 8 monitors)" : domains <= 25 ? "Growth (up to 25 domains)" : "Agency White-Label (100+ domains)";
+        document.getElementById("outWcagMrr").textContent = tierPrice;
+        document.getElementById("outWcagMrrNote").textContent = tierLabel;
+      }
+
+      [rngDom, rngPages, chkEnt].forEach(el => el.addEventListener("input", updateCalc));
+      updateCalc();
+    })();
+  </script>
+  <script src="../assets/conversion-lift.js" data-sp-context="healthcare-medspa" defer></script>
+</body>
+</html>

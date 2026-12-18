@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free WCAG 2.2 AA &amp; ADA Accessibility Risk Checker — SitePulse Digital</title>
+  <meta name="description" content="Paste raw HTML or run an automated client-side WCAG 2.2 AA &amp; ADA accessibility audit: missing image alt text, unlabeled inputs, empty buttons, pinch-zoom lock, and EU AI Act chatbot notice." />
+  <link rel="canonical" href="https://sitepulsedigital.com/tools/wcag-ada-risk-checker.html" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="stylesheet" href="../assets/brand-light.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0a0a0a; background: #ffffff; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 72px; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; flex-wrap: wrap; gap: 12px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 16px; }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; }
+    .hero { text-align: center; padding: 40px 0 24px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; margin: 10px 0; }
+    .lead { color: #6b7280; max-width: 660px; margin: 0 auto; font-size: 15px; }
+    .panel { border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; background: #ffffff; margin-top: 20px; }
+    textarea { width: 100%; min-height: 150px; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: #0a0a0a; }
+    .btn-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 18px; }
+    .stat { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; background: #fafafa; }
+    .stat small { color: #6b7280; font-size: 11.5px; display: block; margin-bottom: 4px; }
+    .stat strong { font-size: 22px; font-weight: 800; }
+    .list-box { margin-top: 16px; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+    .list-box li { margin-left: 18px; margin-bottom: 6px; font-size: 13.5px; color: #374151; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="../index.html">
+      <img src="../assets/logo.png" alt="SitePulse Digital" class="brand-mark" />
+      <span>SitePulse Digital</span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="dmarc-checker.html">DMARC Check</a>
+      <a href="wcag-ada-risk-checker.html" class="active">WCAG/ADA Checker</a>
+      <a href="shopify-roas-profit-calculator.html">ROAS Calculator</a>
+      <a href="../demo-report.html">Sample Report</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <span class="pill">WCAG 2.2 AA &bull; ADA Title III &bull; EU AI Act Art. 50</span>
+    <h1>WCAG 2.2 AA &amp; ADA Accessibility Risk Checker</h1>
+    <p class="lead">Paste any page's HTML source (`Ctrl+U`) below for an instant 100% browser-side inspection of alt text, form labels, landmarks, pinch-zoom locks, and AI chatbot disclosures.</p>
+  </section>
+
+  <div class="panel">
+    <label for="htmlIn" style="font-size:13px;font-weight:700;display:block;margin-bottom:8px;">Paste Page HTML Source:</label>
+    <textarea id="htmlIn" placeholder="<html><body><img src='hero.jpg'><form><input type='email'></form><button></button>  <script src="../assets/conversion-lift.js" data-sp-context="healthcare-medspa" defer></script>
+</body></html>"></textarea>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="runWcagAudit()">Run WCAG 2.2 Audit &rarr;</button>
+      <button class="btn btn-secondary" onclick="loadSample()">Load Sample Leaky Page</button>
+      <a class="btn btn-secondary" href="https://apify.com/sitepulsedigital/wcag-ada-accessibility-compliance-auditor" target="_blank" rel="noopener">Run Bulk URL API on Apify</a>
+    </div>
+    <div id="outArea" style="display:none;">
+      <div class="res-grid" id="metrics"></div>
+      <div class="list-box">
+        <strong style="display:block;margin-bottom:8px;">Detected Violations &amp; Fixes:</strong>
+        <ul id="vList"></ul>
+      </div>
+      <div style="margin-top:16px;padding:14px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:13.5px;">
+        <strong>Need 48-hour code-level WCAG 2.2 AA remediation (no overlay widgets)?</strong>
+        Email <a href="mailto:vito@sitepulsedigital.com?subject=48h%20WCAG%20Quick-Fix%20(%24499)" style="color:#0a0a0a;font-weight:700;">vito@sitepulsedigital.com</a> (`USD $499` fixed sprint).
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function loadSample() {
+  document.getElementById("htmlIn").value = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"></head><body><h1>Clinic</h1><h3>Booking</h3><img src="banner.jpg"><form><input type="email" placeholder="Email"><button></button></form></body></html>`;
+  runWcagAudit();
+}
+function runWcagAudit() {
+  const raw = document.getElementById("htmlIn").value.trim();
+  if (!raw) return;
+  const doc = new DOMParser().parseFromString(raw, "text/html");
+  const issues = [];
+  let score = 100;
+  const htmlLang = (doc.documentElement.getAttribute("lang") || "").trim();
+  if (!htmlLang) { score -= 12; issues.push("WCAG 3.1.1: Missing <html lang=\"en\"> attribute."); }
+  const imgs = Array.from(doc.querySelectorAll("img"));
+  const missAlt = imgs.filter(i => i.getAttribute("alt") === null).length;
+  if (missAlt > 0) { score -= Math.min(22, 6 + missAlt * 4); issues.push(`WCAG 1.1.1: ${missAlt} of ${imgs.length} images lack alt text.`); }
+  const inputs = Array.from(doc.querySelectorAll("input,select,textarea")).filter(el => !["hidden","submit","button"].includes((el.type||"").toLowerCase()));
+  const unlab = inputs.filter(el => !(el.getAttribute("aria-label") || el.getAttribute("title") || (el.id && doc.querySelector(`label[for="${el.id}"]`)) || el.closest("label"))).length;
+  if (unlab > 0) { score -= Math.min(24, 8 + unlab * 4); issues.push(`WCAG 4.1.2: ${unlab} form fields lack <label> or aria-label.`); }
+  const btns = Array.from(doc.querySelectorAll("a,button"));
+  const emptyBtn = btns.filter(b => !((b.textContent || "").trim() || b.getAttribute("aria-label") || b.getAttribute("title"))).length;
+  if (emptyBtn > 0) { score -= Math.min(18, 5 + emptyBtn * 3); issues.push(`WCAG 2.4.4: ${emptyBtn} empty links or buttons lack accessible names.`); }
+  const vp = (doc.querySelector('meta[name="viewport"]')?.getAttribute("content") || "").toLowerCase();
+  const zoomLocked = vp.includes("user-scalable=no") || vp.includes("maximum-scale=1");
+  if (zoomLocked) { score -= 14; issues.push("WCAG 1.4.4: Viewport blocks pinch-zoom (user-scalable=no / maximum-scale=1)."); }
+  if (!doc.querySelector("main,[role='main']")) { score -= 8; issues.push("WCAG 1.3.1: Missing <main> landmark."); }
+  score = Math.max(0, score);
+  const risk = score < 50 || zoomLocked ? "CRITICAL" : (score < 70 ? "HIGH" : (score < 85 ? "MODERATE" : "LOW"));
+  document.getElementById("outArea").style.display = "block";
+  document.getElementById("metrics").innerHTML = [
+    ["WCAG Score", `${score}/100`],
+    ["ADA Risk", risk],
+    ["Missing Alt", `${missAlt}/${imgs.length}`],
+    ["Unlabeled Inputs", `${unlab}`],
+  ].map(([k, v]) => `<div class="stat"><small>${k}</small><strong>${v}</strong></div>`).join("");
+  document.getElementById("vList").innerHTML = (issues.length ? issues : ["No major WCAG violations found in provided markup."]).map(x => `<li>${x}</li>`).join("");
+}
+</script>
+</body>
+</html>

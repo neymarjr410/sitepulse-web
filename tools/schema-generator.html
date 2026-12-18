@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free JSON-LD Organization &amp; LocalBusiness Schema Generator &amp; Validator — SitePulse Digital</title>
+  <meta name="description" content="Generate spec-compliant JSON-LD Organization, LocalBusiness, WebSite, and FAQPage structured data with live rich-result preview, completeness audit, JSON validator, and 1-click copy." />
+  <link rel="canonical" href="https://sitepulsedigital.com/tools/schema-generator.html" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "SitePulse JSON-LD Organization & LocalBusiness Schema Generator",
+      "url": "https://sitepulsedigital.com/tools/schema-generator.html",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free client-side JSON-LD generator for Organization, LocalBusiness, WebSite, and FAQPage Schema.org graphs with live entity preview, validation audit, and 1-click copy."
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I use Organization or LocalBusiness JSON-LD schema?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use LocalBusiness (or a specific subtype such as Dentist, LegalService, MedicalClinic, or AccountingService) if customers visit your physical location or you serve a local metro area. Use Organization for SaaS companies, digital agencies, and national or global brands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where should I place the generated JSON-LD script tag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the generated <script type='application/ld+json'> block inside the <head> section of your homepage (or via Google Tag Manager / WordPress header injection). Both Google Search and AI crawlers parse JSON-LD directly from HTML without affecting visual layout."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why include sameAs links and @id references in JSON-LD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Linking your official LinkedIn, Google Maps, Instagram, and GitHub profiles via sameAs and connecting your Organization and WebSite nodes via @id helps Google Knowledge Graph and LLM search engines unambiguously verify your brand entity."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --surface: #0f172a;
+      --surface-2: #152035;
+      --surface-3: #0a1120;
+      --border: #24324a;
+      --border-strong: #33486b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #082f49;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(56, 189, 248, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #bae6fd;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px;
+    }
+    .logo {
+      font-size: 17px; font-weight: 800; color: var(--text);
+      display: flex; align-items: center; gap: 8px; letter-spacing: -0.01em;
+    }
+    .logo:hover { text-decoration: none; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
+    .nav-links { display: flex; gap: 18px; font-size: 13.5px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); transition: color 0.15s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .nav-links a.active { font-weight: 700; color: var(--accent); }
+
+    .hero { padding: 46px 0 28px; text-align: center; }
+    .eyebrow {
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--ok); margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.2vw, 42px); font-weight: 900; letter-spacing: -0.025em;
+      line-height: 1.14; max-width: 840px; margin: 0 auto 12px;
+    }
+    .lead { color: var(--muted); max-width: 700px; margin: 0 auto 20px; font-size: 15.5px; }
+
+    .preset-strip {
+      display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .preset-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--accent);
+      padding: 6px 12px; border-radius: 8px; font-size: 12.5px; cursor: pointer; font-weight: 700;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--accent); background: var(--surface-2); }
+
+    .workspace {
+      display: grid; grid-template-columns: minmax(340px, 1.05fr) minmax(340px, 0.95fr);
+      gap: 22px; margin-top: 22px; align-items: start;
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(21, 32, 53, 0.68) 0%, var(--surface) 100%);
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.32);
+    }
+    .panel-sticky { position: sticky; top: 18px; }
+    @media (max-width: 900px) {
+      .panel-sticky { position: static; }
+    }
+
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .panel-head h2 { font-size: 17px; font-weight: 800; }
+
+    .section-group {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(36, 50, 74, 0.7);
+    }
+    .section-group:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+    .group-label {
+      font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) {
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+    }
+
+    .field { margin-bottom: 11px; }
+    label {
+      display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px;
+    }
+    input[type="text"], input[type="url"], input[type="email"], input[type="tel"], select, textarea {
+      width: 100%; background: var(--surface-3); border: 1px solid var(--border);
+      border-radius: 9px; padding: 10px 12px; color: var(--text);
+      font-size: 13.5px; font-family: inherit; transition: border-color 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .toggle-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-toggle {
+      flex: 1; min-width: 130px; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-3); color: var(--muted);
+      font-weight: 700; font-size: 13.5px; cursor: pointer; text-align: center;
+      transition: all 0.15s ease;
+    }
+    .pill-toggle.active {
+      background: var(--accent); color: var(--accent-dark); border-color: var(--accent);
+    }
+
+    .check-row {
+      display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px;
+    }
+    .inline-check {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text); cursor: pointer;
+    }
+    .inline-check input { width: auto; accent-color: var(--accent); }
+
+    .faq-builder-item {
+      background: var(--surface-3); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; margin-bottom: 10px;
+    }
+    .faq-builder-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+      font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .remove-btn {
+      background: none; border: none; color: #fca5a5; cursor: pointer; font-size: 12px; font-weight: 700;
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab {
+      padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-3); color: var(--muted); cursor: pointer;
+      font-weight: 700; font-size: 12.5px; transition: all 0.15s ease;
+    }
+    .tab.active { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
+
+    pre.code-out {
+      background: #060b16; border: 1px solid #1e293b; border-radius: 11px; padding: 15px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+      color: #e2e8f0; min-height: 360px; max-height: 490px; overflow: auto;
+      white-space: pre-wrap; word-break: break-word; line-height: 1.55;
+    }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      padding: 10px 16px; border-radius: 9px; border: none; background: var(--accent);
+      color: var(--accent-dark); font-weight: 800; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); text-decoration: none; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
+    .btn-outline:hover { background: rgba(56, 189, 248, 0.08); }
+    .btn-sm { padding: 7px 12px; font-size: 12px; }
+
+    .hidden { display: none !important; }
+
+    /* Live Entity Preview Card */
+    .entity-card {
+      background: var(--surface-3); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; margin-bottom: 16px;
+    }
+    .entity-url { font-size: 12px; color: var(--muted); margin-bottom: 3px; word-break: break-all; }
+    .entity-title { font-size: 20px; font-weight: 900; color: #7dd3fc; margin-bottom: 6px; }
+    .entity-badges { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge {
+      font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
+    }
+    .badge.ok { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .badge.warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .badge.bad { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .entity-desc { font-size: 13.5px; color: #cbd5e1; margin-bottom: 12px; }
+    .entity-meta {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px;
+      font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 11px;
+    }
+    .entity-meta strong { color: var(--text); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .audit-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .audit-list li {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--surface-3); border: 1px solid var(--border); border-radius: 9px;
+      padding: 9px 12px; font-size: 12.5px;
+    }
+
+    .validator-box textarea {
+      min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+    }
+    .val-out {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 13px;
+      border: 1px solid var(--border); background: var(--surface-3);
+    }
+
+    .cta-banner {
+      margin-top: 26px; background: linear-gradient(135deg, #0f172a, #132544);
+      border: 1px solid var(--border-strong); border-radius: 14px; padding: 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+
+    footer {
+      text-align: center; color: var(--muted); font-size: 13px;
+      padding: 32px 0 28px; border-top: 1px solid var(--border); margin-top: 40px;
+    }
+  </style>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/brand-light.css" />
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="../index.html"><img src="../assets/logo.png" alt="SitePulse Digital" class="brand-mark" />SitePulse Digital</a>
+      <div class="nav-links">
+        <a href="dmarc-checker.html">DMARC Checker</a>
+        <a href="llms-txt-generator.html">llms.txt Generator</a>
+        <a href="ai-robots-checker.html">AI Robots Checker</a>
+        <a href="schema-generator.html" class="active">Schema Generator</a>
+        <a href="../index.html#pricing">48-Hour Fix Sprint</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Schema.org Graph Builder &bull; Google Rich Results &amp; AI-Search Ready</div>
+      <h1>JSON-LD Organization &amp; LocalBusiness Schema Generator</h1>
+      <p class="lead">
+        Build clean, spec-compliant <code>application/ld+json</code> structured data with connected <code>@id</code> graphs, opening hours, contact points, and optional <code>FAQPage</code> markup &mdash; live preview &amp; 1-click copy.
+      </p>
+      <div class="preset-strip">
+        <span style="font-size:12.5px;color:var(--muted);">Load industry template:</span>
+        <button type="button" class="preset-btn" data-preset="clinic">Dental / Medical Clinic</button>
+        <button type="button" class="preset-btn" data-preset="saas">B2B SaaS / Agency</button>
+        <button type="button" class="preset-btn" data-preset="cpa">CPA / Law Firm</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <!-- Left: Structured Form -->
+        <section class="panel" aria-label="Schema Configuration Form">
+          <div class="panel-head">
+            <h2>1. Entity Configuration</h2>
+            <span id="completenessPill" class="badge ok">Readiness: 100%</span>
+          </div>
+
+          <div class="section-group">
+            <div class="group-label">Primary Schema Type</div>
+            <div class="toggle-group" style="margin-bottom:12px;">
+              <button type="button" class="pill-toggle active" id="modeLocal" data-entity-mode="LocalBusiness">LocalBusiness</button>
+              <button type="button" class="pill-toggle" id="modeOrg" data-entity-mode="Organization">Organization</button>
+            </div>
+            <div class="field" id="subtypeWrap">
+              <label for="fSubtype">Schema.org Subtype</label>
+              <select id="fSubtype"></select>
+            </div>
+          </div>
+
+          <div class="section-group">
+            <div class="group-label">Core Brand Identity</div>
+            <div class="row-2">
+              <div class="field">
+                <label for="fName">Business / Organization Name *</label>
+                <input id="fName" type="text" value="Central Harbour Dental Clinic" />
+              </div>
+              <div class="field">
+                <label for="fUrl">Official Website URL *</label>
+                <input id="fUrl" type="url" value="https://centralharbourdental.hk" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fDesc">Concise Description (50&ndash;260 chars recommended)</label>
+              <textarea id="fDesc">Specialist private dental clinic in Central Hong Kong offering implants, Invisalign, periodontal care, and same-day emergency dentistry.</textarea>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="fLogo">Logo Image URL</label>
+                <input id="fLogo" type="url" value="https://centralharbourdental.hk/assets/logo.png" />
+              </div>
+              <div class="field">
+                <label for="fImage">Cover / Storefront Image URL</label>
+                <input id="fImage" type="url" value="https://centralharbourdental.hk/assets/clinic.jpg" />
+              </div>
+            </div>
+          </div>
+
+          <div class="section-group">
+            <div class="group-label">Contact &amp; Service Coverage</div>
+            <div class="row-2">
+              <div class="field">
+                <label for="fPhone">Telephone (E.164 format)</label>
+                <input id="fPhone" type="tel" value="+852 2123 4567" />
+              </div>
+              <div class="field">
+                <label for="fEmail">Public Business Email</label>
+                <input id="fEmail" type="email" value="appointments@centralharbourdental.hk" />
+              </div>
+            </div>
+            <div class="row-3">
+              <div class="field">
+                <label for="fContactType">Contact Type</label>
+                <select id="fContactType">
+                  <option value="customer service">customer service</option>
+                  <option value="reservations" selected>reservations</option>
+                  <option value="sales">sales</option>
+                  <option value="technical support">technical support</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fArea">Area Served</label>
+                <input id="fArea" type="text" value="Hong Kong" />
+              </div>
+              <div class="field">
+                <label for="fLang">Languages (comma-sep)</label>
+                <input id="fLang" type="text" value="English, Cantonese, Mandarin" />
+              </div>
+            </div>
+          </div>
+
+          <div class="section-group" id="locationGroup">
+            <div class="group-label">
+              <span>Location, Hours &amp; Pricing</span>
+              <span style="font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;">Optional for pure Organization</span>
+            </div>
+            <div class="field">
+              <label for="fStreet">Street Address</label>
+              <input id="fStreet" type="text" value="Suite 1402, 18 Queen's Road Central" />
+            </div>
+            <div class="row-3">
+              <div class="field">
+                <label for="fCity">City / Locality</label>
+                <input id="fCity" type="text" value="Central" />
+              </div>
+              <div class="field">
+                <label for="fRegion">Region / State</label>
+                <input id="fRegion" type="text" value="Hong Kong Island" />
+              </div>
+              <div class="field">
+                <label for="fCountry">Country ISO Code</label>
+                <input id="fCountry" type="text" value="HK" maxlength="4" />
+              </div>
+            </div>
+            <div class="row-3">
+              <div class="field">
+                <label for="fPostal">Postal Code</label>
+                <input id="fPostal" type="text" placeholder="Optional" value="" />
+              </div>
+              <div class="field">
+                <label for="fLat">Latitude (optional)</label>
+                <input id="fLat" type="text" value="22.2816" />
+              </div>
+              <div class="field">
+                <label for="fLng">Longitude (optional)</label>
+                <input id="fLng" type="text" value="114.1563" />
+              </div>
+            </div>
+            <div class="row-2" id="localExtrasRow">
+              <div class="field">
+                <label for="fPriceRange">Price Range</label>
+                <select id="fPriceRange">
+                  <option value="">Omit</option>
+                  <option value="$">$ (Budget)</option>
+                  <option value="$$">$$ (Moderate)</option>
+                  <option value="$$$" selected>$$$ (Premium)</option>
+                  <option value="$$$$">$$$$ (Luxury)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fHoursPreset">Opening Hours Preset</label>
+                <select id="fHoursPreset">
+                  <option value="mon-fri-9-18">Mon&ndash;Fri 09:00&ndash;18:00</option>
+                  <option value="mon-sat-930-19" selected>Mon&ndash;Sat 09:30&ndash;19:00</option>
+                  <option value="daily-9-21">Daily 09:00&ndash;21:00</option>
+                  <option value="24-7">Open 24/7</option>
+                  <option value="none">Omit opening hours</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-group">
+            <div class="group-label">Authority &amp; Social Profiles (<code>sameAs</code>)</div>
+            <div class="field">
+              <label for="fSameAs">One full <code>https://</code> profile URL per line (LinkedIn, Google Maps, Instagram, GitHub)</label>
+              <textarea id="fSameAs">https://www.linkedin.com/company/centralharbourdental
+https://www.instagram.com/centralharbourdental</textarea>
+            </div>
+          </div>
+
+          <div class="section-group">
+            <div class="group-label">Connected <code>@graph</code> Companion Entities</div>
+            <div class="check-row">
+              <label class="inline-check">
+                <input type="checkbox" id="chkWebsite" checked />
+                Include <code>WebSite</code> node (linked via <code>@id</code>)
+              </label>
+              <label class="inline-check">
+                <input type="checkbox" id="chkFaq" />
+                Include <code>FAQPage</code> node
+              </label>
+            </div>
+
+            <div id="faqBuilderWrap" class="hidden" style="margin-top:12px;">
+              <div id="faqRows"></div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddFaq">+ Add FAQ Pair</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Live Preview, Code Output & Validator -->
+        <section class="panel panel-sticky" aria-label="Live JSON-LD Output and Preview">
+          <div class="panel-head">
+            <h2>2. Live Output &amp; Entity Preview</h2>
+            <span id="jsonStatusBadge" class="badge ok">Valid JSON-LD</span>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-view="script">&lt;script&gt; Embed</button>
+            <button type="button" class="tab" data-view="json">Pure JSON-LD</button>
+            <button type="button" class="tab" data-view="preview">Live Preview &amp; Audit</button>
+            <button type="button" class="tab" data-view="validate">Validate Existing</button>
+          </div>
+
+          <div id="codePane">
+            <pre id="codeOutput" class="code-out"></pre>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btnCopy">Copy Active Snippet</button>
+              <button type="button" class="btn btn-outline" id="btnDownload">Download File</button>
+              <a class="btn btn-outline" href="https://validator.schema.org/" target="_blank" rel="noopener noreferrer">Schema.org Validator &nearr;</a>
+            </div>
+            <div id="copyToast" style="font-size:12.5px;color:#34d399;margin-top:8px;min-height:18px;"></div>
+          </div>
+
+          <div id="previewPane" class="hidden">
+            <div class="entity-card" id="entityPreviewCard"></div>
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:9px;">Schema Completeness &amp; AI-Search Audit</h3>
+            <ul id="auditList" class="audit-list"></ul>
+          </div>
+
+          <div id="validatePane" class="hidden validator-box">
+            <label for="validatorInput">Paste existing <code>&lt;script type="application/ld+json"&gt;</code> or raw JSON-LD</label>
+            <textarea id="validatorInput" placeholder='{"@context":"https://schema.org","@type":"Organization","name":"Acme","url":"https://acme.com"}'></textarea>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" id="btnRunValidate">Validate JSON-LD</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnLoadGenerated">Load Current Output</button>
+            </div>
+            <div id="validatorResult" class="val-out hidden"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <h3 style="font-size:17px;margin-bottom:4px;">Need Full AI-Search (GEO), <code>/llms.txt</code> &amp; DMARC Installed End-to-End?</h3>
+          <p style="font-size:13.5px;color:var(--muted);">We deploy verified JSON-LD graphs, AI crawler rules, <code>/llms.txt</code>, and SPF/DKIM/DMARC authentication in 48 hours.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="mailto:vito@sitepulsedigital.com?subject=48-Hour%20Schema%20%26%20GEO%20Fix%20Sprint">Book 48-Hr Fix (USD $1,500)</a>
+          <a class="btn btn-outline" href="ai-robots-checker.html">Check AI Robots.txt &rarr;</a>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      &copy; 2026 <a href="../index.html">SitePulse Digital</a> &bull;
+      <a href="dmarc-checker.html">DMARC Checker</a> &bull;
+      <a href="llms-txt-generator.html">llms.txt Generator</a> &bull;
+      <a href="ai-robots-checker.html">AI Robots Checker</a> &bull;
+      <a href="../privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script>
+    const SUBTYPES = {
+      LocalBusiness: [
+        "LocalBusiness",
+        "Dentist",
+        "MedicalClinic",
+        "LegalService",
+        "AccountingService",
+        "FinancialService",
+        "ProfessionalService",
+        "RealEstateAgent",
+        "HealthAndBeautyBusiness",
+        "Restaurant",
+        "HomeAndConstructionBusiness",
+        "Store",
+        "AutoRepair",
+        "SportsActivityLocation"
+      ],
+      Organization: [
+        "Organization",
+        "Corporation",
+        "ProfessionalService",
+        "OnlineBusiness",
+        "EducationalOrganization",
+        "MedicalOrganization",
+        "NGO"
+      ]
+    };
+
+    const HOURS_PRESETS = {
+      "mon-fri-9-18": [{
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "18:00"
+      }],
+      "mon-sat-930-19": [{
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "09:30",
+        closes: "19:00"
+      }],
+      "daily-9-21": [{
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "09:00",
+        closes: "21:00"
+      }],
+      "24-7": [{
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "00:00",
+        closes: "23:59"
+      }],
+      "none": []
+    };
+
+    const PRESETS = {
+      clinic: {
+        mode: "LocalBusiness",
+        subtype: "Dentist",
+        name: "Central Harbour Dental Clinic",
+        url: "https://centralharbourdental.hk",
+        desc: "Specialist private dental clinic in Central Hong Kong offering implants, Invisalign, periodontal care, and same-day emergency dentistry.",
+        logo: "https://centralharbourdental.hk/assets/logo.png",
+        image: "https://centralharbourdental.hk/assets/clinic.jpg",
+        phone: "+852 2123 4567",
+        email: "appointments@centralharbourdental.hk",
+        contactType: "reservations",
+        area: "Hong Kong",
+        lang: "English, Cantonese, Mandarin",
+        street: "Suite 1402, 18 Queen's Road Central",
+        city: "Central",
+        region: "Hong Kong Island",
+        country: "HK",
+        postal: "",
+        lat: "22.2816",
+        lng: "114.1563",
+        priceRange: "$$$",
+        hours: "mon-sat-930-19",
+        sameAs: "https://www.linkedin.com/company/centralharbourdental\nhttps://www.instagram.com/centralharbourdental"
+      },
+      saas: {
+        mode: "Organization",
+        subtype: "Organization",
+        name: "SitePulse Digital",
+        url: "https://sitepulsedigital.com",
+        desc: "Technical website revenue-leak diagnostics, email deliverability (SPF/DKIM/DMARC), and Generative Engine Optimization (GEO) automation tools for agencies and B2B teams.",
+        logo: "https://sitepulsedigital.com/logo.png",
+        image: "",
+        phone: "",
+        email: "vito@sitepulsedigital.com",
+        contactType: "sales",
+        area: "Global",
+        lang: "English",
+        street: "",
+        city: "Hong Kong",
+        region: "",
+        country: "HK",
+        postal: "",
+        lat: "",
+        lng: "",
+        priceRange: "",
+        hours: "none",
+        sameAs: "https://github.com/neymarjr410/sitepulse-digital"
+      },
+      cpa: {
+        mode: "LocalBusiness",
+        subtype: "AccountingService",
+        name: "Pacific Crest CPA & Advisory",
+        url: "https://pacificcrestcpa.hk",
+        desc: "Licensed Hong Kong Certified Public Accountants providing corporate audit, offshore profits tax filing, company secretarial, and cross-border advisory.",
+        logo: "https://pacificcrestcpa.hk/images/logo.png",
+        image: "https://pacificcrestcpa.hk/images/office.jpg",
+        phone: "+852 2890 1122",
+        email: "advisory@pacificcrestcpa.hk",
+        contactType: "customer service",
+        area: "Hong Kong, Singapore",
+        lang: "English, Cantonese, Mandarin",
+        street: "22/F, Gloucester Tower, The Landmark",
+        city: "Central",
+        region: "Hong Kong",
+        country: "HK",
+        postal: "",
+        lat: "22.2812",
+        lng: "114.1581",
+        priceRange: "$$$",
+        hours: "mon-fri-9-18",
+        sameAs: "https://www.linkedin.com/company/pacificcrestcpa"
+      }
+    };
+
+    let entityMode = "LocalBusiness";
+    let activeView = "script";
+    let faqItems = [
+      {
+        q: "How do I book an appointment?",
+        a: "Patients can book online via our website or call our Central reception desk Monday through Saturday."
+      },
+      {
+        q: "Do you accept corporate dental insurance?",
+        a: "Yes, we provide itemized receipts and direct billing support for major Hong Kong and international medical insurers."
+      }
+    ];
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function isValidHttpUrl(str) {
+      try {
+        const u = new URL(str);
+        return u.protocol === "https:" || u.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function populateSubtypes(selected) {
+      const sel = document.getElementById("fSubtype");
+      const opts = SUBTYPES[entityMode];
+      sel.innerHTML = opts.map((t) => `<option value="${t}"${t === selected ? " selected" : ""}>${t}</option>`).join("");
+    }
+
+    function renderFaqInputs() {
+      const container = document.getElementById("faqRows");
+      container.innerHTML = faqItems.map((item, idx) => `
+        <div class="faq-builder-item">
+          <div class="faq-builder-head">
+            <span>FAQ #${idx + 1}</span>
+            <button type="button" class="remove-btn" data-remove-faq="${idx}">Remove</button>
+          </div>
+          <div class="field">
+            <label>Question</label>
+            <input type="text" data-faq-q="${idx}" value="${esc(item.q)}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Answer</label>
+            <textarea style="min-height:58px;" data-faq-a="${idx}">${esc(item.a)}</textarea>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-faq-q]").forEach((el) => {
+        el.addEventListener("input", () => {
+          faqItems[Number(el.dataset.faqQ)].q = el.value;
+          updateAll();
+        });
+      });
+      container.querySelectorAll("[data-faq-a]").forEach((el) => {
+        el.addEventListener("input", () => {
+          faqItems[Number(el.dataset.faqA)].a = el.value;
+          updateAll();
+        });
+      });
+      container.querySelectorAll("[data-remove-faq]").forEach((el) => {
+        el.addEventListener("click", () => {
+          faqItems.splice(Number(el.dataset.removeFaq), 1);
+          renderFaqInputs();
+          updateAll();
+        });
+      });
+    }
+
+    function buildSchemaGraph() {
+      const rawUrl = document.getElementById("fUrl").value.trim();
+      const baseUrl = rawUrl.replace(/\/+$/, "");
+      const name = document.getElementById("fName").value.trim() || "Your Company";
+      const subtype = document.getElementById("fSubtype").value || entityMode;
+      const desc = document.getElementById("fDesc").value.trim();
+      const logo = document.getElementById("fLogo").value.trim();
+      const image = document.getElementById("fImage").value.trim();
+      const phone = document.getElementById("fPhone").value.trim();
+      const email = document.getElementById("fEmail").value.trim();
+      const contactType = document.getElementById("fContactType").value;
+      const area = document.getElementById("fArea").value.trim();
+      const langs = document.getElementById("fLang").value.split(",").map((s) => s.trim()).filter(Boolean);
+
+      const street = document.getElementById("fStreet").value.trim();
+      const city = document.getElementById("fCity").value.trim();
+      const region = document.getElementById("fRegion").value.trim();
+      const postal = document.getElementById("fPostal").value.trim();
+      const country = document.getElementById("fCountry").value.trim().toUpperCase();
+      const lat = document.getElementById("fLat").value.trim();
+      const lng = document.getElementById("fLng").value.trim();
+      const priceRange = document.getElementById("fPriceRange").value;
+      const hoursKey = document.getElementById("fHoursPreset").value;
+
+      const sameAs = document.getElementById("fSameAs").value
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => isValidHttpUrl(l));
+
+      const entityId = baseUrl ? `${baseUrl}/#${entityMode === "LocalBusiness" ? "localbusiness" : "organization"}` : undefined;
+      const primary = {
+        "@type": subtype
+      };
+      if (entityId) primary["@id"] = entityId;
+      primary.name = name;
+      if (baseUrl) primary.url = baseUrl;
+      if (desc) primary.description = desc;
+      if (isValidHttpUrl(logo)) primary.logo = logo;
+      if (isValidHttpUrl(image)) primary.image = image;
+      if (phone) primary.telephone = phone;
+      if (email) primary.email = email;
+
+      if (phone || email) {
+        const cp = { "@type": "ContactPoint", contactType };
+        if (phone) cp.telephone = phone;
+        if (email) cp.email = email;
+        if (area) cp.areaServed = area;
+        if (langs.length) cp.availableLanguage = langs.length === 1 ? langs[0] : langs;
+        primary.contactPoint = [cp];
+      }
+
+      if (street || city || region || postal || country) {
+        const addr = { "@type": "PostalAddress" };
+        if (street) addr.streetAddress = street;
+        if (city) addr.addressLocality = city;
+        if (region) addr.addressRegion = region;
+        if (postal) addr.postalCode = postal;
+        if (country) addr.addressCountry = country;
+        primary.address = addr;
+      }
+
+      if (lat && lng && !Number.isNaN(Number(lat)) && !Number.isNaN(Number(lng))) {
+        primary.geo = {
+          "@type": "GeoCoordinates",
+          latitude: Number(lat),
+          longitude: Number(lng)
+        };
+      }
+
+      if (entityMode === "LocalBusiness") {
+        if (priceRange) primary.priceRange = priceRange;
+        const hrs = HOURS_PRESETS[hoursKey] || [];
+        if (hrs.length) primary.openingHoursSpecification = hrs;
+      }
+
+      if (area) primary.areaServed = area;
+      if (sameAs.length) primary.sameAs = sameAs;
+
+      const includeWebsite = document.getElementById("chkWebsite").checked;
+      const includeFaq = document.getElementById("chkFaq").checked;
+
+      const graph = [primary];
+
+      if (includeWebsite && baseUrl) {
+        const ws = {
+          "@type": "WebSite",
+          "@id": `${baseUrl}/#website`,
+          name,
+          url: baseUrl
+        };
+        if (entityId) ws.publisher = { "@id": entityId };
+        graph.push(ws);
+      }
+
+      if (includeFaq) {
+        const validFaqs = faqItems.filter((f) => f.q.trim() && f.a.trim());
+        if (validFaqs.length) {
+          graph.push({
+            "@type": "FAQPage",
+            "@id": baseUrl ? `${baseUrl}/#faq` : undefined,
+            mainEntity: validFaqs.map((f) => ({
+              "@type": "Question",
+              name: f.q.trim(),
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: f.a.trim()
+              }
+            }))
+          });
+        }
+      }
+
+      const payload = graph.length === 1
+        ? { "@context": "https://schema.org", ...primary }
+        : { "@context": "https://schema.org", "@graph": graph };
+
+      return { payload, primary, graph, rawUrl };
+    }
+
+    function runAuditChecks(primary, rawUrl) {
+      const checks = [
+        {
+          label: "Valid HTTPS Website URL",
+          ok: /^https:\/\//i.test(rawUrl) && isValidHttpUrl(rawUrl),
+          detail: /^https:\/\//i.test(rawUrl) ? "HTTPS verified" : "Use full https:// URL"
+        },
+        {
+          label: "Description (50–300 chars)",
+          ok: Boolean(primary.description && primary.description.length >= 50 && primary.description.length <= 300),
+          detail: primary.description ? `${primary.description.length} chars` : "Missing"
+        },
+        {
+          label: "Brand Logo URL",
+          ok: Boolean(primary.logo),
+          detail: primary.logo ? "Present" : "Recommended"
+        },
+        {
+          label: "Contact Point (Phone or Email)",
+          ok: Boolean(primary.telephone || primary.email),
+          detail: primary.telephone || primary.email || "Missing"
+        },
+        {
+          label: "Authority Profiles (sameAs)",
+          ok: Boolean(primary.sameAs && primary.sameAs.length > 0),
+          detail: primary.sameAs ? `${primary.sameAs.length} profile(s)` : "Add LinkedIn / Maps"
+        }
+      ];
+
+      if (entityMode === "LocalBusiness") {
+        checks.push(
+          {
+            label: "Physical PostalAddress",
+            ok: Boolean(primary.address && primary.address.streetAddress && primary.address.addressCountry),
+            detail: primary.address && primary.address.streetAddress ? "Complete" : "Required for LocalBusiness"
+          },
+          {
+            label: "Opening Hours Specification",
+            ok: Boolean(primary.openingHoursSpecification && primary.openingHoursSpecification.length),
+            detail: primary.openingHoursSpecification ? "Configured" : "Recommended"
+          }
+        );
+      }
+
+      const passed = checks.filter((c) => c.ok).length;
+      const pct = Math.round((passed / checks.length) * 100);
+      return { checks, pct };
+    }
+
+    function updateAll() {
+      const { payload, primary, graph, rawUrl } = buildSchemaGraph();
+      const jsonText = JSON.stringify(payload, null, 2);
+      const scriptText = `<script type="application/ld+json">\n${jsonText}\n<\/script>\n`;
+
+      const { checks, pct } = runAuditChecks(primary, rawUrl);
+      const pill = document.getElementById("completenessPill");
+      pill.textContent = `Readiness: ${pct}%`;
+      pill.className = `badge ${pct >= 85 ? "ok" : pct >= 60 ? "warn" : "bad"}`;
+
+      document.getElementById("codeOutput").textContent = activeView === "json" ? jsonText : scriptText;
+
+      // Update Live Entity Preview Card
+      const addr = primary.address
+        ? [primary.address.streetAddress, primary.address.addressLocality, primary.address.addressRegion, primary.address.addressCountry].filter(Boolean).join(", ")
+        : "Not specified";
+      const hrs = primary.openingHoursSpecification && primary.openingHoursSpecification.length
+        ? `${primary.openingHoursSpecification[0].dayOfWeek[0]}–${primary.openingHoursSpecification[0].dayOfWeek.slice(-1)[0]} ${primary.openingHoursSpecification[0].opens}–${primary.openingHoursSpecification[0].closes}`
+        : "Not specified";
+
+      document.getElementById("entityPreviewCard").innerHTML = `
+        <div class="entity-url">${esc(primary.url || "https://yourcompany.com")}</div>
+        <div class="entity-title">${esc(primary.name)}</div>
+        <div class="entity-badges">
+          <span class="badge">@type: ${esc(primary["@type"])}</span>
+          <span class="badge ok">${graph.length} Graph Node${graph.length > 1 ? "s" : ""}</span>
+          ${primary.priceRange ? `<span class="badge">${esc(primary.priceRange)}</span>` : ""}
+        </div>
+        <div class="entity-desc">${esc(primary.description || "Add a concise 1–2 sentence business description for AI search citations.")}</div>
+        <div class="entity-meta">
+          <div><strong>Phone</strong>${esc(primary.telephone || "—")}</div>
+          <div><strong>Email</strong>${esc(primary.email || "—")}</div>
+          <div><strong>Address</strong>${esc(addr)}</div>
+          <div><strong>Hours</strong>${esc(hrs)}</div>
+        </div>
+      `;
+
+      document.getElementById("auditList").innerHTML = checks.map((c) => `
+        <li>
+          <span>${esc(c.label)}</span>
+          <span class="badge ${c.ok ? "ok" : "warn"}">${c.ok ? "PASS" : esc(c.detail)}</span>
+        </li>
+      `).join("");
+    }
+
+    function setEntityMode(mode, subtypeOverride) {
+      entityMode = mode;
+      document.getElementById("modeLocal").classList.toggle("active", mode === "LocalBusiness");
+      document.getElementById("modeOrg").classList.toggle("active", mode === "Organization");
+      document.getElementById("localExtrasRow").classList.toggle("hidden", mode !== "LocalBusiness");
+      populateSubtypes(subtypeOverride || (mode === "LocalBusiness" ? "Dentist" : "Organization"));
+      updateAll();
+    }
+
+    function setView(view) {
+      activeView = view;
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+      document.getElementById("codePane").classList.toggle("hidden", view !== "script" && view !== "json");
+      document.getElementById("previewPane").classList.toggle("hidden", view !== "preview");
+      document.getElementById("validatePane").classList.toggle("hidden", view !== "validate");
+      updateAll();
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      document.getElementById("fName").value = p.name;
+      document.getElementById("fUrl").value = p.url;
+      document.getElementById("fDesc").value = p.desc;
+      document.getElementById("fLogo").value = p.logo;
+      document.getElementById("fImage").value = p.image;
+      document.getElementById("fPhone").value = p.phone;
+      document.getElementById("fEmail").value = p.email;
+      document.getElementById("fContactType").value = p.contactType;
+      document.getElementById("fArea").value = p.area;
+      document.getElementById("fLang").value = p.lang;
+      document.getElementById("fStreet").value = p.street;
+      document.getElementById("fCity").value = p.city;
+      document.getElementById("fRegion").value = p.region;
+      document.getElementById("fCountry").value = p.country;
+      document.getElementById("fPostal").value = p.postal;
+      document.getElementById("fLat").value = p.lat;
+      document.getElementById("fLng").value = p.lng;
+      document.getElementById("fPriceRange").value = p.priceRange;
+      document.getElementById("fHoursPreset").value = p.hours;
+      document.getElementById("fSameAs").value = p.sameAs;
+      setEntityMode(p.mode, p.subtype);
+    }
+
+    function validateRawJsonLd(raw) {
+      let cleaned = (raw || "").trim();
+      const m = cleaned.match(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
+      if (m) cleaned = m[1].trim();
+      const out = document.getElementById("validatorResult");
+      out.classList.remove("hidden");
+      if (!cleaned) {
+        out.innerHTML = `<span class="badge warn">EMPTY</span> Paste a JSON-LD block above to validate.`;
+        return;
+      }
+      try {
+        const parsed = JSON.parse(cleaned);
+        const types = [];
+        const walk = (node) => {
+          if (Array.isArray(node)) node.forEach(walk);
+          else if (node && typeof node === "object") {
+            if (node["@type"]) types.push(...(Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]]));
+            Object.values(node).forEach(walk);
+          }
+        };
+        walk(parsed);
+        const hasContext = Boolean(parsed["@context"] || (Array.isArray(parsed) && parsed.some((x) => x && x["@context"])));
+        const uniqueTypes = [...new Set(types)];
+        out.innerHTML = `
+          <div style="margin-bottom:8px;">
+            <span class="badge ${hasContext && uniqueTypes.length ? "ok" : "warn"}">${hasContext && uniqueTypes.length ? "VALID JSON-LD" : "VALID JSON (CHECK SCHEMA)"}</span>
+          </div>
+          <div><strong>@context:</strong> ${hasContext ? "Detected (schema.org)" : "Missing @context"}</div>
+          <div><strong>Detected @type(s):</strong> ${uniqueTypes.length ? esc(uniqueTypes.join(", ")) : "None found"}</div>
+        `;
+      } catch (err) {
+        out.innerHTML = `
+          <div style="margin-bottom:6px;"><span class="badge bad">SYNTAX ERROR</span></div>
+          <div style="color:#fca5a5;">${esc(err.message)}</div>
+        `;
+      }
+    }
+
+    // Event bindings
+    document.getElementById("modeLocal").addEventListener("click", () => setEntityMode("LocalBusiness"));
+    document.getElementById("modeOrg").addEventListener("click", () => setEntityMode("Organization"));
+    document.querySelectorAll("[data-view]").forEach((btn) => btn.addEventListener("click", () => setView(btn.dataset.view)));
+    document.querySelectorAll("[data-preset]").forEach((btn) => btn.addEventListener("click", () => applyPreset(btn.dataset.preset)));
+
+    document.querySelectorAll("input, select, textarea").forEach((el) => {
+      if (el.id !== "validatorInput") {
+        el.addEventListener("input", updateAll);
+        el.addEventListener("change", updateAll);
+      }
+    });
+
+    document.getElementById("chkFaq").addEventListener("change", (e) => {
+      document.getElementById("faqBuilderWrap").classList.toggle("hidden", !e.target.checked);
+      updateAll();
+    });
+
+    document.getElementById("btnAddFaq").addEventListener("click", () => {
+      faqItems.push({ q: "", a: "" });
+      renderFaqInputs();
+      updateAll();
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById("codeOutput").textContent);
+      document.getElementById("copyToast").textContent = `Copied ${activeView === "json" ? "raw JSON-LD" : "<script> JSON-LD embed"} to clipboard.`;
+      setTimeout(() => { document.getElementById("copyToast").textContent = ""; }, 2400);
+    });
+
+    document.getElementById("btnDownload").addEventListener("click", () => {
+      const isJson = activeView === "json";
+      const blob = new Blob([document.getElementById("codeOutput").textContent], {
+        type: isJson ? "application/ld+json;charset=utf-8" : "text/html;charset=utf-8"
+      });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = isJson ? "schema.jsonld" : "schema-jsonld.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("btnRunValidate").addEventListener("click", () => {
+      validateRawJsonLd(document.getElementById("validatorInput").value);
+    });
+
+    document.getElementById("btnLoadGenerated").addEventListener("click", () => {
+      const { payload } = buildSchemaGraph();
+      document.getElementById("validatorInput").value = JSON.stringify(payload, null, 2);
+      validateRawJsonLd(document.getElementById("validatorInput").value);
+    });
+
+    // Init
+    populateSubtypes("Dentist");
+    renderFaqInputs();
+    updateAll();
+  </script>
+  <script src="../assets/conversion-lift.js" data-sp-context="dental-clinics" defer></script>
+</body>
+</html>

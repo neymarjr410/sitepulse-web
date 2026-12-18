@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Embeddable SEO, DMARC &amp; AI-GEO Micro-Widgets (2026) — SitePulse Digital</title>
+  <meta name="description" content="Zero-dependency, Shadow-DOM Pure-White Concept B embeddable micro-widgets: Live DMARC/SPF Grade Badge, Browser AI-GEO &amp; /llms.txt Checker, and 13-App Offline Pulse Apps Showcase. Free MIT license, zero cookies." />
+  <link rel="canonical" href="https://sitepulsedigital.com/widgets/index.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .widget-studio {
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 28px; align-items: start;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px; box-shadow: var(--shadow-md);
+    }
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
+      display: block; font-size: 12px; font-weight: 700; color: var(--ink);
+      margin-bottom: 6px; letter-spacing: 0.01em;
+    }
+    .text-input, .select-input {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink);
+      font-size: 13.5px; font-weight: 500; font-family: inherit;
+    }
+    .code-box {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; line-height: 1.5; color: var(--ink); overflow-x: auto;
+      white-space: pre-wrap; word-break: break-word; margin: 12px 0;
+    }
+    .preview-stage {
+      background: #fafafa; border: 1px dashed var(--border-strong); border-radius: 14px;
+      padding: 20px; min-height: 180px;
+    }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink-secondary);
+      cursor: pointer; font-family: inherit; transition: all 0.14s ease;
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .pill-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill-chip {
+      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: #fafafa; border: 1px solid var(--border); color: var(--ink-secondary);
+    }
+    .pill-chip.ok { background: #ecfdf5; border-color: #a7f3d0; color: #059669; }
+    .toast-msg { font-size: 12.5px; font-weight: 600; color: #059669; min-height: 18px; margin-top: 6px; }
+    @media (max-width: 960px) {
+      .widget-studio { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Embeddable SEO Micro-Widgets", "item": "https://sitepulsedigital.com/widgets/index.html" }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "SitePulse Embeddable SEO Micro-Widget Kit",
+        "codeRepository": "https://github.com/neymarjr410/sitepulse-digital",
+        "programmingLanguage": "JavaScript",
+        "license": "https://opensource.org/licenses/MIT",
+        "version": "1.0.0",
+        "url": "https://sitepulsedigital.com/widgets/index.html"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "SitePulse Micro-Widget Live Configurator",
+        "url": "https://sitepulsedigital.com/widgets/index.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do SitePulse embeddable micro-widgets inject cookies, trackers, or break host site CSS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every widget runs inside an isolated Shadow DOM with zero cookies, zero analytics pixels, zero external image requests, and direct client-side Cloudflare DNS-over-HTTPS queries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can agencies and bloggers embed the DMARC badge and AI-GEO checker on WordPress, Webflow, or Notion sites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Drop the single sitepulse-widgets.js script tag and one HTML custom element or declarative data-sitepulse-widget div into any HTML block. Both the embed script and self-hosted MIT bundle are free."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0A0A0A"/>
+          <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>SitePulse Digital</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../tools/dmarc-checker.html">DMARC Tool</a>
+        <a href="../tools/llms-txt-generator.html">/llms.txt Builder</a>
+        <a href="../directory/index.html">2026 Directory</a>
+        <a href="https://neymarjr410.github.io/pulse-apps/" target="_blank" rel="noopener noreferrer">Pulse Apps (13)</a>
+        <a class="btn btn-primary btn-sm" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener noreferrer">$49 Agency Kit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">MIT License &middot; Shadow-DOM Isolated &middot; Zero Cookies &middot; Native HTML/SVG</div>
+        <h1>Free Embeddable SEO, DMARC &amp; Pulse Apps Micro-Widgets</h1>
+        <p class="hero-sub">Drop a single zero-dependency script onto agency client pages, technical blogs, trust centers, or developer docs. Live browser Cloudflare DoH checks, instant <code>/llms.txt</code> generators, and our 13-app offline bilingual utility ribbon — pure-white Concept B design that never clashes with your CSS.</p>
+        <div class="pill-meta">
+          <span class="pill-chip ok">0 External Dependencies</span>
+          <span class="pill-chip ok">Shadow DOM Scoped CSS</span>
+          <span class="pill-chip">Cloudflare DoH (No Backend)</span>
+          <span class="pill-chip">0 Cookies &middot; 0 Tracking Pixels</span>
+          <span class="pill-chip">100% Native SVG (0 Blurry Images)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="configurator">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive Widget Configurator &amp; 1-Click Embed Generator</h2>
+          <p>Select a micro-widget, configure attributes, test the live Shadow-DOM render, and copy clean HTML for WordPress, Webflow, Ghost, Shopify, or static GitHub Pages.</p>
+        </div>
+
+        <div class="tab-row" role="tablist" aria-label="Widget selector">
+          <button class="tab-btn active" type="button" data-widget-tab="dmarc-badge">1. Live DMARC Grade Badge</button>
+          <button class="tab-btn" type="button" data-widget-tab="ai-geo-checker">2. Live AI-GEO &amp; /llms.txt Checker</button>
+          <button class="tab-btn" type="button" data-widget-tab="pulse-apps-showcase">3. Pulse Apps 13-App Showcase</button>
+        </div>
+
+        <div class="widget-studio">
+          <div>
+            <div class="field-group" id="fg-domain">
+              <label for="cfg-domain">Target Domain</label>
+              <input id="cfg-domain" class="text-input" type="text" value="sitepulsedigital.com" placeholder="yourdomain.com" />
+            </div>
+            <div class="field-group" id="fg-variant">
+              <label for="cfg-variant">Badge Layout</label>
+              <select id="cfg-variant" class="select-input">
+                <option value="card" selected>Executive Card (Score + Findings)</option>
+                <option value="pill">Compact Trust Pill (Footer / Header)</option>
+              </select>
+            </div>
+            <div class="field-group" id="fg-category" style="display:none;">
+              <label for="cfg-category">Initial App Category</label>
+              <select id="cfg-category" class="select-input">
+                <option value="all" selected>All 13 Cross-Platform Apps</option>
+                <option value="Finance">Finance (HK/SG/AU Tax, Ledger, SplitBill Asia, SubGuard)</option>
+                <option value="Travel">Travel (TripBudget FX Multi-Currency Burn)</option>
+                <option value="Business">Business (InvoiceSnap HK)</option>
+                <option value="Real Estate">Real Estate (RentYield HK/AU)</option>
+                <option value="Health">Health &amp; Fitness (CalorieMacro, HabitVault)</option>
+                <option value="Education">Education (StudyFlash SRS)</option>
+                <option value="Productivity">Productivity (FocusPulse)</option>
+              </select>
+            </div>
+            <div class="field-group" id="fg-limit" style="display:none;">
+              <label for="cfg-limit">Visible App Cards</label>
+              <select id="cfg-limit" class="select-input">
+                <option value="4">4 Compact Cards</option>
+                <option value="6" selected>6 Showcase Cards</option>
+                <option value="13">All 13 Pulse Apps</option>
+              </select>
+            </div>
+            <div class="field-group" id="fg-lang" style="display:none;">
+              <label for="cfg-lang">Default Language</label>
+              <select id="cfg-lang" class="select-input">
+                <option value="en" selected>English (EN)</option>
+                <option value="zh">Traditional Chinese (繁體中文)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="cfg-syntax">Embed Syntax</label>
+              <select id="cfg-syntax" class="select-input">
+                <option value="ce" selected>Web Component (&lt;sitepulse-*&gt;)</option>
+                <option value="div">Declarative HTML (data-sitepulse-widget)</option>
+                <option value="md">Markdown Trust Badge (GitHub README)</option>
+              </select>
+            </div>
+
+            <label style="font-size:12px;font-weight:700;display:block;margin-top:8px;">Copy-Paste Embed Snippet</label>
+            <pre class="code-box" id="embed-snippet"></pre>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="copy-snippet-btn" type="button">Copy Embed Code</button>
+              <a class="btn btn-secondary btn-sm" href="widgets-manifest.json" target="_blank" rel="noopener noreferrer">View JSON Manifest</a>
+              <a class="btn btn-secondary btn-sm" href="sitepulse-widgets.js" target="_blank" rel="noopener noreferrer">Inspect JS Source</a>
+            </div>
+            <div class="toast-msg" id="copy-toast" aria-live="polite"></div>
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Live Shadow-DOM Preview</div>
+            <div class="preview-stage" id="preview-stage"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="all-previews">
+      <div class="container">
+        <div class="section-head">
+          <h2>All 3 Micro-Widgets Running Live</h2>
+          <p>Every widget renders natively with zero external images and routes curious visitors into verified free checkers, open-source PWAs, or self-serve toolkits.</p>
+        </div>
+        <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+          <sitepulse-dmarc-badge domain="sitepulsedigital.com" variant="card"></sitepulse-dmarc-badge>
+          <sitepulse-ai-geo-checker domain="sitepulsedigital.com"></sitepulse-ai-geo-checker>
+        </div>
+        <sitepulse-pulse-apps category="all" limit="6" lang="en"></sitepulse-pulse-apps>
+      </div>
+    </section>
+
+    <section class="section" id="distribution-links">
+      <div class="container">
+        <div class="section-head">
+          <h2>Zero-CAC Organic Distribution Ecosystem</h2>
+          <p>Use these live-verified destinations across developer docs, agency proposals, app store listings, and open-source READMEs.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge green">Live PWA + Android APK</span>
+            <h3>13 Bilingual Pulse Apps</h3>
+            <p>Offline EN/繁體中文 finance, group bill splitting, travel budget, invoicing, property stress-test, macro, and SM-2 flashcard utilities for iOS, Android APK, Web &amp; Windows 11.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="https://neymarjr410.github.io/pulse-apps/" target="_blank" rel="noopener noreferrer">Open Pulse Apps Hub &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge dark">Pay-Per-Event + MCP</span>
+            <h3>SitePulse Cloud APIs</h3>
+            <p>Zero-proxy DNS/DMARC, SaaS Pricing, SEC EDGAR, WCAG 2.2 AA, and AI-Search APIs on Apify Store for n8n, Make, and Claude MCP pipelines.</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" style="width:100%;" href="https://apify.com/sitepulsedigital" target="_blank" rel="noopener noreferrer">Browse Apify Storefront &rarr;</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge green">Instant Commercial Pack</span>
+            <h3>$49 Agency Automation Kit</h3>
+            <p>White-label Concept B HTML report engine, 7-in-1 Python auditor, and importable n8n workflows for agencies offering DMARC &amp; AI-GEO sprints.</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" style="width:100%;" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener noreferrer">Get $49 Agency Kit &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div id="scopeEstimator" data-default-vertical="saas"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SitePulse Digital</strong> &middot; Embeddable SEO Micro-Widgets (MIT)</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../tools/dmarc-checker.html">DMARC Checker</a>
+        <a href="../tools/llms-txt-generator.html">/llms.txt Generator</a>
+        <a href="../directory/index.html">2026 Directory</a>
+        <a href="../datasets/index.html">Datasets</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="mailto:vito@sitepulsedigital.com?subject=SitePulse%20White-Label%20Widget%20Inquiry">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="sitepulse-widgets.js"></script>
+  <script src="../assets/scope-estimator.js"></script>
+  <script>
+    (function () {
+      var activeWidget = "dmarc-badge";
+      var tabs = document.querySelectorAll("[data-widget-tab]");
+      var domainInput = document.getElementById("cfg-domain");
+      var variantSelect = document.getElementById("cfg-variant");
+      var categorySelect = document.getElementById("cfg-category");
+      var limitSelect = document.getElementById("cfg-limit");
+      var langSelect = document.getElementById("cfg-lang");
+      var syntaxSelect = document.getElementById("cfg-syntax");
+      var snippetEl = document.getElementById("embed-snippet");
+      var previewEl = document.getElementById("preview-stage");
+      var copyBtn = document.getElementById("copy-snippet-btn");
+      var toastEl = document.getElementById("copy-toast");
+
+      function escAttr(v) {
+        return String(v || "").replace(/[^a-zA-Z0-9._\-\s]/g, "").trim();
+      }
+
+      function syncVisibility() {
+        document.getElementById("fg-domain").style.display = activeWidget === "pulse-apps-showcase" ? "none" : "block";
+        document.getElementById("fg-variant").style.display = activeWidget === "dmarc-badge" ? "block" : "none";
+        var isApps = activeWidget === "pulse-apps-showcase";
+        document.getElementById("fg-category").style.display = isApps ? "block" : "none";
+        document.getElementById("fg-limit").style.display = isApps ? "block" : "none";
+        document.getElementById("fg-lang").style.display = isApps ? "block" : "none";
+      }
+
+      function renderConfigurator() {
+        syncVisibility();
+        var domain = (window.SitePulseWidgets && window.SitePulseWidgets.sanitizeDomain(domainInput.value)) || "sitepulsedigital.com";
+        var variant = escAttr(variantSelect.value) || "card";
+        var cat = escAttr(categorySelect.value) || "all";
+        var lim = escAttr(limitSelect.value) || "6";
+        var lang = langSelect.value === "zh" ? "zh" : "en";
+        var syntax = syntaxSelect.value;
+        var scriptTag = '<script async src="https://sitepulsedigital.com/widgets/sitepulse-widgets.js"><\/script>';
+        var snippet = "";
+
+        if (syntax === "md") {
+          if (activeWidget === "pulse-apps-showcase") {
+            snippet = "[![Pulse Apps — 13 Free Offline Bilingual Utilities](https://img.shields.io/badge/Pulse_Apps-13_Free_Offline_PWAs-059669?style=flat-square)](https://neymarjr410.github.io/pulse-apps/)";
+          } else if (activeWidget === "ai-geo-checker") {
+            snippet = "[![AI-GEO & /llms.txt Ready — Verify Free](https://img.shields.io/badge/AI--GEO_%2Fllms.txt-Verify_Free-0A0A0A?style=flat-square)](https://sitepulsedigital.com/tools/llms-txt-generator.html)";
+          } else {
+            snippet = "[![DMARC & SPF Verified via SitePulse](https://img.shields.io/badge/DMARC_%26_SPF-" + encodeURIComponent(domain) + "-059669?style=flat-square)](https://sitepulsedigital.com/tools/dmarc-checker.html?domain=" + encodeURIComponent(domain) + ")";
+          }
+        } else if (syntax === "div") {
+          if (activeWidget === "dmarc-badge") {
+            snippet = '<div data-sitepulse-widget="dmarc-badge" data-domain="' + domain + '" data-variant="' + variant + '"></div>\n' + scriptTag;
+          } else if (activeWidget === "ai-geo-checker") {
+            snippet = '<div data-sitepulse-widget="ai-geo-checker" data-domain="' + domain + '"></div>\n' + scriptTag;
+          } else {
+            snippet = '<div data-sitepulse-widget="pulse-apps-showcase" data-category="' + cat + '" data-limit="' + lim + '" data-lang="' + lang + '"></div>\n' + scriptTag;
+          }
+        } else {
+          if (activeWidget === "dmarc-badge") {
+            snippet = '<sitepulse-dmarc-badge domain="' + domain + '" variant="' + variant + '"></sitepulse-dmarc-badge>\n' + scriptTag;
+          } else if (activeWidget === "ai-geo-checker") {
+            snippet = '<sitepulse-ai-geo-checker domain="' + domain + '"></sitepulse-ai-geo-checker>\n' + scriptTag;
+          } else {
+            snippet = '<sitepulse-pulse-apps category="' + cat + '" limit="' + lim + '" lang="' + lang + '"></sitepulse-pulse-apps>\n' + scriptTag;
+          }
+        }
+        snippetEl.textContent = snippet;
+
+        while (previewEl.firstChild) previewEl.removeChild(previewEl.firstChild);
+        var node;
+        if (activeWidget === "dmarc-badge") {
+          node = document.createElement("sitepulse-dmarc-badge");
+          node.setAttribute("domain", domain);
+          node.setAttribute("variant", variant);
+        } else if (activeWidget === "ai-geo-checker") {
+          node = document.createElement("sitepulse-ai-geo-checker");
+          node.setAttribute("domain", domain);
+        } else {
+          node = document.createElement("sitepulse-pulse-apps");
+          node.setAttribute("category", cat);
+          node.setAttribute("limit", lim);
+          node.setAttribute("lang", lang);
+        }
+        previewEl.appendChild(node);
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tabs.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeWidget = btn.getAttribute("data-widget-tab") || "dmarc-badge";
+          renderConfigurator();
+        });
+      });
+
+      [domainInput, variantSelect, categorySelect, limitSelect, langSelect, syntaxSelect].forEach(function (ctrl) {
+        ctrl.addEventListener("input", renderConfigurator);
+        ctrl.addEventListener("change", renderConfigurator);
+      });
+
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(snippetEl.textContent || "").then(function () {
+            toastEl.textContent = "Embed snippet copied to clipboard ✓";
+            setTimeout(function () { toastEl.textContent = ""; }, 2000);
+          });
+        }
+      });
+
+      renderConfigurator();
+    })();
+  </script>
+  <script src="../assets/conversion-lift.js" data-sp-context="digital-agencies" defer></script>
+</body>
+</html>

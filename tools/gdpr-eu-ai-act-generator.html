@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free GDPR, Cookie Consent Mode v2 &amp; EU AI Act Art. 50 Policy Generator — SitePulse Digital</title>
+  <meta name="description" content="Classify EU AI Act Article 50 transparency triggers and GDPR Cookie Consent Mode v2 obligations right in your browser. Export EU AI Act disclosure Markdown, GDPR Privacy Notice, /.well-known/ai-disclosure.json, and strict prior-consent JSON." />
+  <link rel="canonical" href="https://sitepulsedigital.com/tools/gdpr-eu-ai-act-generator.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .tool-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: start; }
+    .panel-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-row { margin-bottom: 12px; }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px;
+    }
+    .txt-input {
+      width: 100%; padding: 9.5px 12px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: #fafafa; color: var(--ink); font-size: 13.5px; font-family: inherit;
+    }
+    .txt-input:focus {
+      outline: none; background: #ffffff; border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.07);
+    }
+    .flag-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+    .flag-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px;
+      border: 1px solid var(--border); border-radius: 10px; background: #fafafa;
+      font-size: 13px; cursor: pointer;
+    }
+    .flag-item input[type="checkbox"] { margin-top: 2px; width: 16px; height: 16px; accent-color: #0a0a0a; flex-shrink: 0; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi-mini { background: #fafafa; border: 1px solid var(--border); border-radius: 11px; padding: 12px; }
+    .kpi-mini small {
+      display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px;
+    }
+    .kpi-mini strong { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .gap-box {
+      padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #fafafa;
+      font-size: 12.5px; color: var(--ink-secondary); margin-bottom: 12px; line-height: 1.55;
+    }
+    .gap-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; }
+    .chip-btn {
+      font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .code-pre {
+      margin: 0 0 12px; padding: 13px; border-radius: 10px; background: #fafafa;
+      border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; line-height: 1.5; color: var(--ink); overflow-x: auto; white-space: pre-wrap;
+      word-break: break-word; max-height: 350px; overflow-y: auto;
+    }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .toast-ok { font-size: 12.5px; font-weight: 600; color: var(--emerald); min-height: 18px; margin-top: 8px; }
+    .notice-bar {
+      margin-top: 14px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fafafa; font-size: 12px; color: var(--muted); line-height: 1.55;
+    }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    .tier-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tier-card.featured { border: 1.5px solid var(--ink); background: #fafafa; }
+    .tier-price { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); margin: 6px 0; }
+    .tier-list { margin: 10px 0 16px; padding-left: 18px; font-size: 13px; color: var(--ink-secondary); line-height: 1.6; }
+    @media (max-width: 960px) {
+      .tool-grid, .field-grid, .kpi-strip, .tier-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://sitepulsedigital.com/#free-tools" },
+          { "@type": "ListItem", "position": 3, "name": "GDPR & EU AI Act Art. 50 Generator", "item": "https://sitepulsedigital.com/tools/gdpr-eu-ai-act-generator.html" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "SitePulse GDPR, Consent Mode v2 & EU AI Act Article 50 Policy Generator",
+        "url": "https://sitepulsedigital.com/tools/gdpr-eu-ai-act-generator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does EU AI Act Article 50 require for SaaS and agencies?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Article 50 requires clear user notice when interacting directly with AI chatbots or agents, and provenance labeling for AI-generated synthetic audio, image, video, or public-interest text outputs." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Google Consent Mode v2 interact with GDPR?",
+            "acceptedAnswer": { "@type": "Answer", "text": "For EEA and UK visitors, non-essential signals (analytics_storage, ad_storage, ad_user_data, ad_personalization) should default to denied until affirmative user consent is recorded." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 9V7.5A3.5 3.5 0 0 0 14.5 4h-5A3.5 3.5 0 0 0 6 7.5v2A2.5 2.5 0 0 0 8.5 12h1.2l2-4.2 2.4 7.8 1.6-3.6h1.8A2.5 2.5 0 0 1 20 14.5v2A3.5 3.5 0 0 1 16.5 20h-7A3.5 3.5 0 0 1 6 16.5V15"/>
+          </svg>
+        </span>
+        <span>SitePulse Digital</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#free-tools">All Free Tools</a>
+        <a href="soc2-readiness-policy-generator.html">SOC 2 Generator</a>
+        <a href="wcag-ada-risk-checker.html">WCAG 2.2 Checker</a>
+        <a href="ssl-security-header-grader.html">SSL &amp; OWASP</a>
+        <a href="../demo-report.html">Sample Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Free Browser Generator &bull; GDPR &bull; Consent Mode v2 &bull; EU AI Act Art. 50</div>
+        <h1>GDPR, Consent Mode v2 &amp; EU AI Act Policy Generator</h1>
+        <p class="hero-sub">
+          Map your AI features and subprocessors in 60 seconds to generate copy-paste <strong>EU AI Act Art. 50 Disclosures</strong>, <strong>GDPR Privacy Notices</strong>, <strong><code>/.well-known/ai-disclosure.json</code></strong>, and <strong>Consent Mode v2 JSON</strong> &mdash; 100% locally in your browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="tool-grid">
+          <div class="panel-box">
+            <h2 style="font-size:18px;margin:0 0 4px;">1. Configure AI Systems &amp; Privacy Footprint</h2>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">Zero data leaves your browser. Toggle what applies to your product or agency website.</p>
+
+            <div class="field-grid">
+              <div class="field-row">
+                <label class="field-label" for="gdprCompany">Organization Legal Name</label>
+                <input class="txt-input" id="gdprCompany" type="text" value="Acme Digital Ltd." />
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="gdprDomain">Primary Domain</label>
+                <input class="txt-input" id="gdprDomain" type="text" value="acmedigital.io" />
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="gdprPrivacyEmail">Privacy / DPO Email</label>
+                <input class="txt-input" id="gdprPrivacyEmail" type="email" value="privacy@acmedigital.io" />
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="gdprSupportEmail">Human Escalation Inbox</label>
+                <input class="txt-input" id="gdprSupportEmail" type="email" value="support@acmedigital.io" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="gdprProcessors">Subprocessors (comma-separated)</label>
+              <input class="txt-input" id="gdprProcessors" type="text" value="Cloudflare, Stripe, Zoho Mail, Vultr" />
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="gdprAiProviders">AI Model Providers (comma-separated)</label>
+              <input class="txt-input" id="gdprAiProviders" type="text" value="OpenAI API (Zero-Retention), Anthropic API" />
+            </div>
+
+            <div class="flag-grid">
+              <label class="flag-item"><input type="checkbox" id="flagEuUk" checked /> <span>Serves EEA / UK visitors or B2B customers (GDPR / UK GDPR applies)</span></label>
+              <label class="flag-item"><input type="checkbox" id="flagChatbot" checked /> <span>Uses customer-facing AI chatbot, search, or booking assistant (Art. 50(1))</span></label>
+              <label class="flag-item"><input type="checkbox" id="flagSynthetic" checked /> <span>Publishes AI-assisted summaries, graphics, or synthetic media (Art. 50(2)/(4))</span></label>
+              <label class="flag-item"><input type="checkbox" id="flagScoring" /> <span>Runs automated user scoring, credit, hiring, or eligibility profiling (Art. 22)</span></label>
+              <label class="flag-item"><input type="checkbox" id="flagTraining" /> <span>Uses customer prompts/inputs to train AI models</span></label>
+              <label class="flag-item"><input type="checkbox" id="flagAds" checked /> <span>Loads optional analytics or ad pixels (GA4, Meta, LinkedIn)</span></label>
+              <label class="flag-item"><input type="checkbox" id="flagPriorConsent" checked /> <span>Strict prior-consent banner &amp; Consent Mode v2 default-denied active</span></label>
+              <label class="flag-item"><input type="checkbox" id="flagPublishedAi" /> <span>Public AI Transparency page &amp; <code>/.well-known/ai-disclosure.json</code> already live</span></label>
+              <label class="flag-item"><input type="checkbox" id="flagDpas" checked /> <span>Signed vendor DPAs &amp; SCC/IDTA transfer safeguards archived</span></label>
+              <label class="flag-item"><input type="checkbox" id="flagDsar" /> <span>30-day DSAR access &amp; erasure workflow documented and tested</span></label>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h2 style="font-size:18px;margin:0 0 12px;">2. Obligation Diagnosis &amp; Exportable Policies</h2>
+
+            <div class="kpi-strip">
+              <div class="kpi-mini">
+                <small>Readiness Score</small>
+                <strong id="gdprScoreVal">62/100</strong>
+              </div>
+              <div class="kpi-mini">
+                <small>Grade</small>
+                <strong id="gdprGradeVal">D</strong>
+              </div>
+              <div class="kpi-mini">
+                <small>Open Gaps</small>
+                <strong id="gdprGapCount">2</strong>
+              </div>
+            </div>
+
+            <div class="gap-box">
+              <div><strong>EU AI Act Classification:</strong> <span id="gdprRiskTier"></span></div>
+              <div style="margin-top:8px;"><strong>Priority Remediation Gaps:</strong></div>
+              <ul id="gdprGapsList"></ul>
+            </div>
+
+            <div class="tab-bar" role="tablist">
+              <button type="button" class="chip-btn active" data-gtab="ai_md">EU AI Act Art. 50 (.md)</button>
+              <button type="button" class="chip-btn" data-gtab="gdpr_md">GDPR Notice (.md)</button>
+              <button type="button" class="chip-btn" data-gtab="ai_json">ai-disclosure.json</button>
+              <button type="button" class="chip-btn" data-gtab="consent_json">Consent Mode v2 (.json)</button>
+            </div>
+
+            <pre class="code-pre" id="gdprCodeOutput"></pre>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btnCopyGdpr">Copy Output</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadGdpr">Download File</button>
+              <a class="btn btn-secondary btn-sm" href="https://apify.com/sitepulsedigital/eu-ai-act-cookie-gdpr-privacy-compliance-auditor" target="_blank" rel="noopener">Scan Live Site via Apify API &rarr;</a>
+            </div>
+            <div class="toast-ok" id="gdprToast" role="status" aria-live="polite"></div>
+
+            <div class="notice-bar">
+              <strong>Informational &amp; Engineering Readiness Notice:</strong> Generated notices and JSON schemas help engineering and operations teams prepare documentation quickly. Have qualified legal counsel verify final regulatory text for your jurisdiction.
+            </div>
+          </div>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier-card">
+            <div>
+              <span class="badge">Self-Serve Pack &bull; M53-SKU1</span>
+              <h3 style="margin:8px 0 4px;">EU AI Act Art. 50 Transparency Kit</h3>
+              <div class="tier-price">$19</div>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Chatbot disclosure banner HTML, AI system inventory CSV, vendor DPA tracker, <code>ai-disclosure.json</code> &amp; Letter/A4 PDFs.</p>
+              <ul class="tier-list">
+                <li>12-point Art. 50 &amp; Art. 5 readiness checklist</li>
+                <li>AI System &amp; Foundation Model Register CSVs</li>
+                <li>Zero-CDN printable HTML + Vector PDFs</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="mailto:vito@sitepulsedigital.com?subject=Order%20Request%3A%20EU%20AI%20Act%20Art.%2050%20Kit%20(%2419)">Request $19 Kit Delivery &rarr;</a>
+          </div>
+
+          <div class="tier-card featured">
+            <div>
+              <span class="badge ok">Most Popular &bull; M53-SKU2 / Bundle</span>
+              <h3 style="margin:8px 0 4px;">GDPR + Consent v2 Kit ($29) or All-3 Bundle</h3>
+              <div class="tier-price">$29 <span style="font-size:15px;font-weight:600;color:var(--muted);">/ $49 All-3</span></div>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Complete GDPR Privacy Notice, B2B DPA TOMs Annex, Art. 30 RoPA CSV, Subprocessor Register &amp; 30-day DSAR SOP.</p>
+              <ul class="tier-list">
+                <li>Strict prior-consent Google Consent Mode v2 JSON</li>
+                <li>Upgrade to $49 Bundle to include SOC 2 Type I OS ($39 value)</li>
+                <li>Commercial internal + 1-on-1 agency client license</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Get $49 SitePulse Toolkit on Gumroad &rarr;</a>
+          </div>
+
+          <div class="tier-card">
+            <div>
+              <span class="badge">Automated Compliance API</span>
+              <h3 style="margin:8px 0 4px;">EU AI Act &amp; GDPR Live Site Scanner</h3>
+              <div class="tier-price">$0.015<span style="font-size:14px;font-weight:600;color:var(--muted);">/domain</span></div>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Verify live CMP detection, Consent Mode v2 defaults, pre-consent trackers &amp; Art. 50 disclosures at scale via Apify Actor #22.</p>
+              <ul class="tier-list">
+                <li>Zero-proxy Pay-Per-Event API + MCP compatible</li>
+                <li>Deterministic SHA-256 compliance drift diffing</li>
+                <li>Pair with $299 Express Remediation Sprint</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://apify.com/sitepulsedigital/eu-ai-act-cookie-gdpr-privacy-compliance-auditor" target="_blank" rel="noopener">Run Apify Privacy &amp; AI Act API &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 SitePulse Digital &bull; Pure-White Concept B Engineering Tools</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="soc2-readiness-policy-generator.html">SOC 2 Generator</a>
+        <a href="wcag-ada-risk-checker.html">WCAG 2.2 Checker</a>
+        <a href="ssl-security-header-grader.html">SSL &amp; OWASP Grader</a>
+        <a href="verified-trust-badge-generator.html">Trust Badge</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/compliance-generators.js"></script>
+  <script>
+    (function () {
+      const api = window.SitePulseCompliance;
+      if (!api) return;
+
+      const codeOut = document.getElementById("gdprCodeOutput");
+      const toastEl = document.getElementById("gdprToast");
+      const gapsList = document.getElementById("gdprGapsList");
+      const state = { activeTab: "ai_md", lastResult: null };
+
+      function splitCsv(val) {
+        return String(val || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+      }
+
+      function render() {
+        const res = api.evaluateGdprAndEuAiAct({
+          company: document.getElementById("gdprCompany").value,
+          domain: document.getElementById("gdprDomain").value,
+          privacyEmail: document.getElementById("gdprPrivacyEmail").value,
+          supportEmail: document.getElementById("gdprSupportEmail").value,
+          processors: splitCsv(document.getElementById("gdprProcessors").value),
+          aiProviders: splitCsv(document.getElementById("gdprAiProviders").value),
+          servesEuUk: document.getElementById("flagEuUk").checked,
+          usesAiChatbot: document.getElementById("flagChatbot").checked,
+          generatesSyntheticMedia: document.getElementById("flagSynthetic").checked,
+          usesAutomatedScoring: document.getElementById("flagScoring").checked,
+          trainsOnCustomerData: document.getElementById("flagTraining").checked,
+          usesAnalyticsAds: document.getElementById("flagAds").checked,
+          priorConsentEnabled: document.getElementById("flagPriorConsent").checked,
+          publishedAiDisclosure: document.getElementById("flagPublishedAi").checked,
+          signedVendorDpas: document.getElementById("flagDpas").checked,
+          dsarProcessReady: document.getElementById("flagDsar").checked,
+        });
+        state.lastResult = res;
+
+        document.getElementById("gdprScoreVal").textContent = res.score + "/100";
+        document.getElementById("gdprGradeVal").textContent = res.grade;
+        document.getElementById("gdprGapCount").textContent = String(res.gaps.length);
+        document.getElementById("gdprRiskTier").textContent = res.riskTier;
+
+        gapsList.innerHTML = "";
+        if (res.gaps.length === 0) {
+          const li = document.createElement("li");
+          li.textContent = "Zero critical self-assessment gaps flagged. Maintain quarterly register reviews.";
+          gapsList.appendChild(li);
+        } else {
+          res.gaps.forEach(function (g) {
+            const li = document.createElement("li");
+            li.textContent = g;
+            gapsList.appendChild(li);
+          });
+        }
+
+        if (state.activeTab === "gdpr_md") {
+          codeOut.textContent = res.gdprNoticeMarkdown;
+        } else if (state.activeTab === "ai_json") {
+          codeOut.textContent = res.aiDisclosureJson;
+        } else if (state.activeTab === "consent_json") {
+          codeOut.textContent = res.consentModeJson;
+        } else {
+          codeOut.textContent = res.aiDisclosureMarkdown;
+        }
+      }
+
+      [
+        "gdprCompany", "gdprDomain", "gdprPrivacyEmail", "gdprSupportEmail",
+        "gdprProcessors", "gdprAiProviders",
+        "flagEuUk", "flagChatbot", "flagSynthetic", "flagScoring", "flagTraining",
+        "flagAds", "flagPriorConsent", "flagPublishedAi", "flagDpas", "flagDsar",
+      ].forEach(function (id) {
+        const el = document.getElementById(id);
+        el.addEventListener(el.type === "checkbox" ? "change" : "input", render);
+      });
+
+      document.querySelectorAll("[data-gtab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-gtab]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.activeTab = btn.dataset.gtab;
+          render();
+        });
+      });
+
+      document.getElementById("btnCopyGdpr").addEventListener("click", function () {
+        navigator.clipboard.writeText(codeOut.textContent).then(function () {
+          toastEl.textContent = "Copied policy deliverable to clipboard.";
+        }).catch(function () {
+          toastEl.textContent = "Copy blocked by browser — select text above manually.";
+        });
+      });
+
+      document.getElementById("btnDownloadGdpr").addEventListener("click", function () {
+        const res = state.lastResult;
+        if (!res) return;
+        let filename = res.domain + "-eu-ai-act-art50-disclosure.md";
+        let mime = "text/markdown;charset=utf-8";
+        if (state.activeTab === "gdpr_md") {
+          filename = res.domain + "-gdpr-privacy-notice.md";
+        } else if (state.activeTab === "ai_json") {
+          filename = "ai-disclosure.json";
+          mime = "application/json;charset=utf-8";
+        } else if (state.activeTab === "consent_json") {
+          filename = "consent-mode-v2-config.json";
+          mime = "application/json;charset=utf-8";
+        }
+        const blob = new Blob([codeOut.textContent], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toastEl.textContent = "Downloaded " + filename;
+      });
+
+      render();
+    })();
+  </script>
+  <script src="../assets/conversion-lift.js" data-sp-context="saas-b2b" defer></script>
+</body>
+</html>

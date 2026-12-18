@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Cross-Border Landed Cost, Tariff &amp; Marketplace Margin Calculator — SitePulse Digital</title>
+  <meta name="description" content="Calculate cross-border landed cost, HS-chapter customs duties, Section 301 tariffs, import VAT/GST, de minimis rules, +10% tariff shock stress tests, and 6-marketplace net margins (Shopify, Amazon FBA, TikTok Shop, Etsy, Walmart, eBay) in your browser." />
+  <link rel="canonical" href="https://sitepulsedigital.com/tools/landed-cost-tariff-margin-calculator.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4' fill='none' stroke='%230a0a0a' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/industry.css" />
+  <style>
+    .tool-grid { display: grid; grid-template-columns: 0.98fr 1.12fr; gap: 22px; align-items: start; }
+    .panel-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-row { margin-bottom: 12px; }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px;
+    }
+    .txt-input {
+      width: 100%; padding: 9.5px 12px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: #fafafa; color: var(--ink); font-size: 13.5px; font-family: inherit;
+    }
+    .txt-input:focus {
+      outline: none; background: #ffffff; border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.07);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; align-items: center; }
+    .chip-btn {
+      font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: #ffffff; color: var(--ink-secondary); border: 1px solid var(--border-strong);
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .kpi-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi-mini {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 11px; padding: 13px 14px;
+    }
+    .kpi-mini small {
+      display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px;
+    }
+    .kpi-mini strong { display: block; font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .corridor-box {
+      padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fafafa; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; color: var(--ink-secondary); line-height: 1.55; margin-bottom: 14px;
+    }
+    .svg-wrap { margin: 12px 0 16px; }
+    .svg-wrap svg { width: 100%; height: auto; display: block; }
+    .matrix-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #ffffff; }
+    .matrix-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .matrix-tbl th, .matrix-tbl td {
+      padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .matrix-tbl th {
+      background: #fafafa; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted);
+    }
+    .matrix-tbl tr:last-child td { border-bottom: none; }
+    .matrix-tbl tr.best-row { background: #f0fdf4; }
+    .best-tag {
+      display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: #059669; color: #ffffff; margin-left: 4px; vertical-align: middle;
+    }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .toast-ok { font-size: 12.5px; font-weight: 600; color: var(--emerald); min-height: 18px; margin-top: 8px; }
+    .notice-bar {
+      margin-top: 14px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fafafa; font-size: 12px; color: var(--muted); line-height: 1.55;
+    }
+    .cta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    .cta-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cta-card.featured { border: 1.5px solid var(--ink); background: #fafafa; }
+    .cta-price { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); margin: 6px 0; }
+    @media (max-width: 960px) {
+      .tool-grid, .field-grid, .kpi-strip, .cta-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SitePulse Digital", "item": "https://sitepulsedigital.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://sitepulsedigital.com/#free-tools" },
+          { "@type": "ListItem", "position": 3, "name": "Cross-Border Landed Cost & Tariff Margin Calculator", "item": "https://sitepulsedigital.com/tools/landed-cost-tariff-margin-calculator.html" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "SitePulse Cross-Border Landed Cost, Tariff & Marketplace Margin Calculator",
+        "url": "https://sitepulsedigital.com/tools/landed-cost-tariff-margin-calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How are US Section 301 tariffs, UK/EU VAT, and de minimis thresholds modeled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The calculator applies category-level HS MFN base rates plus corridor adjustments (including US Section 301 surcharges on CN/HK origin goods where Section 321 de minimis does not apply), US Merchandise Processing Fee (0.3464%), and destination import VAT/GST rules for US, UK, EU IOSS, CA, AU, HK, SG, and JP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I automate cross-border landed-cost & competitor pricing audits via API or MCP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. SitePulse Digital publishes the Cross-Border Landed Cost, Tariff & Margin Auditor as a zero-proxy Pay-Per-Event Apify Actor ($0.015/store) and MCP endpoint that inspects live Shopify/WooCommerce catalogs, DDP checkout apps, and 6-channel contribution margins automatically."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="SitePulse Digital Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M48 24v-4c0-5-4-9-9-9H25c-5 0-9 4-9 9v7c0 3 2 5 5 5h6l5-10 6 18 4-8h6c3 0 5 2 5 5v7c0 5-4 9-9 9H25c-5 0-9-4-9-9v-4" stroke="#0a0a0a" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>SitePulse Digital</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html#free-tools">All Free Tools</a>
+        <a href="shopify-roas-profit-calculator.html">Shopify ROAS Calc</a>
+        <a href="../industries/ecommerce-brands.html">Ecommerce Hub</a>
+        <a href="https://apify.com/sitepulsedigital/cross-border-landed-cost-tariff-margin-auditor" target="_blank" rel="noopener">Apify API ($0.015)</a>
+        <a href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Agency Kit ($49)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">SEO Micro-Tool #17 &bull; Zero Telemetry &bull; 100% Client-Side</div>
+        <h1>Cross-Border Landed Cost, Tariff &amp; Marketplace Margin Calculator</h1>
+        <p class="sub">
+          Model FOB COGS, international freight, HS-chapter customs duty, Section 301 corridor tariffs, import VAT/GST, and +10% tariff shock stress tests across <strong>6 sales channels</strong> (DTC Shopify, Amazon FBA, TikTok Shop, Etsy, Walmart WFS, and eBay) in seconds.
+        </p>
+        <div class="preset-row" aria-label="Quick Corridor Presets">
+          <span style="font-size:12px;font-weight:700;color:var(--muted);">Presets:</span>
+          <button type="button" class="chip-btn active" data-preset="apparel_cn_us">Apparel CN &rarr; US (DTC)</button>
+          <button type="button" class="chip-btn" data-preset="elec_cn_eu">Electronics CN &rarr; EU (FBA)</button>
+          <button type="button" class="chip-btn" data-preset="beauty_kr_us">Beauty KR &rarr; US (TikTok)</button>
+          <button type="button" class="chip-btn" data-preset="home_vn_uk">Home VN &rarr; UK (DDP)</button>
+          <button type="button" class="chip-btn" data-preset="acc_in_au">Accessories IN &rarr; AU (Etsy)</button>
+        </div>
+
+        <div class="tool-grid">
+          <div class="panel-box">
+            <h2 style="font-size:18px;margin:0 0 14px;">1. Trade Corridor &amp; Unit Cost Inputs</h2>
+            <div class="field-grid">
+              <div class="field-row">
+                <label class="field-label" for="lcOrigin">Origin Country</label>
+                <select id="lcOrigin" class="txt-input">
+                  <option value="CN" selected>China (CN)</option>
+                  <option value="VN">Vietnam (VN)</option>
+                  <option value="IN">India (IN)</option>
+                  <option value="MX">Mexico (MX — USMCA)</option>
+                  <option value="KR">South Korea (KR)</option>
+                  <option value="TW">Taiwan (TW)</option>
+                  <option value="HK">Hong Kong (HK)</option>
+                  <option value="JP">Japan (JP)</option>
+                  <option value="TR">Turkey (TR)</option>
+                  <option value="EU">European Union (EU)</option>
+                  <option value="US">United States (US)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="lcDest">Destination Market</label>
+                <select id="lcDest" class="txt-input">
+                  <option value="US" selected>United States (US)</option>
+                  <option value="UK">United Kingdom (UK · 20% VAT)</option>
+                  <option value="EU">European Union (EU · 21% IOSS)</option>
+                  <option value="CA">Canada (CA · 5% GST)</option>
+                  <option value="AU">Australia (AU · 10% GST)</option>
+                  <option value="HK">Hong Kong (HK · 0% Free Port)</option>
+                  <option value="SG">Singapore (SG · 9% GST)</option>
+                  <option value="JP">Japan (JP · 10% Tax)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="lcCategory">Product Category (HS Chapter)</label>
+                <select id="lcCategory" class="txt-input">
+                  <option value="apparel" selected>Apparel &amp; Knitwear (HS 61-62)</option>
+                  <option value="footwear">Footwear (HS 64)</option>
+                  <option value="electronics">Consumer Electronics (HS 85)</option>
+                  <option value="beauty">Cosmetics &amp; Skincare (HS 33)</option>
+                  <option value="home_goods">Home &amp; Kitchen (HS 94 / 73)</option>
+                  <option value="supplements">Nutritional Supplements (HS 21)</option>
+                  <option value="toys">Toys, Games &amp; Fitness (HS 95)</option>
+                  <option value="accessories">Bags, Eyewear &amp; Accessories (HS 42/71)</option>
+                  <option value="general">General Consumer Goods (HS 99)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="lcChannel">Primary Sales Channel</label>
+                <select id="lcChannel" class="txt-input">
+                  <option value="dtc_shopify" selected>DTC Shopify Store</option>
+                  <option value="amazon_fba">Amazon FBA</option>
+                  <option value="tiktok_shop">TikTok Shop</option>
+                  <option value="etsy">Etsy Marketplace</option>
+                  <option value="walmart">Walmart Marketplace (WFS)</option>
+                  <option value="ebay">eBay Store</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="lcPrice">Retail Price (USD)</label>
+                <input id="lcPrice" type="number" min="1" step="0.5" value="78" class="txt-input" />
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="lcFob">Factory FOB COGS (USD)</label>
+                <input id="lcFob" type="number" min="0" step="0.5" value="18" class="txt-input" />
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="lcFreight">Intl Freight / Unit (USD)</label>
+                <input id="lcFreight" type="number" min="0" step="0.25" value="4.5" class="txt-input" />
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="lcPrep">Packaging / Prep (USD)</label>
+                <input id="lcPrep" type="number" min="0" step="0.25" value="1.5" class="txt-input" />
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="lcAdSpend">Paid Ad CPA / Unit (USD)</label>
+                <input id="lcAdSpend" type="number" min="0" step="0.5" value="16" class="txt-input" />
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="lcReturnPct">Return / Refund Rate (%)</label>
+                <input id="lcReturnPct" type="number" min="0" max="50" step="0.5" value="8" class="txt-input" />
+              </div>
+            </div>
+
+            <div class="field-row" style="margin-top:6px;">
+              <label class="field-label" for="lcShockPct">
+                <span>Extra Tariff Shock Stress Test</span>
+                <span id="lcShockVal" style="font-family:ui-monospace,monospace;">+0%</span>
+              </label>
+              <input id="lcShockPct" type="range" min="0" max="45" step="5" value="0" style="width:100%;accent-color:#0a0a0a;" />
+            </div>
+
+            <div class="notice-bar">
+              <strong>Informational Planning Notice:</strong> Duty, Section 301, import VAT/GST, de minimis, and marketplace fee figures are planning benchmarks for unit-economics modeling — not formal customs brokerage, HTS binding rulings, or legal/tax advice.
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h2 style="font-size:18px;margin:0 0 14px;">2. Landed Cost &amp; 6-Channel Margin Breakdown</h2>
+            <div class="kpi-strip">
+              <div class="kpi-mini">
+                <small>Total Landed Cost</small>
+                <strong id="kpiLanded">$0.00</strong>
+                <div class="kpi-sub" id="kpiLandedPct">0% of retail</div>
+              </div>
+              <div class="kpi-mini">
+                <small>Primary Net Margin</small>
+                <strong id="kpiMargin">0.0%</strong>
+                <div class="kpi-sub" id="kpiProfit">$0.00 / unit</div>
+              </div>
+              <div class="kpi-mini">
+                <small>Break-Even ROAS</small>
+                <strong id="kpiRoas">0.00x</strong>
+                <div class="kpi-sub" id="kpiMaxCpa">Max CPA: $0.00</div>
+              </div>
+              <div class="kpi-mini">
+                <small>+10pp Tariff Shock Margin</small>
+                <strong id="kpiShock10">0.0%</strong>
+                <div class="kpi-sub" id="kpiBestCh">Best channel</div>
+              </div>
+            </div>
+
+            <div id="corridorSummary" class="corridor-box">Loading corridor schedule...</div>
+
+            <div class="svg-wrap" aria-label="Unit Economics Cost Waterfall">
+              <svg id="waterfallSvg" viewBox="0 0 600 122" role="img" aria-label="Unit Economics Waterfall Breakdown"></svg>
+            </div>
+
+            <div class="matrix-wrap">
+              <table class="matrix-tbl">
+                <thead>
+                  <tr>
+                    <th>Sales Channel</th>
+                    <th>Ref/Pay</th>
+                    <th>Fulfill</th>
+                    <th>Est. Ads</th>
+                    <th>Net $</th>
+                    <th>Margin %</th>
+                    <th>BE ROAS</th>
+                    <th>Max CPA</th>
+                  </tr>
+                </thead>
+                <tbody id="channelTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="action-row">
+              <button type="button" id="btnExportCsv" class="btn btn-primary btn-sm">Download Excel CSV</button>
+              <button type="button" id="btnExportMd" class="btn btn-secondary btn-sm">Download Markdown Memo</button>
+              <button type="button" id="btnCopyJson" class="btn btn-secondary btn-sm">Copy JSON</button>
+            </div>
+            <div id="lcToast" class="toast-ok" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Automate Cross-Border Store &amp; Margin Audits</div>
+          <h2>Scale Across 100+ Competitor Stores or Fix Checkout Revenue Leaks</h2>
+          <p class="sub">Turn manual tariff spreadsheets into automated Apify/MCP API pipelines or deploy a fixed-price CartPulse CRO &amp; deliverability sprint.</p>
+        </div>
+
+        <div class="cta-grid">
+          <div class="cta-card featured">
+            <div>
+              <span class="badge dark">Zero-Proxy API &bull; Apify &amp; MCP</span>
+              <h3 style="margin:10px 0 6px;">Landed Cost &amp; Tariff Margin Actor</h3>
+              <div class="cta-price">$0.015 <span style="font-size:13px;font-weight:500;color:var(--muted);">/ store</span></div>
+              <p style="font-size:13.5px;color:var(--muted);line-height:1.55;">
+                Automatically inspect live Shopify/WooCommerce SKU prices, Global-e/Zonos DDP apps, HS tariffs, 6-channel margins, +10% shock &amp; SHA-256 diffs via REST or MCP.
+              </p>
+            </div>
+            <a class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;" href="https://apify.com/sitepulsedigital/cross-border-landed-cost-tariff-margin-auditor" target="_blank" rel="noopener">Run Apify Actor #24 &rarr;</a>
+          </div>
+
+          <div class="cta-card">
+            <div>
+              <span class="badge ok">Instant .ZIP &bull; Commercial License</span>
+              <h3 style="margin:10px 0 6px;">Agency Lead-Audit &amp; Automation Kit</h3>
+              <div class="cta-price">$49 <span style="font-size:13px;font-weight:500;color:var(--muted);">one-time</span></div>
+              <p style="font-size:13.5px;color:var(--muted);line-height:1.55;">
+                Importable n8n workflow JSON, 7-in-1 async Python auditor, pure-white executive HTML report renderer, and 60-second client fix-pack generator.
+              </p>
+            </div>
+            <a class="btn btn-secondary btn-sm" style="margin-top:14px;width:100%;" href="https://sitepulsedigital.gumroad.com/l/ai-lead-audit-kit" target="_blank" rel="noopener">Buy Agency Kit ($49) &rarr;</a>
+          </div>
+
+          <div class="cta-card">
+            <div>
+              <span class="badge neutral">Zero-Call Done-For-You Sprint</span>
+              <h3 style="margin:10px 0 6px;">CartPulse Ecommerce CRO &amp; Email Sprint</h3>
+              <div class="cta-price">$499 <span style="font-size:13px;font-weight:500;color:var(--muted);">Quick-Fix &bull; $1,950 Full</span></div>
+              <p style="font-size:13.5px;color:var(--muted);line-height:1.55;">
+                Recover abandoned-cart Klaviyo deliverability, fix DMARC/SPF, deploy Product JSON-LD &amp; /llms.txt for AI shopping assistants, and eliminate checkout friction in 48 hours.
+              </p>
+            </div>
+            <a class="btn btn-secondary btn-sm" style="margin-top:14px;width:100%;" href="mailto:vito@sitepulsedigital.com?subject=CartPulse%20Ecommerce%20CRO%20%26%20Cross-Border%20Sprint">Request Fixed-Price Sprint &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>&copy; 2026 SitePulse Digital. Pure-White Concept B &bull; Zero Telemetry.</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="shopify-roas-profit-calculator.html">Shopify ROAS</a>
+        <a href="../industries/ecommerce-brands.html">Ecommerce Hub</a>
+        <a href="soc2-readiness-policy-generator.html">SOC 2 Builder</a>
+        <a href="gdpr-eu-ai-act-generator.html">GDPR &amp; EU AI Act</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="mailto:vito@sitepulsedigital.com">vito@sitepulsedigital.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/landed-cost-calculator.js"></script>
+  <script src="../assets/conversion-lift.js" data-sp-context="ecommerce-brands" defer></script>
+</body>
+</html>
